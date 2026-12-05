@@ -1,0 +1,3381 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Vieron — My Personal World</title>
+
+<meta name="description" content="My world. My moments. My story.">
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+
+/* =================================
+   VIERON - DESIGN SYSTEM
+================================= */
+
+:root {
+    --bg: #080808;
+    --surface: #111111;
+    --card: #181818;
+    --hover: #222222;
+    --text: #ffffff;
+    --muted: #929292;
+    --border: #292929;
+    --accent: #ffffff;
+    --accent-text: #000000;
+    --danger: #ef4444;
+    --radius: 16px;
+}
+
+body.light {
+    --bg: #f7f7f7;
+    --surface: #ffffff;
+    --card: #ffffff;
+    --hover: #eeeeee;
+    --text: #111111;
+    --muted: #777777;
+    --border: #dddddd;
+    --accent: #111111;
+    --accent-text: #ffffff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont,
+        "Segoe UI", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    transition: background .3s, color .3s;
+    min-height: 100vh;
+}
+
+button, input, textarea, select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+    color: var(--text);
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 16px;
+    transition: .2s;
+}
+
+button:hover {
+    background: var(--hover);
+}
+
+button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+button.primary {
+    background: var(--accent);
+    color: var(--accent-text);
+    font-weight: 600;
+}
+
+button.danger {
+    color: var(--danger);
+}
+
+input, textarea, select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--bg);
+    color: var(--text);
+    outline: none;
+}
+
+input:focus, textarea:focus {
+    border-color: var(--muted);
+}
+
+input[type="checkbox"] {
+    width: auto;
+}
+
+textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+a {
+    color: inherit;
+}
+
+img, video {
+    max-width: 100%;
+    display: block;
+}
+
+audio {
+    width: 100%;
+    margin: 10px 0;
+}
+
+.hidden, [hidden] {
+    display: none !important;
+}
+
+.muted {
+    color: var(--muted);
+}
+
+.container {
+    max-width: 1000px;
+    margin: auto;
+    padding: 24px;
+}
+
+.panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px;
+    margin-bottom: 20px;
+}
+
+.flex {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.spacer {
+    flex: 1;
+}
+
+/* =================================
+   WELCOME ANIMATION
+================================= */
+
+#splash {
+    position: fixed;
+    inset: 0;
+    background: #080808;
+    color: white;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    transition: opacity .5s;
+}
+
+.splash-logo {
+    font-size: 90px;
+    font-weight: 900;
+    animation: appear .8s ease;
+}
+
+#splash h1 {
+    letter-spacing: 15px;
+    font-size: 30px;
+}
+
+#splash p {
+    margin-top: 20px;
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: #888;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: scale(.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* =================================
+   HEADER
+================================= */
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+}
+
+.header-inner {
+    max-width: 1100px;
+    margin: auto;
+    height: 75px;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 800;
+    letter-spacing: 7px;
+    font-size: 23px;
+    cursor: pointer;
+}
+
+.brand img {
+    width: 34px;
+    height: 34px;
+    object-fit: contain;
+}
+
+.header-actions {
+    display: flex;
+    gap: 8px;
+}
+
+/* =================================
+   PROFILE
+================================= */
+
+.cover {
+    height: 240px;
+    border-radius: 20px;
+    background:
+        repeating-radial-gradient(
+            ellipse at 80% 20%,
+            transparent 0px,
+            transparent 18px,
+            #ffffff10 19px,
+            transparent 20px
+        ),
+        linear-gradient(130deg, #101010, #404040, #111111);
+    background-position: center;
+    background-size: cover;
+    overflow: hidden;
+    position: relative;
+}
+
+.cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.cover-title {
+    position: absolute;
+    bottom: 25px;
+    left: 25px;
+    color: white;
+    letter-spacing: 8px;
+    font-weight: 800;
+    text-shadow: 0 2px 10px #000;
+}
+
+.profile-info {
+    padding: 0 20px 20px;
+}
+
+.avatar {
+    width: 125px;
+    height: 125px;
+    border: 5px solid var(--bg);
+    background: #222;
+    color: white;
+    margin-top: -48px;
+    position: relative;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 50px;
+    overflow: hidden;
+}
+
+.avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.profile-name {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 15px;
+}
+
+.profile-name h1 {
+    font-size: 29px;
+}
+
+.verified {
+    width: 20px;
+    height: 20px;
+    display: inline-grid;
+    place-items: center;
+    background: var(--accent);
+    color: var(--accent-text);
+    border-radius: 50%;
+    font-size: 13px;
+    font-weight: 900;
+}
+
+#username {
+    color: var(--muted);
+    margin-top: 5px;
+}
+
+#bio {
+    margin-top: 15px;
+    line-height: 1.7;
+    white-space: pre-wrap;
+}
+
+.profile-tag {
+    display: inline-block;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--muted);
+    margin-top: 16px;
+}
+
+/* =================================
+   VIERON NOW
+================================= */
+
+.now-card {
+    padding: 20px;
+    border-radius: 15px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    margin-bottom: 25px;
+}
+
+.eyebrow {
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.status-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    background: var(--text);
+    border-radius: 50%;
+    margin-right: 8px;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    50% { opacity: .3; }
+}
+
+#mood {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 10px;
+}
+
+/* =================================
+   STORIES
+================================= */
+
+.stories {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    padding: 12px 2px 25px;
+}
+
+.story {
+    flex: 0 0 78px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    text-align: center;
+}
+
+.story-circle {
+    width: 73px;
+    height: 73px;
+    border: 2px solid var(--muted);
+    border-radius: 50%;
+    padding: 4px;
+    margin-bottom: 8px;
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+}
+
+.story-circle img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.story span {
+    font-size: 12px;
+}
+
+.story-title {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* =================================
+   NAVIGATION
+================================= */
+
+.tabs {
+    display: flex;
+    overflow-x: auto;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 20px;
+}
+
+.tab {
+    flex: 1;
+    white-space: nowrap;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    color: var(--muted);
+    padding: 17px;
+}
+
+.tab.active {
+    color: var(--text);
+    border-bottom: 2px solid var(--text);
+}
+
+.toolbar {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.toolbar input {
+    flex: 1;
+    min-width: 0;
+}
+
+.section-title {
+    font-size: 22px;
+    margin-bottom: 20px;
+}
+
+/* =================================
+   POSTS
+================================= */
+
+.posts-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+}
+
+.grid-post {
+    position: relative;
+    aspect-ratio: 1;
+    overflow: hidden;
+    border-radius: 5px;
+    background: var(--card);
+    cursor: pointer;
+    border: 1px solid var(--border);
+    padding: 0;
+}
+
+.grid-post img,
+.grid-post video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .4s;
+}
+
+.grid-post:hover img {
+    transform: scale(1.05);
+}
+
+.text-tile {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
+    width: 100%;
+    height: 100%;
+    font-size: 16px;
+    line-height: 1.5;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+}
+
+.post-type {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: #0009;
+    color: white;
+    padding: 6px 8px;
+    font-size: 11px;
+    border-radius: 6px;
+}
+
+.posts-feed {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    max-width: 650px;
+    margin: auto;
+}
+
+.feed-post {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.post-header {
+    padding: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.mini-avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: var(--hover);
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+}
+
+.mini-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.post-date {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 4px;
+}
+
+.post-caption {
+    padding: 16px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    line-height: 1.6;
+}
+
+.post-media img,
+.post-media video {
+    width: 100%;
+    max-height: 650px;
+    object-fit: contain;
+    background: #000;
+}
+
+.post-media audio {
+    padding: 8px;
+}
+
+.post-actions {
+    padding: 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.action-button {
+    border: none;
+    background: transparent;
+    padding: 5px 8px;
+    font-size: 22px;
+}
+
+.liked {
+    color: #ef4444;
+}
+
+.empty {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--muted);
+    grid-column: 1 / -1;
+}
+
+/* =================================
+   POST VIEWER AND COMMENTS
+================================= */
+
+.modal {
+    position: fixed;
+    inset: 0;
+    z-index: 500;
+    background: #000c;
+    backdrop-filter: blur(10px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.modal-content {
+    width: 100%;
+    max-width: 800px;
+    max-height: 92vh;
+    overflow: auto;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+}
+
+.modal-header {
+    padding: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+}
+
+.modal-body {
+    padding: 20px;
+}
+
+.comment {
+    border-bottom: 1px solid var(--border);
+    padding: 16px 0;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.comment small {
+    color: var(--muted);
+}
+
+.comment p {
+    margin-top: 7px;
+    white-space: pre-wrap;
+}
+
+.comment-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+/* =================================
+   ADMIN STUDIO
+================================= */
+
+#admin {
+    max-width: 1100px;
+    margin: auto;
+    padding: 25px;
+}
+
+.studio-title {
+    font-size: 27px;
+    letter-spacing: 5px;
+    margin-bottom: 10px;
+}
+
+.admin-nav {
+    display: flex;
+    overflow-x: auto;
+    gap: 8px;
+    margin: 25px 0;
+}
+
+.admin-nav button {
+    white-space: nowrap;
+}
+
+.admin-nav button.active {
+    background: var(--accent);
+    color: var(--accent-text);
+}
+
+.admin-section {
+    display: none;
+}
+
+.admin-section.active {
+    display: block;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.stat {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 25px;
+    border-radius: 15px;
+}
+
+.stat span {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.stat h2 {
+    margin-top: 12px;
+    font-size: 32px;
+}
+
+form.studio-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+label {
+    display: block;
+    font-size: 14px;
+    color: var(--muted);
+}
+
+label input,
+label textarea,
+label select {
+    margin-top: 8px;
+}
+
+.checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.checkbox-label input {
+    margin: 0;
+}
+
+.manage-item {
+    border: 1px solid var(--border);
+    padding: 18px;
+    border-radius: 12px;
+    margin-bottom: 12px;
+    overflow-wrap: anywhere;
+}
+
+.manage-item p {
+    margin-bottom: 12px;
+}
+
+.manage-item textarea {
+    margin: 12px 0;
+}
+
+.manage-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.login-box {
+    max-width: 400px;
+    margin: 60px auto;
+}
+
+.login-box h2 {
+    margin-bottom: 20px;
+}
+
+#message {
+    position: fixed;
+    bottom: 25px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--accent);
+    color: var(--accent-text);
+    padding: 14px 22px;
+    border-radius: 12px;
+    z-index: 10000;
+    max-width: 90vw;
+    box-shadow: 0 10px 40px #0004;
+}
+
+footer {
+    text-align: center;
+    padding: 50px 20px;
+    color: var(--muted);
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+footer button {
+    font-size: 12px;
+    margin-top: 20px;
+}
+
+@media (max-width: 600px) {
+
+    .container {
+        padding: 12px;
+    }
+
+    .header-inner {
+        padding: 0 15px;
+        height: 65px;
+    }
+
+    .brand {
+        font-size: 18px;
+        letter-spacing: 4px;
+    }
+
+    .cover {
+        height: 170px;
+    }
+
+    .avatar {
+        width: 95px;
+        height: 95px;
+        margin-top: -35px;
+    }
+
+    .profile-name h1 {
+        font-size: 24px;
+    }
+
+    .profile-info {
+        padding: 0 12px 20px;
+    }
+
+    .posts-grid {
+        gap: 3px;
+    }
+
+    .grid-post {
+        border-radius: 3px;
+    }
+
+    .text-tile {
+        font-size: 11px;
+        padding: 8px;
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+    }
+
+    .stat {
+        padding: 16px;
+    }
+
+    .modal {
+        padding: 5px;
+    }
+
+    #admin {
+        padding: 15px;
+    }
+
+    .tab {
+        padding: 14px;
+        font-size: 13px;
+    }
+
+    .panel {
+        padding: 16px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- WELCOME SCREEN -->
+
+<div id="splash">
+    <div class="splash-logo">V</div>
+    <h1>VIERON</h1>
+    <p>MY PERSONAL UNIVERSE</p>
+</div>
+
+<!-- HEADER -->
+
+<header>
+    <div class="header-inner">
+
+        <div class="brand" onclick="openPublic()">
+            <img id="brand-logo" hidden alt="Logo">
+            VIERON
+        </div>
+
+        <div class="header-actions">
+            <button onclick="toggleTheme()" title="Change theme">
+                ◐
+            </button>
+
+            <button onclick="openPublic()">
+                Home
+            </button>
+        </div>
+
+    </div>
+</header>
+
+<!-- PUBLIC WEBSITE -->
+
+<main id="public-site" class="container">
+
+    <div id="maintenance" class="panel hidden">
+        <h2>We'll be back soon.</h2>
+        <p class="muted">Vieron is temporarily offline.</p>
+    </div>
+
+    <div id="public-content">
+
+        <section>
+
+            <div class="cover">
+                <img id="cover-image" hidden alt="Cover">
+                <div class="cover-title">VIERON</div>
+            </div>
+
+            <div class="profile-info">
+
+                <div class="avatar">
+                    <span id="avatar-placeholder">V</span>
+                    <img id="avatar-image" hidden alt="Profile">
+                </div>
+
+                <div class="profile-name">
+                    <h1 id="display-name">Vieron</h1>
+                    <span class="verified" title="Vieron owner">✓</span>
+                </div>
+
+                <p id="username">@vieron</p>
+
+                <p id="bio">
+                    My world. My moments. My story.
+                </p>
+
+                <span class="profile-tag">
+                    ONE PROFILE. ONE WORLD.
+                </span>
+
+            </div>
+
+        </section>
+
+        <section class="now-card">
+            <div class="eyebrow">
+                <span class="status-dot"></span>
+                Vieron Now
+            </div>
+
+            <p id="current-status">Welcome to my world.</p>
+            <p id="mood">Mood: —</p>
+        </section>
+
+        <section id="stories" class="stories"></section>
+
+        <nav class="tabs" id="public-tabs">
+
+            <button class="tab active" data-tab="all">Posts</button>
+            <button class="tab" data-tab="photo">Gallery</button>
+            <button class="tab" data-tab="video">Reels</button>
+            <button class="tab" data-tab="audio">Sound</button>
+            <button class="tab" data-tab="timeline">Timeline</button>
+            <button class="tab" data-tab="memories">Memories</button>
+            <button class="tab" data-tab="guestbook">Guestbook</button>
+
+        </nav>
+
+        <div class="toolbar" id="post-toolbar">
+
+            <input id="search" type="search"
+                   placeholder="Search my collection...">
+
+            <button id="layout-button" onclick="toggleLayout()">
+                ☷ Feed
+            </button>
+
+        </div>
+
+        <section id="posts" class="posts-grid"></section>
+
+        <section id="guestbook" class="panel hidden">
+
+            <h2 class="section-title">Digital Guestbook</h2>
+
+            <p class="muted">
+                Leave a little memory here.
+            </p>
+
+            <div id="guestbook-comments"></div>
+
+            <form id="guestbook-form" class="comment-form">
+
+                <input name="nick" placeholder="Your nickname"
+                       maxlength="40" required>
+
+                <textarea name="body" placeholder="Write a message..."
+                          maxlength="1000" required></textarea>
+
+                <button class="primary">Leave a message</button>
+
+            </form>
+
+        </section>
+
+    </div>
+
+    <footer>
+        <p>VIERON © <span id="year"></span></p>
+        <p style="margin-top:10px">MY PERSONAL UNIVERSE</p>
+
+        <button onclick="openAdmin()">Owner Studio</button>
+    </footer>
+
+</main>
+
+<!-- POST MODAL -->
+
+<div id="post-modal" class="modal hidden">
+
+    <div class="modal-content">
+
+        <div class="modal-header">
+            <strong id="modal-title">Vieron</strong>
+            <button onclick="closeModal()">✕</button>
+        </div>
+
+        <div class="modal-body">
+
+            <div id="modal-media" class="post-media"></div>
+
+            <p id="modal-caption" class="post-caption"></p>
+
+            <div id="modal-interactions">
+
+                <div class="post-actions">
+
+                    <button id="modal-like"
+                            class="action-button"
+                            onclick="likeCurrentPost()">♡</button>
+
+                    <button onclick="shareCurrentPost()">Share</button>
+
+                    <button onclick="cinematicMode()">Full screen</button>
+
+                </div>
+
+                <h3>Comments</h3>
+
+                <div id="post-comments"></div>
+
+                <form id="comment-form" class="comment-form">
+
+                    <input name="nick" placeholder="Your nickname"
+                           maxlength="40" required>
+
+                    <textarea name="body" placeholder="Write a comment..."
+                              maxlength="1000" required></textarea>
+
+                    <button class="primary">Post comment</button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ADMIN DASHBOARD -->
+
+<section id="admin" class="hidden">
+
+    <div class="flex">
+
+        <div>
+            <h1 class="studio-title">VIERON STUDIO</h1>
+            <p class="muted">Private owner administration</p>
+        </div>
+
+        <div class="spacer"></div>
+
+        <button onclick="openPublic()">View website</button>
+
+        <button id="logout-button"
+                class="hidden"
+                onclick="logout()">Sign out</button>
+
+    </div>
+
+    <!-- LOGIN -->
+
+    <div id="admin-login" class="panel login-box">
+
+        <h2>Owner Login</h2>
+
+        <form id="login-form" class="studio-form">
+
+            <input type="email" name="email"
+                   placeholder="Email address" required>
+
+            <input type="password" name="password"
+                   placeholder="Password" required>
+
+            <button class="primary">Sign in</button>
+
+        </form>
+
+    </div>
+
+    <!-- STUDIO CONTENT -->
+
+    <div id="studio" class="hidden">
+
+        <nav class="admin-nav">
+
+            <button class="active" data-admin="overview">Overview</button>
+            <button data-admin="create">Create Post</button>
+            <button data-admin="manage">Manage Posts</button>
+            <button data-admin="stories">Stories</button>
+            <button data-admin="comments">Comments</button>
+            <button data-admin="profile">Profile</button>
+            <button data-admin="settings">Settings</button>
+
+        </nav>
+
+        <!-- ANALYTICS -->
+
+        <section id="admin-overview" class="admin-section active">
+
+            <h2 class="section-title">Private Analytics</h2>
+
+            <div class="stats-grid">
+
+                <div class="stat">
+                    <span>Visitors</span>
+                    <h2 id="stat-visitors">0</h2>
+                </div>
+
+                <div class="stat">
+                    <span>Total views</span>
+                    <h2 id="stat-views">0</h2>
+                </div>
+
+                <div class="stat">
+                    <span>Likes</span>
+                    <h2 id="stat-likes">0</h2>
+                </div>
+
+                <div class="stat">
+                    <span>Comments</span>
+                    <h2 id="stat-comments">0</h2>
+                </div>
+
+                <div class="stat">
+                    <span>Posts</span>
+                    <h2 id="stat-posts">0</h2>
+                </div>
+
+            </div>
+
+            <div class="panel" style="margin-top:20px">
+                <h3>Vieron Studio</h3>
+                <p class="muted" style="margin-top:10px">
+                    Your statistics are private.
+                    Visitors cannot access this dashboard.
+                </p>
+            </div>
+
+        </section>
+
+        <!-- CREATE POST -->
+
+        <section id="admin-create" class="admin-section">
+
+            <div class="panel">
+
+                <h2 class="section-title">Create New Post</h2>
+
+                <form id="post-form" class="studio-form">
+
+                    <label>
+                        Post type
+                        <select name="kind">
+                            <option value="text">Text</option>
+                            <option value="photo">Photo</option>
+                            <option value="video">Video / Reel</option>
+                            <option value="audio">Music / Audio</option>
+                        </select>
+                    </label>
+
+                    <label>
+                        Caption
+                        <textarea name="body"
+                                  placeholder="Share your thoughts..."></textarea>
+                    </label>
+
+                    <label>
+                        Upload media
+                        <input type="file" name="media"
+                               accept="image/*,video/*,audio/*"
+                               multiple>
+                    </label>
+
+                    <label>
+                        Optional soundtrack
+                        <input type="file" name="soundtrack"
+                               accept="audio/*">
+                    </label>
+
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="watermark">
+                        Apply Vieron photo watermark
+                    </label>
+
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="pinned">
+                        Pin this post
+                    </label>
+
+                    <label>
+                        Publishing status
+                        <select name="state">
+                            <option value="published">Publish</option>
+                            <option value="draft">Save as draft</option>
+                        </select>
+                    </label>
+
+                    <label>
+                        Schedule publishing (optional)
+                        <input type="datetime-local" name="date">
+                    </label>
+
+                    <button class="primary">Save Post</button>
+
+                </form>
+
+            </div>
+
+        </section>
+
+        <!-- MANAGE POSTS -->
+
+        <section id="admin-manage" class="admin-section">
+
+            <h2 class="section-title">Manage Posts</h2>
+            <div id="manage-posts"></div>
+
+        </section>
+
+        <!-- STORIES -->
+
+        <section id="admin-stories" class="admin-section">
+
+            <div class="panel">
+
+                <h2 class="section-title">Create Story</h2>
+
+                <form id="story-form" class="studio-form">
+
+                    <label>
+                        Story title
+                        <input name="title" required>
+                    </label>
+
+                    <label>
+                        Photo or video
+                        <input type="file" name="media"
+                               accept="image/*,video/*" required>
+                    </label>
+
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="highlight">
+                        Keep permanently as a highlight
+                    </label>
+
+                    <button class="primary">Publish Story</button>
+
+                </form>
+
+            </div>
+
+            <h2 class="section-title">Manage Stories</h2>
+
+            <div id="manage-stories"></div>
+
+        </section>
+
+        <!-- COMMENTS -->
+
+        <section id="admin-comments" class="admin-section">
+
+            <h2 class="section-title">Comments and Guestbook</h2>
+
+            <div id="manage-comments"></div>
+
+        </section>
+
+        <!-- PROFILE SETTINGS -->
+
+        <section id="admin-profile" class="admin-section">
+
+            <div class="panel">
+
+                <h2 class="section-title">Edit Your Profile</h2>
+
+                <form id="profile-form" class="studio-form">
+
+                    <label>
+                        Profile display name
+                        <input name="display_name" required maxlength="80">
+                    </label>
+
+                    <label>
+                        Username
+                        <input name="username" required maxlength="40">
+                    </label>
+
+                    <label>
+                        Biography
+                        <textarea name="bio" maxlength="2000"></textarea>
+                    </label>
+
+                    <label>
+                        Vieron Now — current status
+                        <input name="status" maxlength="300">
+                    </label>
+
+                    <label>
+                        Mood of the day
+                        <input name="mood" maxlength="80">
+                    </label>
+
+                    <label>
+                        Change profile picture
+                        <input type="file" name="avatar" accept="image/*">
+                    </label>
+
+                    <label>
+                        Change cover photo
+                        <input type="file" name="cover" accept="image/*">
+                    </label>
+
+                    <label>
+                        Change website logo
+                        <input type="file" name="logo" accept="image/*">
+                    </label>
+
+                    <button class="primary">Save Profile</button>
+
+                </form>
+
+            </div>
+
+        </section>
+
+        <!-- SETTINGS -->
+
+        <section id="admin-settings" class="admin-section">
+
+            <div class="panel">
+
+                <h2 class="section-title">Website Settings</h2>
+
+                <form id="settings-form" class="studio-form">
+
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="maintenance">
+                        Enable maintenance mode
+                    </label>
+
+                    <button class="primary">Save Settings</button>
+
+                </form>
+
+            </div>
+
+            <div class="panel">
+
+                <h3>Backup and Export</h3>
+
+                <p class="muted" style="margin:15px 0">
+                    Export profile, posts, comments and story records.
+                    Media files are not included.
+                </p>
+
+                <button onclick="exportData()">Export JSON</button>
+
+            </div>
+
+        </section>
+
+    </div>
+
+</section>
+
+<div id="message" class="hidden" role="status"></div>
+
+<script>
+
+/* =================================
+   SUPABASE CONFIGURATION
+
+   Replace these two values later.
+   NEVER use your service-role key.
+================================= */
+
+const SUPABASE_URL = "https://esvyfdowebcfctkbmmln.supabase.co";
+const SUPABASE_KEY = "sb_publishable_serRECGFHunOk-lXUA3uhg_m9qn8PyG";
+
+
+/* =================================
+   APPLICATION STATE
+================================= */
+
+const $ = id => document.getElementById(id);
+
+let publicDB = null;
+let ownerDB = null;
+
+let profile = {
+    display_name: "Vieron",
+    username: "vieron",
+    bio: "My world. My moments. My story."
+};
+
+let posts = [];
+let stories = [];
+
+let ownerPosts = [];
+let ownerStories = [];
+let ownerComments = [];
+
+let currentPost = null;
+let currentTab = "all";
+let currentLayout = localStorage.getItem("vieron_layout") || "grid";
+
+let ownerAuthorized = false;
+let renderVersion = 0;
+let notificationTimer;
+let signedUrls = new Map();
+
+const configured =
+    SUPABASE_URL.startsWith("https://") &&
+    !SUPABASE_KEY.startsWith("YOUR_");
+
+let guestId = localStorage.getItem("vieron_guest");
+
+if (!guestId && window.crypto?.randomUUID) {
+    guestId = crypto.randomUUID();
+    localStorage.setItem("vieron_guest", guestId);
+}
+
+if (configured && window.supabase) {
+
+    publicDB = window.supabase.createClient(
+        SUPABASE_URL,
+        SUPABASE_KEY,
+        {
+            auth: {
+                persistSession: false,
+                autoRefreshToken: false,
+                detectSessionInUrl: false
+            },
+            global: {
+                headers: {
+                    "x-vieron-guest": guestId || ""
+                }
+            }
+        }
+    );
+
+    ownerDB = window.supabase.createClient(
+        SUPABASE_URL,
+        SUPABASE_KEY,
+        {
+            auth: {
+                storageKey: "vieron-owner-session",
+                detectSessionInUrl: false
+            }
+        }
+    );
+}
+
+/* =================================
+   HELPERS
+================================= */
+
+function notify(message) {
+
+    $("message").textContent = message;
+    $("message").classList.remove("hidden");
+
+    clearTimeout(notificationTimer);
+
+    notificationTimer = setTimeout(() => {
+        $("message").classList.add("hidden");
+    }, 4500);
+}
+
+function requireDatabase() {
+
+    if (!publicDB || !ownerDB) {
+        throw new Error("Connect your Supabase project first.");
+    }
+}
+
+async function check(request) {
+
+    const result = await request;
+
+    if (result.error) {
+        throw new Error(result.error.message);
+    }
+
+    return result.data;
+}
+
+function element(tag, className, text) {
+
+    const node = document.createElement(tag);
+
+    if (className) node.className = className;
+    if (text !== undefined) node.textContent = text;
+
+    return node;
+}
+
+function button(text, action, className = "") {
+
+    const node = element("button", className, text);
+
+    node.type = "button";
+    node.addEventListener("click", action);
+
+    return node;
+}
+
+function formatDate(value) {
+
+    return new Date(value).toLocaleDateString(
+        "en-US",
+        {
+            year: "numeric",
+            month: "long",
+            day: "numeric"
+        }
+    );
+}
+
+function isPublished(post) {
+
+    return post.state === "published" &&
+        new Date(post.publish_at).getTime() <= Date.now();
+}
+
+function protectForm(form, handler) {
+
+    form.addEventListener("submit", async event => {
+
+        event.preventDefault();
+
+        const submit = form.querySelector(
+            'button:not([type]), button[type="submit"]'
+        );
+
+        if (submit) submit.disabled = true;
+
+        try {
+
+            requireDatabase();
+
+            await handler(new FormData(form), form);
+
+        } catch (error) {
+
+            notify(error.message || "Something went wrong.");
+
+        } finally {
+
+            if (submit) submit.disabled = false;
+        }
+    });
+}
+
+async function ownerAction(action) {
+
+    try {
+
+        requireDatabase();
+
+        if (!ownerAuthorized) {
+            throw new Error("Owner access required.");
+        }
+
+        await action();
+        await loadAdmin();
+
+        notify("Changes saved.");
+
+    } catch (error) {
+
+        notify(error.message);
+    }
+}
+
+/* =================================
+   THEME
+================================= */
+
+const savedTheme = localStorage.getItem("vieron_theme");
+
+const initialTheme = savedTheme ||
+    (
+        matchMedia("(prefers-color-scheme: light)").matches
+        ? "light"
+        : "dark"
+    );
+
+document.body.classList.toggle(
+    "light",
+    initialTheme === "light"
+);
+
+function toggleTheme() {
+
+    document.body.classList.toggle("light");
+
+    localStorage.setItem(
+        "vieron_theme",
+        document.body.classList.contains("light")
+            ? "light"
+            : "dark"
+    );
+}
+
+/* =================================
+   PRIVATE MEDIA STORAGE
+================================= */
+
+async function mediaUrl(path, owner = false) {
+
+    if (!path) return null;
+
+    const db = owner ? ownerDB : publicDB;
+
+    if (!db) return null;
+
+    const key = `${owner ? "owner" : "public"}:${path}`;
+    const cached = signedUrls.get(key);
+
+    if (cached && cached.expires > Date.now()) {
+        return cached.url;
+    }
+
+    const { data, error } = await db.storage
+        .from("media")
+        .createSignedUrl(path, 300);
+
+    if (error || !data?.signedUrl) return null;
+
+    signedUrls.set(key, {
+        url: data.signedUrl,
+        expires: Date.now() + 240000
+    });
+
+    return data.signedUrl;
+}
+
+async function setImage(id, path) {
+
+    const image = $(id);
+
+    image.hidden = true;
+    image.removeAttribute("src");
+
+    const url = await mediaUrl(path);
+
+    if (url) {
+
+        image.src = url;
+        image.hidden = false;
+    }
+
+    if (id === "avatar-image") {
+        $("avatar-placeholder").hidden = Boolean(url);
+    }
+}
+
+function createMedia(media, thumbnail = false) {
+
+    const type = media.type;
+
+    let node;
+
+    if (type === "image") {
+
+        node = element("img");
+        node.alt = "Vieron photograph";
+        node.loading = "lazy";
+
+        if (!thumbnail) {
+            node.addEventListener("click", () => {
+                node.requestFullscreen?.().catch(() => {});
+            });
+        }
+
+    } else if (type === "video") {
+
+        node = element("video");
+        node.controls = !thumbnail;
+        node.preload = "metadata";
+        node.playsInline = true;
+        node.muted = thumbnail;
+
+    } else if (type === "audio") {
+
+        if (thumbnail) {
+            return element("div", "text-tile", "♫ Vieron Sound");
+        }
+
+        node = element("audio");
+        node.controls = true;
+        node.preload = "none";
+
+    } else {
+
+        return element("p", "muted", "Unsupported media.");
+    }
+
+    mediaUrl(media.path).then(url => {
+
+        if (url) node.src = url;
+    });
+
+    return node;
+}
+
+/* =================================
+   LOAD PUBLIC WEBSITE
+================================= */
+
+async function loadPublic() {
+
+    if (!publicDB) {
+
+        renderProfile();
+        renderPosts();
+
+        return;
+    }
+
+    try {
+
+        const now = new Date().toISOString();
+
+        const [profileData, postsData, storyData] =
+            await Promise.all([
+
+                check(
+                    publicDB.from("profile")
+                    .select("*")
+                    .eq("id", 1)
+                    .single()
+                ),
+
+                check(
+                    publicDB.from("posts")
+                    .select("*")
+                    .eq("state", "published")
+                    .lte("publish_at", now)
+                    .order("pinned", { ascending: false })
+                    .order("publish_at", { ascending: false })
+                ),
+
+                check(
+                    publicDB.from("stories")
+                    .select("*")
+                    .order("created_at", { ascending: false })
+                )
+            ]);
+
+        profile = profileData;
+        posts = postsData || [];
+        stories = storyData || [];
+
+        renderProfile();
+
+        if (profile.maintenance) return;
+
+        renderStories();
+        renderPosts();
+
+        await publicDB.rpc("record_view", {
+            target: null
+        });
+
+        if (currentTab === "guestbook") {
+            await loadGuestbook();
+        }
+
+        const postId = new URLSearchParams(
+            location.search
+        ).get("post");
+
+        if (postId) {
+
+            const post = posts.find(p => p.id === postId);
+
+            if (post) await openPost(post);
+        }
+
+    } catch (error) {
+
+        notify(error.message);
+    }
+}
+
+function renderProfile() {
+
+    $("display-name").textContent =
+        profile.display_name || "Vieron";
+
+    $("username").textContent =
+        "@" + (profile.username || "vieron");
+
+    $("bio").textContent = profile.bio || "";
+
+    $("current-status").textContent =
+        profile.status || "Welcome to my world.";
+
+    $("mood").textContent =
+        profile.mood ? "Mood: " + profile.mood : "";
+
+    $("avatar-placeholder").textContent =
+        (profile.display_name || "V")[0].toUpperCase();
+
+    $("maintenance").classList.toggle(
+        "hidden",
+        !profile.maintenance
+    );
+
+    $("public-content").classList.toggle(
+        "hidden",
+        Boolean(profile.maintenance)
+    );
+
+    if (profile.maintenance) return;
+
+    setImage("avatar-image", profile.avatar);
+    setImage("cover-image", profile.cover);
+    setImage("brand-logo", profile.logo);
+}
+
+/* =================================
+   STORIES AND HIGHLIGHTS
+================================= */
+
+function renderStories() {
+
+    const container = $("stories");
+
+    container.replaceChildren();
+
+    const visible = stories.filter(story =>
+
+        story.highlight ||
+        Date.now() - new Date(story.created_at).getTime()
+            < 86400000
+    );
+
+    visible.forEach(story => {
+
+        const item = button("", () => openStory(story), "story");
+
+        const circle = element("div", "story-circle");
+
+        if (story.media.type === "image") {
+            circle.append(createMedia(story.media, true));
+        } else {
+            circle.textContent = "▶";
+        }
+
+        item.append(
+            circle,
+            element("span", "story-title", story.title)
+        );
+
+        container.append(item);
+    });
+}
+
+function openStory(story) {
+
+    currentPost = null;
+
+    $("modal-title").textContent = story.title;
+
+    $("modal-caption").textContent =
+        story.highlight ? "Story Highlight" : "";
+
+    $("modal-media").replaceChildren(
+        createMedia(story.media)
+    );
+
+    $("modal-interactions").classList.add("hidden");
+    $("post-modal").classList.remove("hidden");
+}
+
+/* =================================
+   TABS AND LAYOUT
+================================= */
+
+document.querySelectorAll("[data-tab]").forEach(tab => {
+
+    tab.addEventListener("click", async () => {
+
+        currentTab = tab.dataset.tab;
+
+        document.querySelectorAll("[data-tab]").forEach(item => {
+            item.classList.toggle("active", item === tab);
+        });
+
+        const guestbook = currentTab === "guestbook";
+
+        $("guestbook").classList.toggle("hidden", !guestbook);
+        $("posts").classList.toggle("hidden", guestbook);
+        $("post-toolbar").classList.toggle("hidden", guestbook);
+
+        if (guestbook) {
+
+            try {
+                requireDatabase();
+                await loadGuestbook();
+            } catch (error) {
+                notify(error.message);
+            }
+
+        } else {
+
+            renderPosts();
+        }
+    });
+});
+
+function toggleLayout() {
+
+    currentLayout = currentLayout === "grid" ? "feed" : "grid";
+
+    localStorage.setItem("vieron_layout", currentLayout);
+
+    renderPosts();
+}
+
+$("search").addEventListener("input", renderPosts);
+
+/* =================================
+   RENDER POSTS
+================================= */
+
+function renderPosts() {
+
+    const container = $("posts");
+    const version = ++renderVersion;
+
+    container.replaceChildren();
+
+    container.className = currentLayout === "grid"
+        ? "posts-grid"
+        : "posts-feed";
+
+    if (currentTab === "guestbook") {
+        container.classList.add("hidden");
+        return;
+    }
+
+    $("layout-button").textContent =
+        currentLayout === "grid" ? "☷ Feed" : "▦ Grid";
+
+    const query = $("search").value.toLowerCase().trim();
+
+    let filtered = posts.filter(post => {
+
+        if (!isPublished(post)) return false;
+
+        if (query &&
+            !(post.body || "").toLowerCase().includes(query)) {
+            return false;
+        }
+
+        if (currentTab === "all" || currentTab === "timeline") {
+            return true;
+        }
+
+        if (currentTab === "memories") {
+
+            const date = new Date(post.publish_at);
+            const today = new Date();
+
+            return date.getMonth() === today.getMonth() &&
+                date.getDate() === today.getDate() &&
+                date.getFullYear() < today.getFullYear();
+        }
+
+        return post.kind === currentTab;
+    });
+
+    if (currentTab === "timeline") {
+
+        filtered.sort(
+            (a, b) => new Date(b.publish_at) -
+                      new Date(a.publish_at)
+        );
+    }
+
+    if (!filtered.length) {
+
+        container.append(
+            element(
+                "div",
+                "empty",
+                currentTab === "memories"
+                    ? "No memories from this day yet."
+                    : "Nothing here yet. Stay tuned."
+            )
+        );
+
+        return;
+    }
+
+    filtered.forEach(post => {
+
+        if (version !== renderVersion) return;
+
+        if (currentLayout === "grid") {
+            container.append(createGridPost(post));
+        } else {
+            container.append(createFeedPost(post));
+        }
+    });
+}
+
+function createGridPost(post) {
+
+    const card = button(
+        "",
+        () => openPost(post),
+        "grid-post"
+    );
+
+    if (post.media?.length) {
+
+        card.append(createMedia(post.media[0], true));
+
+    } else {
+
+        const body = post.body || "Vieron";
+
+        card.append(
+            element(
+                "div",
+                "text-tile",
+                body.length > 160
+                    ? body.slice(0, 157) + "..."
+                    : body
+            )
+        );
+    }
+
+    if (post.pinned || post.kind !== "photo" ||
+        post.media?.length > 1) {
+
+        const label = post.pinned
+            ? "Pinned"
+            : post.media?.length > 1
+                ? "Multiple"
+                : post.kind.toUpperCase();
+
+        card.append(element("span", "post-type", label));
+    }
+
+    return card;
+}
+
+function createFeedPost(post) {
+
+    const article = element("article", "feed-post");
+    const header = element("div", "post-header");
+    const avatar = element("div", "mini-avatar", "V");
+
+    if (profile.avatar) {
+
+        mediaUrl(profile.avatar).then(url => {
+
+            if (!url) return;
+
+            const image = element("img");
+            image.src = url;
+            image.alt = "Profile";
+
+            avatar.replaceChildren(image);
+        });
+    }
+
+    const information = element("div");
+
+    information.append(
+        element("strong", "", profile.display_name + " ✓"),
+        element(
+            "div",
+            "post-date",
+            formatDate(post.publish_at) +
+                (post.pinned ? " · Pinned" : "")
+        )
+    );
+
+    header.append(avatar, information);
+    article.append(header);
+
+    if (post.body) {
+
+        article.append(
+            element("p", "post-caption", post.body)
+        );
+    }
+
+    const media = element("div", "post-media");
+
+    (post.media || []).forEach(item => {
+        media.append(createMedia(item));
+    });
+
+    article.append(media);
+
+    const actions = element("div", "post-actions");
+
+    const like = button("♡", async () => {
+
+        try {
+
+            requireDatabase();
+
+            const liked = await check(
+                publicDB.rpc("toggle_like", {
+                    target: post.id
+                })
+            );
+
+            like.textContent = liked ? "♥" : "♡";
+            like.classList.toggle("liked", liked);
+
+        } catch (error) {
+
+            notify(error.message);
+        }
+
+    }, "action-button");
+
+    if (publicDB) {
+
+        publicDB.rpc("my_like", {
+            target: post.id
+        }).then(({ data }) => {
+
+            like.textContent = data ? "♥" : "♡";
+            like.classList.toggle("liked", Boolean(data));
+        });
+    }
+
+    actions.append(
+        like,
+        button("Comments", () => openPost(post)),
+        button("Share", () => sharePost(post))
+    );
+
+    article.append(actions);
+
+    return article;
+}
+
+/* =================================
+   OPEN POST
+================================= */
+
+async function openPost(post) {
+
+    currentPost = post;
+
+    $("modal-title").textContent =
+        profile.display_name || "Vieron";
+
+    $("modal-caption").textContent = post.body || "";
+
+    $("modal-media").replaceChildren();
+    $("post-comments").replaceChildren();
+
+    (post.media || []).forEach(item => {
+
+        $("modal-media").append(createMedia(item));
+    });
+
+    if (post.soundtrack) {
+
+        $("modal-media").append(
+            createMedia({
+                path: post.soundtrack,
+                type: "audio"
+            })
+        );
+    }
+
+    $("modal-interactions").classList.remove("hidden");
+    $("post-modal").classList.remove("hidden");
+
+    $("modal-like").textContent = "♡";
+    $("modal-like").classList.remove("liked");
+
+    if (!publicDB) return;
+
+    try {
+
+        const liked = await check(
+
+            publicDB.rpc("my_like", {
+                target: post.id
+            })
+        );
+
+        if (currentPost?.id !== post.id) return;
+
+        $("modal-like").textContent = liked ? "♥" : "♡";
+
+        $("modal-like").classList.toggle(
+            "liked",
+            Boolean(liked)
+        );
+
+        await loadComments(post.id);
+
+        await publicDB.rpc("record_view", {
+            target: post.id
+        });
+
+    } catch (error) {
+
+        notify(error.message);
+    }
+}
+
+function closeModal() {
+
+    $("post-modal").classList.add("hidden");
+    $("modal-media").replaceChildren();
+
+    currentPost = null;
+}
+
+$("post-modal").addEventListener("click", event => {
+
+    if (event.target === $("post-modal")) closeModal();
+});
+
+document.addEventListener("keydown", event => {
+
+    if (event.key === "Escape") closeModal();
+});
+
+async function likeCurrentPost() {
+
+    if (!currentPost) return;
+
+    try {
+
+        requireDatabase();
+
+        const liked = await check(
+
+            publicDB.rpc("toggle_like", {
+                target: currentPost.id
+            })
+        );
+
+        $("modal-like").textContent = liked ? "♥" : "♡";
+
+        $("modal-like").classList.toggle(
+            "liked",
+            Boolean(liked)
+        );
+
+    } catch (error) {
+
+        notify(error.message);
+    }
+}
+
+/* =================================
+   SHARE AND CINEMATIC MODE
+================================= */
+
+async function sharePost(post) {
+
+    const url = new URL(location.href);
+
+    url.hash = "";
+    url.search = "";
+    url.searchParams.set("post", post.id);
+
+    try {
+
+        if (navigator.share) {
+
+            await navigator.share({
+                title: "Vieron",
+                text: post.body || "A moment from Vieron",
+                url: url.toString()
+            });
+
+        } else {
+
+            await navigator.clipboard.writeText(url.toString());
+            notify("Post link copied.");
+        }
+
+    } catch (error) {
+
+        if (error.name !== "AbortError") {
+            notify("Unable to share this post.");
+        }
+    }
+}
+
+function shareCurrentPost() {
+
+    if (currentPost) sharePost(currentPost);
+}
+
+function cinematicMode() {
+
+    const media = $("modal-media");
+
+    if (media.requestFullscreen) {
+
+        media.requestFullscreen().catch(() => {
+
+            notify("Full screen is unavailable.");
+        });
+
+    } else {
+
+        notify("Full screen is unavailable on this browser.");
+    }
+}
+
+/* =================================
+   COMMENTS AND GUESTBOOK
+================================= */
+
+function renderComments(items, target) {
+
+    target.replaceChildren();
+
+    if (!items.length) {
+
+        target.append(
+            element("p", "empty", "No comments yet.")
+        );
+
+        return;
+    }
+
+    items.forEach(comment => {
+
+        const card = element("div", "comment");
+
+        card.append(
+            element("strong", "", comment.nickname),
+            element("p", "", comment.body),
+            element("small", "", formatDate(comment.created_at))
+        );
+
+        target.append(card);
+    });
+}
+
+async function loadComments(postId) {
+
+    const comments = await check(
+
+        publicDB.from("comments")
+            .select("id,nickname,body,created_at")
+            .eq("post_id", postId)
+            .order("created_at")
+    );
+
+    if (currentPost?.id === postId) {
+
+        renderComments(
+            comments || [],
+            $("post-comments")
+        );
+    }
+}
+
+async function loadGuestbook() {
+
+    const comments = await check(
+
+        publicDB.from("comments")
+            .select("id,nickname,body,created_at")
+            .is("post_id", null)
+            .order("created_at")
+    );
+
+    renderComments(
+        comments || [],
+        $("guestbook-comments")
+    );
+}
+
+protectForm($("comment-form"), async (data, form) => {
+
+    if (!currentPost) return;
+
+    const postId = currentPost.id;
+
+    await check(
+
+        publicDB.rpc("add_comment", {
+            target: postId,
+            nick: data.get("nick"),
+            message: data.get("body")
+        })
+    );
+
+    form.reset();
+
+    await loadComments(postId);
+
+    notify("Comment published.");
+});
+
+protectForm($("guestbook-form"), async (data, form) => {
+
+    await check(
+
+        publicDB.rpc("add_comment", {
+            target: null,
+            nick: data.get("nick"),
+            message: data.get("body")
+        })
+    );
+
+    form.reset();
+
+    await loadGuestbook();
+
+    notify("Message published.");
+});
+
+/* =================================
+   OWNER AUTHENTICATION
+================================= */
+
+async function openAdmin() {
+
+    closeModal();
+
+    $("public-site").classList.add("hidden");
+    $("admin").classList.remove("hidden");
+
+    window.scrollTo(0, 0);
+
+    try {
+
+        requireDatabase();
+
+        const { data } = await ownerDB.auth.getSession();
+
+        if (data.session) {
+
+            await authorizeOwner();
+        }
+
+    } catch (error) {
+
+        notify(error.message);
+    }
+}
+
+function openPublic() {
+
+    $("admin").classList.add("hidden");
+    $("public-site").classList.remove("hidden");
+
+    window.scrollTo(0, 0);
+
+    loadPublic();
+}
+
+async function authorizeOwner() {
+
+    try {
+
+        const stats = await check(
+            ownerDB.rpc("owner_stats")
+        );
+
+        ownerAuthorized = true;
+
+        $("admin-login").classList.add("hidden");
+        $("studio").classList.remove("hidden");
+        $("logout-button").classList.remove("hidden");
+
+        await loadAdmin(stats);
+
+    } catch (error) {
+
+        ownerAuthorized = false;
+
+        await ownerDB.auth.signOut();
+
+        $("studio").classList.add("hidden");
+        $("admin-login").classList.remove("hidden");
+
+        throw new Error("This account is not the authorized owner.");
+    }
+}
+
+protectForm($("login-form"), async (data, form) => {
+
+    await check(
+
+        ownerDB.auth.signInWithPassword({
+            email: data.get("email"),
+            password: data.get("password")
+        })
+    );
+
+    await authorizeOwner();
+
+    form.reset();
+
+    notify("Welcome to Vieron Studio.");
+});
+
+async function logout() {
+
+    if (ownerDB) await ownerDB.auth.signOut();
+
+    ownerAuthorized = false;
+
+    ownerPosts = [];
+    ownerStories = [];
+    ownerComments = [];
+
+    signedUrls.clear();
+
+    $("studio").classList.add("hidden");
+    $("logout-button").classList.add("hidden");
+    $("admin-login").classList.remove("hidden");
+
+    $("manage-posts").replaceChildren();
+    $("manage-comments").replaceChildren();
+    $("manage-stories").replaceChildren();
+
+    $("profile-form").reset();
+    $("settings-form").reset();
+
+    notify("Signed out.");
+}
+
+/* =================================
+   ADMIN NAVIGATION
+================================= */
+
+document.querySelectorAll("[data-admin]").forEach(tab => {
+
+    tab.addEventListener("click", () => {
+
+        document.querySelectorAll("[data-admin]").forEach(item => {
+
+            item.classList.toggle("active", item === tab);
+        });
+
+        document.querySelectorAll(".admin-section").forEach(section => {
+
+            section.classList.toggle(
+                "active",
+                section.id === "admin-" + tab.dataset.admin
+            );
+        });
+    });
+});
+
+/* =================================
+   ADMIN DATA
+================================= */
+
+async function loadAdmin(existingStats = null) {
+
+    if (!ownerAuthorized) {
+        throw new Error("Owner access required.");
+    }
+
+    const [stats, ownerProfile, allPosts, allStories, allComments] =
+        await Promise.all([
+
+            existingStats ||
+                check(ownerDB.rpc("owner_stats")),
+
+            check(
+                ownerDB.from("profile")
+                    .select("*")
+                    .eq("id", 1)
+                    .single()
+            ),
+
+            check(
+                ownerDB.from("posts")
+                    .select("*")
+                    .order("created_at", { ascending: false })
+            ),
+
+            check(
+                ownerDB.from("stories")
+                    .select("*")
+                    .order("created_at", { ascending: false })
+            ),
+
+            check(
+                ownerDB.from("comments")
+                    .select("*")
+                    .order("created_at", { ascending: false })
+            )
+        ]);
+
+    if (!ownerAuthorized) return;
+
+    profile = ownerProfile;
+
+    ownerPosts = allPosts || [];
+    ownerStories = allStories || [];
+    ownerComments = allComments || [];
+
+    ["visitors", "views", "likes", "comments", "posts"]
+        .forEach(name => {
+
+            $("stat-" + name).textContent =
+                Number(stats[name] || 0).toLocaleString();
+        });
+
+    const form = $("profile-form");
+
+    ["display_name", "username", "bio", "status", "mood"]
+        .forEach(name => {
+
+            form.elements[name].value = profile[name] || "";
+        });
+
+    $("settings-form").elements.maintenance.checked =
+        Boolean(profile.maintenance);
+
+    renderManagePosts();
+    renderManageStories();
+    renderManageComments();
+}
+
+/* =================================
+   WATERMARK
+================================= */
+
+async function addWatermark(file) {
+
+    if (!file.type.startsWith("image/")) return file;
+
+    if (file.type === "image/gif") return file;
+
+    const bitmap = await createImageBitmap(file);
+
+    const canvas = document.createElement("canvas");
+
+    canvas.width = bitmap.width;
+    canvas.height = bitmap.height;
+
+    const context = canvas.getContext("2d");
+
+    context.drawImage(bitmap, 0, 0);
+
+    bitmap.close();
+
+    const fontSize = Math.max(
+        16,
+        Math.round(canvas.width * 0.025)
+    );
+
+    context.font = `bold ${fontSize}px Arial`;
+    context.fillStyle = "rgba(255,255,255,0.75)";
+    context.shadowColor = "rgba(0,0,0,0.8)";
+    context.shadowBlur = 5;
+    context.textAlign = "right";
+
+    context.fillText(
+        "V I E R O N",
+        canvas.width - fontSize,
+        canvas.height - fontSize
+    );
+
+    const blob = await new Promise(resolve => {
+
+        canvas.toBlob(resolve, "image/jpeg", 0.92);
+    });
+
+    if (!blob) throw new Error("Unable to watermark photo.");
+
+    return new File(
+        [blob],
+        file.name.replace(/\.[^.]+$/, "") + "-vieron.jpg",
+        { type: "image/jpeg" }
+    );
+}
+
+/* =================================
+   UPLOAD MEDIA
+================================= */
+
+async function uploadMedia(file, watermark = false) {
+
+    if (!ownerAuthorized) {
+        throw new Error("Owner access required.");
+    }
+
+    if (!file || !file.size) return null;
+
+    if (watermark) file = await addWatermark(file);
+
+    const allowedTypes = [
+
+        "image/jpeg",
+        "image/png",
+        "image/webp",
+        "image/gif",
+        "video/mp4",
+        "video/webm",
+        "audio/mpeg",
+        "audio/mp4",
+        "audio/wav",
+        "audio/ogg"
+    ];
+
+    if (!allowedTypes.includes(file.type)) {
+        throw new Error("Unsupported file format: " + file.type);
+    }
+
+    if (file.size > 50 * 1024 * 1024) {
+        throw new Error("Maximum file size is 50 MB.");
+    }
+
+    const safeName = file.name.replace(
+        /[^a-zA-Z0-9._-]/g,
+        "_"
+    );
+
+    const path = crypto.randomUUID() + "-" + safeName;
+
+    await check(
+
+        ownerDB.storage
+            .from("media")
+            .upload(path, file, {
+                contentType: file.type,
+                upsert: false
+            })
+    );
+
+    return {
+        path: path,
+        type: file.type.split("/")[0]
+    };
+}
+
+/* =================================
+   CREATE POST
+================================= */
+
+protectForm($("post-form"), async (data, form) => {
+
+    if (!ownerAuthorized) {
+        throw new Error("Owner access required.");
+    }
+
+    const kind = data.get("kind");
+    const caption = data.get("body").trim();
+
+    const files = data.getAll("media")
+        .filter(file => file.size > 0);
+
+    if (!caption && !files.length) {
+
+        throw new Error("Write a caption or select media.");
+    }
+
+    const expectedType = {
+        photo: "image/",
+        video: "video/",
+        audio: "audio/"
+    }[kind];
+
+    if (expectedType && !files.length) {
+
+        throw new Error("Select media for this post type.");
+    }
+
+    if (kind === "text" && files.length) {
+
+        throw new Error("Choose a media post type.");
+    }
+
+    if (expectedType && files.some(
+        file => !file.type.startsWith(expectedType)
+    )) {
+
+        throw new Error("Media does not match the post type.");
+    }
+
+    notify("Uploading content...");
+
+    const media = [];
+
+    for (const file of files) {
+
+        media.push(
+            await uploadMedia(file, data.has("watermark"))
+        );
+    }
+
+    const soundtrack = await uploadMedia(
+        data.get("soundtrack")
+    );
+
+    const publishAt = data.get("date")
+        ? new Date(data.get("date")).toISOString()
+        : new Date().toISOString();
+
+    await check(
+
+        ownerDB.from("posts").insert({
+
+            body: caption,
+            kind: kind,
+            media: media,
+            state: data.get("state"),
+            pinned: data.has("pinned"),
+            publish_at: publishAt,
+            soundtrack: soundtrack?.path || null
+        })
+    );
+
+    form.reset();
+
+    await loadAdmin();
+
+    notify("Post saved successfully.");
+});
+
+/* =================================
+   MANAGE POSTS
+================================= */
+
+function renderManagePosts() {
+
+    const container = $("manage-posts");
+
+    container.replaceChildren();
+
+    if (!ownerPosts.length) {
+
+        container.append(
+            element("div", "empty", "No posts yet.")
+        );
+
+        return;
+    }
+
+    ownerPosts.forEach(post => {
+
+        const card = element("div", "manage-item");
+
+        const status =
+            post.state === "published" && !isPublished(post)
+                ? "scheduled"
+                : post.state;
+
+        card.append(
+
+            element(
+                "strong",
+                "",
+                post.kind.toUpperCase() + " · " + status
+            ),
+
+            element(
+                "p",
+                "muted",
+                formatDate(post.publish_at)
+            )
+        );
+
+        const caption = element("textarea");
+
+        caption.value = post.body || "";
+
+        card.append(caption);
+
+        const actions = element("div", "manage-actions");
+
+        actions.append(
+
+            button("Save edit", () => ownerAction(() =>
+
+                check(
+                    ownerDB.from("posts")
+                        .update({ body: caption.value })
+                        .eq("id", post.id)
+                )
+            )),
+
+            button("Publish now", () => ownerAction(() =>
+
+                check(
+                    ownerDB.from("posts")
+                        .update({
+                            state: "published",
+                            publish_at: new Date().toISOString()
+                        })
+                        .eq("id", post.id)
+                )
+            )),
+
+            button("Draft", () => ownerAction(() =>
+
+                check(
+                    ownerDB.from("posts")
+                        .update({ state: "draft" })
+                        .eq("id", post.id)
+                )
+            )),
+
+            button("Archive", () => ownerAction(() =>
+
+                check(
+                    ownerDB.from("posts")
+                        .update({ state: "archived" })
+                        .eq("id", post.id)
+                )
+            )),
+
+            button(post.pinned ? "Unpin" : "Pin", () =>
+
+                ownerAction(() =>
+
+                    check(
+                        ownerDB.from("posts")
+                            .update({ pinned: !post.pinned })
+                            .eq("id", post.id)
+                    )
+                )
+            ),
+
+            button("Delete", () => {
+
+                if (!confirm("Permanently delete this post?")) return;
+
+                ownerAction(() =>
+
+                    check(
+                        ownerDB.from("posts")
+                            .delete()
+                            .eq("id", post.id)
+                    )
+                );
+
+            }, "danger")
+        );
+
+        card.append(actions);
+
+        container.append(card);
+    });
+}
+
+/* =================================
+   CREATE AND MANAGE STORIES
+================================= */
+
+protectForm($("story-form"), async (data, form) => {
+
+    const media = await uploadMedia(data.get("media"));
+
+    if (!media) throw new Error("Select a photo or video.");
+
+    if (!["image", "video"].includes(media.type)) {
+
+        throw new Error("Stories require photos or videos.");
+    }
+
+    await check(
+
+        ownerDB.from("stories").insert({
+
+            title: data.get("title").trim(),
+            media: media,
+            highlight: data.has("highlight")
+        })
+    );
+
+    form.reset();
+
+    await loadAdmin();
+
+    notify("Story published.");
+});
+
+function renderManageStories() {
+
+    const container = $("manage-stories");
+
+    container.replaceChildren();
+
+    ownerStories.forEach(story => {
+
+        const card = element("div", "manage-item");
+
+        const expired =
+            Date.now() - new Date(story.created_at).getTime()
+            >= 86400000;
+
+        card.append(
+
+            element("strong", "", story.title),
+
+            element(
+                "p",
+                "muted",
+                story.highlight
+                    ? "Permanent highlight"
+                    : expired
+                        ? "Expired"
+                        : "Active story"
+            ),
+
+            button(
+                story.highlight ? "Remove highlight" : "Add highlight",
+                () => ownerAction(() =>
+
+                    check(
+                        ownerDB.from("stories")
+                            .update({ highlight: !story.highlight })
+                            .eq("id", story.id)
+                    )
+                )
+            ),
+
+            button("Delete", () => {
+
+                if (!confirm("Delete this story?")) return;
+
+                ownerAction(() =>
+
+                    check(
+                        ownerDB.from("stories")
+                            .delete()
+                            .eq("id", story.id)
+                    )
+                );
+
+            }, "danger")
+        );
+
+        container.append(card);
+    });
+}
+
+/* =================================
+   MODERATE COMMENTS
+================================= */
+
+function renderManageComments() {
+
+    const container = $("manage-comments");
+
+    container.replaceChildren();
+
+    if (!ownerComments.length) {
+
+        container.append(
+            element("div", "empty", "No comments yet.")
+        );
+
+        return;
+    }
+
+    ownerComments.forEach(comment => {
+
+        const card = element("div", "manage-item");
+
+        card.append(
+
+            element("strong", "", comment.nickname),
+
+            element(
+                "p",
+                "muted",
+                comment.post_id ? "Post comment" : "Guestbook"
+            ),
+
+            element("p", "", comment.body),
+
+            button("Delete", () => {
+
+                if (!confirm("Delete this comment?")) return;
+
+                ownerAction(() =>
+
+                    check(
+                        ownerDB.from("comments")
+                            .delete()
+                            .eq("id", comment.id)
+                    )
+                );
+
+            }, "danger")
+        );
+
+        container.append(card);
+    });
+}
+
+/* =================================
+   EDIT PROFILE
+================================= */
+
+protectForm($("profile-form"), async data => {
+
+    if (!ownerAuthorized) {
+        throw new Error("Owner access required.");
+    }
+
+    const update = {
+
+        display_name: data.get("display_name").trim(),
+        username: data.get("username").trim().replace(/^@/, ""),
+        bio: data.get("bio"),
+        status: data.get("status"),
+        mood: data.get("mood")
+    };
+
+    if (!update.display_name || !update.username) {
+
+        throw new Error("Name and username are required.");
+    }
+
+    for (const name of ["avatar", "cover", "logo"]) {
+
+        const file = data.get(name);
+
+        if (file?.size && !file.type.startsWith("image/")) {
+
+            throw new Error("Profile media must be an image.");
+        }
+
+        const media = await uploadMedia(file);
+
+        if (media) update[name] = media.path;
+    }
+
+    await check(
+
+        ownerDB.from("profile")
+            .update(update)
+            .eq("id", 1)
+    );
+
+    signedUrls.clear();
+
+    await loadAdmin();
+
+    $("profile-form").querySelectorAll(
+        'input[type="file"]'
+    ).forEach(input => {
+
+        input.value = "";
+    });
+
+    notify("Profile updated.");
+});
+
+/* =================================
+   WEBSITE SETTINGS
+================================= */
+
+protectForm($("settings-form"), async data => {
+
+    if (!ownerAuthorized) {
+        throw new Error("Owner access required.");
+    }
+
+    await check(
+
+        ownerDB.from("profile")
+            .update({
+                maintenance: data.has("maintenance")
+            })
+            .eq("id", 1)
+    );
+
+    signedUrls.clear();
+
+    await loadAdmin();
+
+    notify("Website settings saved.");
+});
+
+/* =================================
+   BACKUP EXPORT
+================================= */
+
+function exportData() {
+
+    if (!ownerAuthorized) {
+
+        notify("Owner access required.");
+
+        return;
+    }
+
+    const data = {
+
+        exported_at: new Date().toISOString(),
+
+        profile: profile,
+
+        posts: ownerPosts,
+
+        stories: ownerStories,
+
+        comments: ownerComments
+    };
+
+    const blob = new Blob(
+
+        [JSON.stringify(data, null, 2)],
+
+        { type: "application/json" }
+    );
+
+    const url = URL.createObjectURL(blob);
+
+    const link = document.createElement("a");
+
+    link.href = url;
+    link.download = "vieron-backup.json";
+    link.click();
+
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+    notify("Data exported.");
+}
+
+/* =================================
+   INITIALIZE WEBSITE
+================================= */
+
+$("year").textContent = new Date().getFullYear();
+
+window.addEventListener("load", () => {
+
+    setTimeout(() => {
+
+        $("splash").style.opacity = "0";
+
+        setTimeout(() => {
+
+            $("splash").classList.add("hidden");
+
+        }, 500);
+
+    }, 800);
+
+    loadPublic();
+
+    if (location.hash === "#admin") {
+        openAdmin();
+    }
+});
+
+/* Refresh published and scheduled posts. */
+
+setInterval(() => {
+
+    if (!$("public-site").classList.contains("hidden") &&
+        $("post-modal").classList.contains("hidden")) {
+
+        loadPublic();
+    }
+
+}, 60000);
+
+</script>
+
+</body>
+</html>
