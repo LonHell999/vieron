@@ -2778,17 +2778,12 @@ function listenerLabel(t){
 
     if(!r) return 'Listeners: —';
 
-    return listenerFormat(r.display_count) +
-        (
-            r.display_count === 1
-                ? ' listener'
-                : ' listeners'
-        ) +
-        (
-            r.adjusted
-                ? ' (adjusted)'
-                : ''
-        );
+  return listenerFormat(r.display_count) +
+    (
+        r.display_count === 1
+            ? ' listener'
+            : ' listeners'
+    );
 }
 
 function listenerNode(){
