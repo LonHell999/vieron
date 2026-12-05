@@ -1,8 +1,6 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#101010">
@@ -14,466 +12,1317 @@
 <style>
 
 /* =========================================
-   VIERON V2.0 — DESIGN SYSTEM
+   VIERON V2.1 — SOUND EDITION
 ========================================= */
 
 :root {
-    --bg: #0c0c0e;
-    --panel: #151518;
-    --ink: #f5f5f5;
-    --muted: #999;
-    --line: #303035;
-    --accent: #fff;
-    --radius: 20px;
-    --font: system-ui;
+    --bg:#0c0c0e;
+    --panel:#151518;
+    --ink:#f5f5f5;
+    --muted:#999;
+    --line:#303035;
+    --accent:#fff;
+    --radius:20px;
+    --font:system-ui;
+    --sound-bg:#151517;
+    --sound-line:#343438;
+    --sound-ink:#f7f7f8;
+    --sound-muted:#a7a7ae;
 }
 
 * {
-    box-sizing: border-box;
+    box-sizing:border-box;
 }
 
 body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--ink);
-    font: 15px var(--font);
-    padding-bottom: 100px;
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font:15px var(--font);
+    padding-bottom:150px;
 }
 
 body.light {
-    --bg: #f5f5f5;
-    --panel: #fff;
-    --ink: #151515;
-    --line: #ddd;
-    --accent: #111;
+    --bg:#f5f5f5;
+    --panel:#fff;
+    --ink:#151515;
+    --line:#ddd;
+    --accent:#111;
 }
 
-button, input, textarea, select {
-    font: inherit;
-    color: inherit;
-    background: var(--panel);
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    padding: 11px;
+button,input,textarea,select {
+    font:inherit;
+    color:inherit;
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:11px;
 }
 
 button {
-    cursor: pointer;
+    cursor:pointer;
 }
 
 button:hover {
-    filter: brightness(1.25);
+    filter:brightness(1.25);
+}
+
+button:disabled {
+    opacity:.5;
+    cursor:not-allowed;
 }
 
 button.primary {
-    background: var(--ink);
-    color: var(--bg);
-    font-weight: 700;
+    background:var(--ink);
+    color:var(--bg);
+    font-weight:700;
 }
 
-input, textarea, select {
-    max-width: 100%;
-    width: 100%;
+input,textarea,select {
+    max-width:100%;
+    width:100%;
 }
 
 input[type=checkbox] {
-    width: auto;
+    width:auto;
 }
 
 textarea {
-    min-height: 100px;
+    min-height:100px;
 }
 
-/* HEADER */
-
 header {
-    position: sticky;
-    top: 0;
-    z-index: 5;
-    background: var(--bg);
-    border-bottom: 1px solid var(--line);
-    padding: 16px 5%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
+    position:sticky;
+    top:0;
+    z-index:5;
+    background:var(--bg);
+    border-bottom:1px solid var(--line);
+    padding:16px 5%;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
 }
 
 .brand {
-    letter-spacing: .35em;
-    font-weight: 900;
-    font-size: 21px;
+    letter-spacing:.35em;
+    font-weight:900;
+    font-size:21px;
 }
 
 main {
-    max-width: 1100px;
-    margin: auto;
-    padding: 24px;
+    max-width:1100px;
+    margin:auto;
+    padding:24px;
 }
 
-/* PROFILE */
-
 .cover {
-    height: 250px;
-    border-radius: var(--radius);
-    background: repeating-radial-gradient(
+    height:250px;
+    border-radius:var(--radius);
+    background:repeating-radial-gradient(
         ellipse at 85% 10%,
         #222 0,
         #222 1px,
         #111 2px,
         #111 20px
     );
-    overflow: hidden;
+    overflow:hidden;
 }
 
 .cover img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
+    width:100%;
+    height:100%;
+    object-fit:cover;
 }
 
 .avatar {
-    width: 112px;
-    height: 112px;
-    border: 5px solid var(--bg);
-    border-radius: 50%;
-    background: #333;
-    display: grid;
-    place-items: center;
-    overflow: hidden;
-    font-size: 40px;
-    margin-top: -45px;
-    position: relative;
-    color: white;
+    width:112px;
+    height:112px;
+    border:5px solid var(--bg);
+    border-radius:50%;
+    background:#333;
+    display:grid;
+    place-items:center;
+    overflow:hidden;
+    font-size:40px;
+    margin-top:-45px;
+    position:relative;
+    color:white;
 }
 
 .avatar img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
+    width:100%;
+    height:100%;
+    object-fit:cover;
 }
 
-h1, h2, h3, p {
-    margin: 0 0 12px;
+h1,h2,h3,p {
+    margin:0 0 12px;
 }
 
-small, .muted {
-    color: var(--muted);
+small,.muted {
+    color:var(--muted);
 }
 
 .panel {
-    background: var(--panel);
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    padding: 20px;
-    margin: 16px 0;
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:20px;
+    margin:16px 0;
 }
 
 .row {
-    display: flex;
-    gap: 10px;
-    align-items: center;
-    flex-wrap: wrap;
+    display:flex;
+    gap:10px;
+    align-items:center;
+    flex-wrap:wrap;
 }
 
 .spread {
-    justify-content: space-between;
+    justify-content:space-between;
 }
 
 /* NAVIGATION */
 
 .tabs {
-    display: flex;
-    gap: 8px;
-    overflow: auto;
-    padding: 12px 0;
+    display:flex;
+    gap:8px;
+    overflow:auto;
+    padding:12px 0;
 }
 
 .tabs button {
-    white-space: nowrap;
+    white-space:nowrap;
 }
 
 .active {
-    background: var(--ink);
-    color: var(--bg);
+    background:var(--ink);
+    color:var(--bg);
 }
 
 /* POSTS */
 
 .grid {
-    display: grid;
-    grid-template-columns: repeat(3,minmax(0,1fr));
-    gap: 8px;
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:8px;
 }
 
 .tile {
-    aspect-ratio: 1;
-    position: relative;
-    overflow: hidden;
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    background: var(--panel);
-    display: grid;
-    place-items: center;
-    cursor: pointer;
+    aspect-ratio:1;
+    position:relative;
+    overflow:hidden;
+    border:1px solid var(--line);
+    border-radius:12px;
+    background:var(--panel);
+    display:grid;
+    place-items:center;
+    cursor:pointer;
 }
 
-.tile img,
-.tile video {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
+.tile img,.tile video {
+    width:100%;
+    height:100%;
+    object-fit:cover;
 }
 
 .tile p {
-    padding: 15px;
-    overflow: hidden;
-    max-height: 100%;
-    overflow-wrap: anywhere;
+    padding:15px;
+    overflow:hidden;
+    max-height:100%;
+    overflow-wrap:anywhere;
 }
 
 .tag {
-    position: absolute;
-    top: 8px;
-    right: 8px;
-    background: #000b;
-    color: white;
-    border-radius: 8px;
-    padding: 5px;
-    font-size: 11px;
+    position:absolute;
+    top:8px;
+    right:8px;
+    background:#000b;
+    color:white;
+    border-radius:8px;
+    padding:5px;
+    font-size:11px;
 }
 
 .feed {
-    max-width: 650px;
-    margin: auto;
+    max-width:650px;
+    margin:auto;
 }
 
-.media img,
-.media video {
-    width: 100%;
-    max-height: 75vh;
-    object-fit: contain;
-    background: #080808;
+.media img,.media video {
+    width:100%;
+    max-height:75vh;
+    object-fit:contain;
+    background:#080808;
 }
 
 .media audio {
-    width: 100%;
+    width:100%;
 }
 
 /* STORIES */
 
 .story {
-    width: 76px;
-    flex: none;
-    text-align: center;
-    cursor: pointer;
+    width:76px;
+    flex:none;
+    text-align:center;
+    cursor:pointer;
 }
 
-.story img,
-.story .circle {
-    width: 68px;
-    height: 68px;
-    border: 2px solid var(--muted);
-    border-radius: 50%;
-    object-fit: cover;
-    display: grid;
-    place-items: center;
+.story img,.story .circle {
+    width:68px;
+    height:68px;
+    border:2px solid var(--muted);
+    border-radius:50%;
+    object-fit:cover;
+    display:grid;
+    place-items:center;
 }
 
 .stories {
-    display: flex;
-    gap: 14px;
-    overflow: auto;
-    padding: 12px 0;
-}
-
-/* VIERON SOUND */
-
-.player {
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    z-index: 8;
-    background: var(--panel);
-    border-top: 1px solid var(--line);
-    padding: 12px 4%;
-    display: flex;
-    gap: 10px;
-    align-items: center;
-}
-
-.player audio {
-    flex: 1;
-    min-width: 100px;
-}
-
-.player img {
-    width: 48px;
-    height: 48px;
-    object-fit: cover;
-    border-radius: 8px;
+    display:flex;
+    gap:14px;
+    overflow:auto;
+    padding:12px 0;
 }
 
 /* MODALS */
 
 dialog {
-    background: var(--panel);
-    color: var(--ink);
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    width: min(850px,96vw);
-    max-height: 94vh;
-    padding: 20px;
+    background:var(--panel);
+    color:var(--ink);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    width:min(850px,96vw);
+    max-height:94vh;
+    padding:20px;
 }
 
 dialog::backdrop {
-    background: #000c;
-    backdrop-filter: blur(8px);
+    background:#000c;
+    backdrop-filter:blur(8px);
 }
 
-/* ADMIN STUDIO */
+/* ADMIN */
 
 .form {
-    display: grid;
-    gap: 12px;
+    display:grid;
+    gap:12px;
 }
 
 .form label {
-    display: grid;
-    gap: 5px;
-    color: var(--muted);
+    display:grid;
+    gap:5px;
+    color:var(--muted);
 }
 
 .stats {
-    display: grid;
-    grid-template-columns: repeat(
+    display:grid;
+    grid-template-columns:repeat(
         auto-fit,minmax(130px,1fr)
     );
-    gap: 10px;
+    gap:10px;
 }
 
 .stat {
-    padding: 20px;
-    border: 1px solid var(--line);
-    border-radius: 15px;
+    padding:20px;
+    border:1px solid var(--line);
+    border-radius:15px;
 }
 
 .stat b {
-    display: block;
-    font-size: 28px;
+    display:block;
+    font-size:28px;
 }
 
 .comment {
-    padding: 12px 0;
-    border-bottom: 1px solid var(--line);
-    overflow-wrap: anywhere;
+    padding:12px 0;
+    border-bottom:1px solid var(--line);
+    overflow-wrap:anywhere;
 }
 
 .notice {
-    position: fixed;
-    top: 80px;
-    right: 15px;
-    z-index: 30;
-    background: var(--ink);
-    color: var(--bg);
-    padding: 15px;
-    border-radius: 12px;
-    max-width: 90vw;
+    position:fixed;
+    top:80px;
+    right:15px;
+    z-index:30;
+    background:var(--ink);
+    color:var(--bg);
+    padding:15px;
+    border-radius:12px;
+    max-width:90vw;
 }
 
-/* WELCOME ANIMATION */
+/* WELCOME SCREEN */
 
 .splash {
-    position: fixed;
-    inset: 0;
-    background: #080808;
-    color: white;
-    display: grid;
-    place-items: center;
-    z-index: 50;
-    letter-spacing: .5em;
-    font-size: 32px;
-    animation: fade 1.2s forwards;
-    pointer-events: none;
+    position:fixed;
+    inset:0;
+    background:#080808;
+    color:white;
+    display:grid;
+    place-items:center;
+    z-index:50;
+    letter-spacing:.5em;
+    font-size:32px;
+    animation:fade 1.2s forwards;
+    pointer-events:none;
 }
 
 @keyframes fade {
     0%,55% {
-        opacity: 1;
+        opacity:1;
     }
     100% {
-        opacity: 0;
-        visibility: hidden;
+        opacity:0;
+        visibility:hidden;
     }
 }
 
 [hidden] {
-    display: none !important;
+    display:none!important;
 }
 
 .reel video {
-    height: 75vh;
-    width: 100%;
-    object-fit: contain;
+    height:75vh;
+    width:100%;
+    object-fit:contain;
 }
 
 .progress {
-    width: 100%;
+    width:100%;
 }
 
 a {
-    color: inherit;
+    color:inherit;
 }
 
 footer {
-    text-align: center;
-    padding: 35px;
-    color: var(--muted);
+    text-align:center;
+    padding:35px;
+    color:var(--muted);
+}
+
+/* =========================================
+   VIERON SOUND — PREMIUM MUSIC SYSTEM
+========================================= */
+
+.sound-shell,
+.sound-library,
+.sound-inline,
+.sound-dock {
+    font-family:system-ui,-apple-system,
+        BlinkMacSystemFont,'Segoe UI',sans-serif;
+}
+
+.sound-shell,.sound-inline {
+    background:linear-gradient(
+        150deg,#252528 0%,#151517 54%,#101012 100%
+    );
+    color:var(--sound-ink);
+    border:1px solid var(--sound-line);
+    border-radius:24px;
+    padding:clamp(16px,3vw,30px);
+    margin:14px 0;
+    overflow:hidden;
+    direction:ltr;
+    text-align:left;
+}
+
+.sound-shell button,
+.sound-inline button,
+.sound-dock button {
+    color:var(--sound-ink);
+    background:transparent;
+    border:0;
+    box-shadow:none;
+    padding:0;
+    filter:none;
+}
+
+.sound-shell button:hover,
+.sound-inline button:hover,
+.sound-dock button:hover {
+    background:#ffffff12;
+}
+
+.sound-shell small,
+.sound-inline small,
+.sound-dock small {
+    color:var(--sound-muted);
+}
+
+.sound-icon {
+    width:38px;
+    height:38px;
+    flex:none;
+    display:inline-grid;
+    place-items:center;
+    border-radius:50%!important;
+    position:relative;
+    line-height:1;
+}
+
+.sound-icon svg {
+    width:20px;
+    height:20px;
+    display:block;
+    stroke:currentColor;
+    fill:none;
+    stroke-width:1.8;
+    stroke-linecap:round;
+    stroke-linejoin:round;
+    pointer-events:none;
+}
+
+.sound-icon.is-on {
+    color:#fff;
+    background:#ffffff1c;
+}
+
+.sound-icon.is-on:after {
+    content:'';
+    position:absolute;
+    bottom:1px;
+    width:4px;
+    height:4px;
+    background:#fff;
+    border-radius:50%;
+}
+
+.sound-icon.sound-play {
+    background:#f8f8f8!important;
+    color:#111!important;
+    width:50px;
+    height:50px;
+}
+
+.sound-icon.sound-play:hover {
+    transform:scale(1.04);
+}
+
+.sound-icon.sound-play svg {
+    width:23px;
+    height:23px;
+    fill:currentColor;
+    stroke-width:1.4;
+}
+
+/* ALBUM ARTWORK */
+
+.sound-art {
+    width:100%;
+    aspect-ratio:1;
+    position:relative;
+    overflow:hidden;
+    border-radius:16px;
+    background:repeating-radial-gradient(
+        circle at center,
+        #353537 0 1px,
+        #171719 2px 6px
+    );
+    display:grid;
+    place-items:center;
+    color:#fff;
+    isolation:isolate;
+    flex:none;
+}
+
+.sound-art:before {
+    content:'V';
+    font-weight:800;
+    font-size:clamp(18px,5vw,68px);
+    display:grid;
+    place-items:center;
+    width:35%;
+    aspect-ratio:1;
+    background:#dadadd;
+    color:#151515;
+    border-radius:50%;
+    letter-spacing:-.08em;
+}
+
+.sound-art img {
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    z-index:1;
+    background:#181818;
+}
+
+.sound-art img[hidden] {
+    display:none!important;
+}
+
+.sound-kicker {
+    font-size:10px;
+    letter-spacing:.25em;
+    font-weight:750;
+    text-transform:uppercase;
+    color:var(--sound-muted);
+}
+
+.sound-head {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:18px;
+    gap:12px;
+}
+
+.sound-head strong {
+    font-size:12px;
+    letter-spacing:.12em;
+}
+
+/* EXPANDED PLAYER */
+
+.sound-hero {
+    display:grid;
+    grid-template-columns:minmax(0,.82fr) minmax(0,1fr);
+    gap:clamp(20px,4vw,40px);
+    align-items:center;
+}
+
+.sound-hero>.sound-art {
+    max-width:340px;
+    justify-self:center;
+    box-shadow:0 18px 40px #0006;
+}
+
+.sound-info {
+    min-width:0;
+}
+
+.sound-title {
+    font-size:clamp(23px,4vw,38px);
+    line-height:1.1;
+    letter-spacing:-.04em;
+    overflow-wrap:anywhere;
+    margin:8px 0;
+}
+
+.sound-artist {
+    color:var(--sound-muted);
+    font-size:14px;
+    margin:0 0 6px;
+    overflow-wrap:anywhere;
+}
+
+.sound-category {
+    font-size:11px;
+    color:#aaa;
+    overflow-wrap:anywhere;
+}
+
+.sound-controls {
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:clamp(4px,2vw,14px);
+    margin:12px 0;
+}
+
+.sound-shell .sound-play {
+    width:58px;
+    height:58px;
+}
+
+.sound-range-row {
+    display:flex;
+    align-items:center;
+    gap:9px;
+    color:var(--sound-muted);
+    font-variant-numeric:tabular-nums;
+    font-size:11px;
+    direction:ltr;
+}
+
+.sound-range-row span {
+    min-width:31px;
+    text-align:center;
+    white-space:nowrap;
+}
+
+/* CUSTOM PROGRESS AND VOLUME */
+
+input.sound-range {
+    --fill:0%;
+    appearance:none;
+    -webkit-appearance:none;
+    min-width:0;
+    flex:1;
+    width:100%;
+    height:4px;
+    margin:0;
+    padding:0;
+    border:0;
+    border-radius:20px;
+    background:linear-gradient(
+        to right,
+        #f0f0f0 0%,
+        #f0f0f0 var(--fill),
+        #49494e var(--fill),
+        #49494e 100%
+    );
+    cursor:pointer;
+    outline-offset:7px;
+}
+
+input.sound-range::-webkit-slider-thumb {
+    appearance:none;
+    width:12px;
+    height:12px;
+    background:#fff;
+    border:0;
+    border-radius:50%;
+    box-shadow:0 0 0 2px #151517;
+}
+
+input.sound-range::-moz-range-thumb {
+    width:12px;
+    height:12px;
+    background:#fff;
+    border:0;
+    border-radius:50%;
+}
+
+input.sound-range:disabled {
+    opacity:.55;
+    cursor:default;
+}
+
+/* ANIMATED PLAYBACK BARS */
+
+.sound-wave {
+    height:44px;
+    display:flex;
+    gap:3px;
+    align-items:center;
+    margin:14px 0 7px;
+    overflow:hidden;
+    justify-content:space-between;
+}
+
+.sound-wave i {
+    width:3px;
+    flex:1;
+    max-width:5px;
+    height:var(--h);
+    border-radius:5px;
+    background:#999;
+    opacity:.36;
+    transform-origin:center;
+}
+
+.sound-wave.playing i {
+    animation:soundPulse .75s ease-in-out infinite alternate;
+    animation-delay:var(--d);
+    opacity:.82;
+    background:#eaeaea;
+}
+
+@keyframes soundPulse {
+    from {
+        transform:scaleY(.35);
+    }
+    to {
+        transform:scaleY(1);
+    }
+}
+
+.sound-wave-label {
+    font-size:9px;
+    color:#909096;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+}
+
+.sound-status {
+    font-size:11px;
+    color:#b9b9be;
+    min-height:16px;
+    margin:10px 0 0;
+}
+
+.sound-extras {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    flex-wrap:wrap;
+    margin-top:10px;
+}
+
+.sound-volume {
+    display:flex;
+    align-items:center;
+    gap:7px;
+    min-width:0;
+    width:122px;
+}
+
+.sound-volume input {
+    max-width:75px;
+}
+
+/* PLAY QUEUE */
+
+.sound-queue {
+    border-top:1px solid #343438;
+    margin-top:16px;
+    padding-top:14px;
+    max-height:260px;
+    overflow:auto;
+}
+
+.sound-queue h3 {
+    font-size:13px;
+    margin:0 0 8px;
+}
+
+.sound-queue-item {
+    display:flex;
+    align-items:center;
+    width:100%;
+    gap:12px;
+    text-align:left;
+    border-radius:10px!important;
+    padding:8px!important;
+}
+
+.sound-queue-item .sound-art {
+    width:38px;
+    border-radius:6px;
+}
+
+.sound-queue-item .sound-art:before {
+    font-size:15px;
+}
+
+.sound-queue-item .sound-copy {
+    flex:1;
+    min-width:0;
+}
+
+.sound-queue-item .sound-copy strong,
+.sound-queue-item .sound-copy small {
+    display:block;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+}
+
+.sound-queue-item.selected {
+    background:#ffffff12!important;
+}
+
+.sound-queue-item.selected .sound-index {
+    color:white;
+}
+
+.sound-index {
+    font-size:11px;
+    color:#9b9ba0;
+    width:23px;
+    text-align:center;
+    flex:none;
+}
+
+/* =========================================
+   STICKY BOTTOM MUSIC PLAYER
+========================================= */
+
+.sound-dock {
+    position:fixed;
+    z-index:8;
+    bottom:0;
+    left:0;
+    right:0;
+    display:grid;
+    grid-template-columns:
+        minmax(160px,1fr)
+        minmax(250px,1.4fr)
+        minmax(140px,.75fr);
+    gap:clamp(12px,2.5vw,35px);
+    align-items:center;
+    padding:12px max(20px,4vw)
+        calc(12px + env(safe-area-inset-bottom));
+    background:#151517f5;
+    backdrop-filter:blur(24px);
+    border-top:1px solid #343438;
+    color:var(--sound-ink);
+    box-shadow:0 -8px 40px #0004;
+    direction:ltr;
+}
+
+.sound-dock .sound-art {
+    width:58px;
+    border-radius:10px;
+    cursor:pointer;
+}
+
+.sound-dock .sound-art:before {
+    font-size:20px;
+}
+
+.sound-dock .sound-left {
+    display:flex;
+    gap:12px;
+    align-items:center;
+    min-width:0;
+}
+
+.sound-dock .sound-copy {
+    min-width:0;
+    text-align:left;
+    flex:1;
+}
+
+.sound-dock .sound-copy strong,
+.sound-dock .sound-copy small {
+    display:block;
+    overflow:hidden;
+    white-space:nowrap;
+    text-overflow:ellipsis;
+}
+
+.sound-dock .sound-copy strong {
+    font-size:14px;
+}
+
+.sound-dock .sound-copy small {
+    font-size:12px;
+    margin-top:3px;
+}
+
+.sound-dock .sound-controls {
+    margin:0 0 6px;
+    gap:9px;
+}
+
+.sound-dock .sound-icon.sound-play {
+    width:40px;
+    height:40px;
+}
+
+.sound-dock .sound-icon {
+    width:32px;
+    height:32px;
+}
+
+.sound-dock .sound-icon svg {
+    width:18px;
+    height:18px;
+}
+
+.sound-dock .sound-right {
+    display:flex;
+    align-items:center;
+    justify-content:flex-end;
+    gap:6px;
+}
+
+.sound-dock .sound-status {
+    margin:2px 0 0;
+    text-align:center;
+    min-height:0;
+}
+
+.sound-dock .sound-status:empty {
+    display:none;
+}
+
+/* MINI PLAYER */
+
+.sound-dock.is-compact {
+    grid-template-columns:minmax(0,1fr) auto auto;
+    max-width:560px;
+    left:auto;
+    right:14px;
+    bottom:14px;
+    border:1px solid #343438;
+    border-radius:20px;
+    padding:10px;
+    gap:8px;
+}
+
+.sound-dock.is-compact .sound-range-row,
+.sound-dock.is-compact .sound-volume,
+.sound-dock.is-compact .sound-extra-control,
+.sound-dock.is-compact .sound-status {
+    display:none;
+}
+
+.sound-dock.is-compact .sound-controls {
+    margin:0;
+}
+
+.sound-dock.is-compact .sound-art {
+    width:42px;
+}
+
+.sound-dock.is-compact .sound-right {
+    gap:2px;
+}
+
+/* =========================================
+   VIERON MUSIC LIBRARY
+========================================= */
+
+.sound-library {
+    grid-column:1/-1;
+    min-width:0;
+}
+
+.sound-library-banner {
+    display:flex;
+    align-items:flex-end;
+    justify-content:space-between;
+    gap:15px;
+    flex-wrap:wrap;
+    padding:25px;
+    border:1px solid var(--line);
+    border-radius:22px;
+    background:linear-gradient(135deg,#303033,#151517);
+    color:#fff;
+    margin-bottom:16px;
+}
+
+.sound-library-banner h2 {
+    font-size:clamp(28px,5vw,42px);
+    letter-spacing:-.05em;
+    margin:7px 0;
+}
+
+.sound-library-banner p {
+    color:#aaa;
+    margin:0;
+}
+
+.sound-library-banner button {
+    background:#fff;
+    color:#111;
+    border:0;
+    border-radius:30px;
+    font-weight:700;
+    display:flex;
+    align-items:center;
+    gap:8px;
+    padding:12px 20px;
+}
+
+.sound-library-banner button svg {
+    width:19px;
+    height:19px;
+}
+
+.sound-filters {
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+    margin:14px 0;
+}
+
+.sound-filters select {
+    width:auto;
+    max-width:100%;
+    min-width:120px;
+    flex:1;
+}
+
+.sound-track-row {
+    display:flex;
+    align-items:center;
+    gap:13px;
+    padding:12px;
+    border:1px solid var(--line);
+    border-radius:14px;
+    margin:8px 0;
+    background:var(--panel);
+    min-width:0;
+}
+
+.sound-track-row .sound-art {
+    width:54px;
+    border-radius:9px;
+}
+
+.sound-track-row .sound-art:before {
+    font-size:18px;
+}
+
+.sound-track-row .sound-copy {
+    flex:1;
+    min-width:0;
+}
+
+.sound-track-row .sound-copy strong,
+.sound-track-row .sound-copy small {
+    display:block;
+    overflow:hidden;
+    text-overflow:ellipsis;
+    white-space:nowrap;
+}
+
+.sound-track-row .sound-copy small {
+    margin-top:3px;
+    font-size:12px;
+}
+
+.sound-track-row button {
+    flex:none;
+}
+
+.sound-track-row .sound-icon {
+    border:1px solid var(--line);
+    color:var(--ink);
+    background:var(--panel);
+}
+
+.sound-track-row .sound-icon.sound-play {
+    background:var(--ink)!important;
+    color:var(--bg)!important;
+    width:40px;
+    height:40px;
+}
+
+.sound-track-row .sound-play svg {
+    width:17px;
+    height:17px;
+}
+
+.sound-row-open {
+    background:transparent;
+    border:0;
+    text-align:left;
+    padding:3px 0!important;
+    min-width:0;
+    flex:1!important;
+}
+
+.sound-row-open:hover {
+    text-decoration:underline;
+}
+
+.sound-tile-label {
+    position:absolute;
+    bottom:0;
+    left:0;
+    right:0;
+    padding:25px 12px 10px;
+    background:linear-gradient(transparent,#000d);
+    color:white;
+    font-weight:700;
+    overflow:hidden;
+    text-overflow:ellipsis;
+    white-space:nowrap;
+}
+
+.tile .sound-art {
+    border-radius:0;
+    width:100%;
+    height:100%;
+}
+
+.sound-inline {
+    padding:14px;
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.sound-inline .sound-art {
+    width:55px;
+    border-radius:8px;
+}
+
+.sound-inline .sound-art:before {
+    font-size:20px;
+}
+
+.sound-inline .sound-copy {
+    min-width:0;
+    flex:1;
+}
+
+.sound-inline .sound-copy strong,
+.sound-inline .sound-copy small {
+    display:block;
+    overflow:hidden;
+    white-space:nowrap;
+    text-overflow:ellipsis;
+}
+
+.sound-inline .sound-play {
+    width:42px;
+    height:42px;
+}
+
+.sound-inline .sound-copy button {
+    display:block;
+    text-align:left;
+    margin-top:4px;
+    color:#aaa;
+    font-size:12px;
+}
+
+#modal.sound-modal {
+    width:min(880px,96vw);
+}
+
+#modal.sound-modal>.row {
+    margin-bottom:8px;
+}
+
+#modalBody .sound-post-details {
+    padding:12px 0;
+}
+
+#modalBody .sound-post-details p {
+    white-space:pre-wrap;
+    overflow-wrap:anywhere;
+}
+
+.sound-shell button:focus-visible,
+.sound-dock button:focus-visible,
+.sound-inline button:focus-visible {
+    outline:2px solid #fff;
+    outline-offset:3px;
+}
+
+.sound-shell .sound-controls button:disabled,
+.sound-dock button:disabled {
+    opacity:.35;
+    cursor:default;
 }
 
 /* MOBILE RESPONSIVE */
 
+@media(max-width:760px) {
+
+    .sound-dock {
+        grid-template-columns:minmax(0,1fr) auto;
+        gap:6px 12px;
+        padding:9px 12px
+            calc(9px + env(safe-area-inset-bottom));
+    }
+
+    .sound-dock .sound-left {
+        grid-column:1;
+    }
+
+    .sound-dock .sound-center {
+        grid-row:2;
+        grid-column:1/-1;
+    }
+
+    .sound-dock .sound-right {
+        grid-column:2;
+        grid-row:1;
+    }
+
+    .sound-dock .sound-art {
+        width:44px;
+    }
+
+    .sound-dock .sound-controls {
+        margin:0 0 5px;
+    }
+
+    .sound-dock .sound-volume {
+        display:none;
+    }
+
+    .sound-dock .sound-extra-control {
+        display:none;
+    }
+
+    body {
+        padding-bottom:150px;
+    }
+
+    .sound-dock.is-compact {
+        left:8px;
+        right:8px;
+        bottom:8px;
+        grid-template-columns:1fr auto;
+    }
+
+    .sound-dock.is-compact .sound-center {
+        grid-row:2;
+        grid-column:1/-1;
+    }
+
+    .sound-hero {
+        grid-template-columns:1fr;
+    }
+
+    .sound-hero>.sound-art {
+        max-width:240px;
+    }
+
+    .sound-title {
+        font-size:28px;
+    }
+
+    .sound-shell {
+        padding:17px;
+    }
+
+    .sound-track-row {
+        gap:8px;
+        padding:8px;
+    }
+
+    .sound-track-row .sound-art {
+        width:44px;
+    }
+
+    .sound-track-row .sound-copy strong {
+        font-size:13px;
+    }
+}
+
 @media(max-width:600px) {
 
     main {
-        padding: 12px;
+        padding:12px;
     }
 
     .cover {
-        height: 165px;
+        height:165px;
     }
 
     .grid {
-        gap: 4px;
+        gap:4px;
     }
 
     .tile p {
-        font-size: 11px;
-        padding: 7px;
+        font-size:11px;
+        padding:7px;
     }
 
     .brand {
-        font-size: 16px;
-    }
-
-    .player {
-        flex-wrap: wrap;
-    }
-
-    .player audio {
-        width: 100%;
+        font-size:16px;
     }
 }
 
 @media(prefers-reduced-motion:reduce) {
 
     * {
-        animation: none !important;
+        animation:none!important;
     }
 
     .splash {
-        display: none;
+        display:none;
+    }
+
+    .sound-wave.playing i {
+        animation:none!important;
     }
 }
 
@@ -488,7 +1337,7 @@ footer {
     VIERON
 </div>
 
-<!-- HEADER -->
+<!-- WEBSITE HEADER -->
 
 <header>
 
@@ -508,9 +1357,13 @@ footer {
 
         </select>
 
-        <button id="theme">◐</button>
+        <button id="theme" title="Change theme">
+            ◐
+        </button>
 
-        <button id="homeButton">Home</button>
+        <button id="homeButton">
+            Home
+        </button>
 
     </div>
 
@@ -528,7 +1381,9 @@ footer {
 
         <div class="cover" id="cover"></div>
 
-        <div class="avatar" id="avatar">V</div>
+        <div class="avatar" id="avatar">
+            V
+        </div>
 
         <h1 id="name">Vieron ✓</h1>
 
@@ -556,9 +1411,11 @@ footer {
 
         <div class="row">
 
-            <input id="search"
-                   placeholder="Search captions, categories and hashtags"
-                   style="flex:1">
+            <input
+                id="search"
+                placeholder="Search songs, artists, captions and hashtags"
+                style="flex:1"
+            >
 
             <button id="layout">
                 Feed / Grid
@@ -566,14 +1423,16 @@ footer {
 
         </div>
 
-        <div id="posts"
-             class="grid"
-             style="margin-top:16px">
+        <div
+            id="posts"
+            class="grid"
+            style="margin-top:16px">
         </div>
 
-        <div id="guestbook"
-             class="panel"
-             hidden>
+        <div
+            id="guestbook"
+            class="panel"
+            hidden>
         </div>
 
     </div>
@@ -592,7 +1451,7 @@ footer {
 
 </main>
 
-<!-- ADMIN DASHBOARD -->
+<!-- PRIVATE ADMIN DASHBOARD -->
 
 <main id="admin" hidden>
 
@@ -610,15 +1469,19 @@ footer {
 
         <h2>Owner login</h2>
 
-        <input name="email"
-               type="email"
-               required
-               placeholder="Email">
+        <input
+            name="email"
+            type="email"
+            required
+            placeholder="Email"
+        >
 
-        <input name="password"
-               type="password"
-               required
-               placeholder="Password">
+        <input
+            name="password"
+            type="password"
+            required
+            placeholder="Password"
+        >
 
         <button class="primary">
             Sign in
@@ -636,13 +1499,15 @@ footer {
 
 </main>
 
-<!-- POST VIEWER -->
+<!-- POST AND MUSIC VIEWER -->
 
 <dialog id="modal">
 
     <div class="row spread">
 
-        <strong id="modalTitle">Vieron</strong>
+        <strong id="modalTitle">
+            Vieron
+        </strong>
 
         <button id="close">
             Close ✕
@@ -654,35 +1519,20 @@ footer {
 
 </dialog>
 
-<!-- MUSIC PLAYER -->
+<!-- SINGLE AUDIO ENGINE -->
 
-<div id="player" class="player" hidden>
+<div
+    id="player"
+    class="sound-dock"
+    hidden
+    aria-label="Vieron Sound mini player">
 
-    <img id="album" hidden>
-
-    <div>
-
-        <strong id="track">
-            Vieron Sound
-        </strong>
-
-        <br>
-
-        <small id="artist"></small>
-
-    </div>
-
-    <button id="prev">⏮</button>
-
-    <button id="next">⏭</button>
-
-    <button id="shuffle">Shuffle</button>
-
-    <button id="repeat">Repeat</button>
-
-    <audio id="audio" controls></audio>
-
-    <button id="stop">✕</button>
+    <audio
+        id="audio"
+        preload="metadata"
+        playsinline
+        hidden>
+    </audio>
 
 </div>
 
@@ -731,7 +1581,7 @@ const B = (text,fn) => {
     return n;
 };
 
-/* VISITOR IDENTIFIER */
+/* VISITOR IDENTIFICATION */
 
 let guest = localStorage.vieron_guest ||
     (
@@ -739,32 +1589,32 @@ let guest = localStorage.vieron_guest ||
         crypto.randomUUID()
     );
 
-/* PUBLIC DATABASE CONNECTION */
+/* PUBLIC SUPABASE CONNECTION */
 
 const pub = supabase.createClient(
     SUPABASE_URL,
     SUPABASE_KEY,
     {
-        auth: {
+        auth:{
             persistSession:false,
             autoRefreshToken:false,
             detectSessionInUrl:false
         },
-        global: {
-            headers: {
+        global:{
+            headers:{
                 'x-vieron-guest':guest
             }
         }
     }
 );
 
-/* OWNER DATABASE CONNECTION */
+/* OWNER SUPABASE CONNECTION */
 
 const own = supabase.createClient(
     SUPABASE_URL,
     SUPABASE_KEY,
     {
-        auth: {
+        auth:{
             storageKey:'vieron-owner-session',
             detectSessionInUrl:false
         }
@@ -804,6 +1654,7 @@ const cache = new Map();
 function notice(s) {
 
     $('notice').textContent = s;
+
     $('notice').hidden = false;
 
     clearTimeout(notice.t);
@@ -824,6 +1675,7 @@ async function q(p) {
     let r = await p;
 
     if(r.error) {
+
         throw Error(r.error.message);
     }
 
@@ -867,9 +1719,15 @@ function form(id,fn) {
     };
 }
 
-/* MODAL HANDLER */
+/* MODAL SYSTEM */
 
 function showModal(title) {
+
+    soundModalId = null;
+
+    soundModalFollows = false;
+
+    $('modal').classList.remove('sound-modal');
 
     $('modalTitle').textContent = title;
 
@@ -883,11 +1741,23 @@ function showModal(title) {
     return $('modalBody');
 }
 
-$('close').onclick = () =>
-    $('modal').close();
+$('close').onclick = () => {
 
-$('modal').onclose = () =>
+    $('modal').close();
+};
+
+$('modal').onclose = () => {
+
+    soundModalId = null;
+
+    soundModalFollows = false;
+
     $('modalBody').replaceChildren();
+
+    $('modal').classList.remove('sound-modal');
+
+    soundSync();
+};
 
 /* =========================================
    PRIVATE MEDIA STORAGE
@@ -925,10 +1795,15 @@ async function url(path,privateOwner=false) {
 function media(m,thumb=false,privateOwner=false) {
 
     let n = E(
+
         m.type === 'image'
+
             ? 'img'
+
             : m.type === 'video'
+
                 ? 'video'
+
                 : 'audio'
     );
 
@@ -987,7 +1862,7 @@ async function image(id,path) {
 
 const translations = {
 
-    ar: {
+    ar:{
 
         Posts:'المنشورات',
 
@@ -1004,10 +1879,9 @@ const translations = {
         Guestbook:'سجل الزوار',
 
         Home:'الرئيسية'
-
     },
 
-    ku: {
+    ku:{
 
         Posts:'پۆستەکان',
 
@@ -1035,24 +1909,30 @@ function tr(t) {
 }
 
 /* =========================================
-   THEME AND APPEARANCE
+   APPEARANCE AND THEME
 ========================================= */
 
 function applyTheme() {
 
     document.body.classList.toggle(
+
         'light',
+
         localStorage.vieron_theme === 'light'
     );
 
     document.documentElement.style.setProperty(
+
         '--font',
+
         settings.font || 'system-ui'
     );
 
     document.documentElement.style.setProperty(
+
         '--radius',
-        (Number(settings.radius) || 20) + 'px'
+
+        (Number(settings.radius)||20)+'px'
     );
 
     $('splash').textContent =
@@ -1096,7 +1976,7 @@ $('language').onchange = () => {
 $('language').onchange();
 
 /* =========================================
-   LOAD PUBLIC WEBSITE
+   PUBLIC WEBSITE DATA
 ========================================= */
 
 async function load() {
@@ -1109,28 +1989,41 @@ async function load() {
             await Promise.all([
 
                 q(
+
                     pub.from('profile')
+
                         .select('*')
+
                         .eq('id',1)
+
                         .single()
                 ),
 
                 q(
+
                     pub.from('posts')
+
                         .select('*')
+
                         .eq('state','published')
+
                         .lte('publish_at',now)
+
                         .order('pinned',{
                             ascending:false
                         })
+
                         .order('publish_at',{
                             ascending:false
                         })
                 ),
 
                 q(
+
                     pub.from('stories')
+
                         .select('*')
+
                         .order('created_at',{
                             ascending:false
                         })
@@ -1149,7 +2042,25 @@ async function load() {
         $('content').hidden =
             !!profile.maintenance;
 
-        if(profile.maintenance) return;
+        if(profile.maintenance) {
+
+            soundStop();
+
+            return;
+        }
+
+        if(
+
+            soundCurrent() &&
+
+            !posts.some(
+                p => p.id === soundCurrent().id
+            )
+
+        ) {
+
+            soundStop();
+        }
 
         $('name').textContent =
             profile.display_name + ' ✓';
@@ -1173,6 +2084,40 @@ async function load() {
 
         image('avatar',profile.avatar);
 
+        if(profile.logo) {
+
+            let brand = $('brand');
+
+            url(profile.logo).then(u => {
+
+                if(u) {
+
+                    let logo = E('img');
+
+                    logo.src = u;
+
+                    logo.alt = '';
+
+                    logo.style.cssText =
+                        'width:30px;height:30px;' +
+                        'object-fit:contain;' +
+                        'vertical-align:middle;' +
+                        'margin-inline-end:10px';
+
+                    brand.replaceChildren(
+
+                        logo,
+
+                        document.createTextNode('VIERON')
+                    );
+                }
+            });
+
+        } else {
+
+            $('brand').textContent = 'VIERON';
+        }
+
         renderStories();
 
         renderTabs();
@@ -1189,20 +2134,24 @@ async function load() {
     }
 }
 
-/* =========================================
-   CUSTOM NAVIGATION
-========================================= */
+/* CUSTOM NAVIGATION */
 
 function renderTabs() {
 
     let names = [
 
         'Posts',
+
         'Gallery',
+
         'Reels',
+
         'Sound',
+
         'Timeline',
+
         'Memories',
+
         'Guestbook'
     ];
 
@@ -1213,7 +2162,9 @@ function renderTabs() {
     )) {
 
         let b = B(
+
             tr(settings.nav?.[t] || t),
+
             () => {
 
                 tab = t;
@@ -1233,18 +2184,19 @@ function renderTabs() {
     }
 }
 
-/* =========================================
-   STORIES AND HIGHLIGHTS
-========================================= */
+/* STORIES AND HIGHLIGHTS */
 
 function renderStories() {
 
     $('stories').replaceChildren();
 
     for(let s of stories.filter(
+
         s => s.highlight ||
+
         Date.now() - new Date(s.created_at)
-        < 86400000
+            < 86400000
+
     )) {
 
         let n = E('div',null,'story');
@@ -1252,7 +2204,9 @@ function renderStories() {
         n.append(
 
             s.media.type === 'image'
+
                 ? media(s.media,true)
+
                 : E('div','▶','circle'),
 
             E('small',s.title)
@@ -1267,9 +2221,7 @@ function renderStories() {
     }
 }
 
-/* =========================================
-   SEARCH AND FILTERS
-========================================= */
+/* SEARCH AND FILTERING */
 
 function filtered() {
 
@@ -1281,6 +2233,10 @@ function filtered() {
         if(![
 
             p.body,
+
+            p.title,
+
+            p.artist,
 
             p.category,
 
@@ -1315,7 +2271,9 @@ function filtered() {
             let n = new Date();
 
             return d.getMonth() === n.getMonth()
+
                 && d.getDate() === n.getDate()
+
                 && d.getFullYear() < n.getFullYear();
         }
 
@@ -1324,7 +2282,7 @@ function filtered() {
 }
 
 /* =========================================
-   RENDER POSTS
+   RENDER PUBLIC POSTS
 ========================================= */
 
 function render() {
@@ -1341,7 +2299,7 @@ function render() {
         renderComments(
             null,
             $('guestbook')
-        );
+        ).catch(err);
 
         return;
     }
@@ -1353,30 +2311,35 @@ function render() {
 
     let list = filtered();
 
+    if(tab === 'Sound') {
+
+        g.className = '';
+
+        soundLibrary(list,g);
+
+        return;
+    }
+
     if(tab === 'Timeline') {
 
         list.sort(
+
             (a,b) =>
+
                 new Date(b.publish_at) -
+
                 new Date(a.publish_at)
-        );
-    }
-
-    if(tab === 'Sound') {
-
-        g.append(
-            B(
-                'Play collection',
-                () => playList(list)
-            )
         );
     }
 
     if(tab === 'Reels') {
 
         g.append(
+
             B(
+
                 'Watch full-screen reels',
+
                 () => openReel(0)
             )
         );
@@ -1385,8 +2348,11 @@ function render() {
     for(let p of list) {
 
         let n = E(
+
             'article',
+
             null,
+
             layout === 'grid'
                 ? 'tile'
                 : 'panel'
@@ -1397,54 +2363,98 @@ function render() {
         if(layout === 'grid') {
 
             let m = p.thumbnail
+
                 ? {
                     path:p.thumbnail,
                     type:'image'
                 }
+
                 : p.media?.[0];
 
-            n.append(
+            if(locked) {
 
-                locked
+                n.append(
 
-                    ? E('p','🔒 Protected post')
+                    E('p','🔒 Protected post')
+                );
 
-                    : m && m.type !== 'audio'
+            } else if(p.kind === 'audio') {
+
+                n.append(
+
+                    soundArt(p),
+
+                    E(
+                        'div',
+                        soundTitle(p),
+                        'sound-tile-label'
+                    )
+                );
+
+            } else {
+
+                n.append(
+
+                    m && m.type !== 'audio'
 
                         ? media(m,true)
 
-                        : E(
-                            'p',
-                            p.kind === 'audio'
-                                ? '♫ ' + (p.title || p.body)
-                                : p.body
-                        )
-            );
+                        : E('p',p.body)
+                );
+            }
 
             n.append(
 
                 E(
+
                     'span',
+
                     p.pinned ? 'Pinned' : p.kind,
+
                     'tag'
                 )
             );
 
-            n.onclick = () => openPost(p);
+            n.tabIndex = 0;
+
+            n.setAttribute('role','button');
+
+            n.onclick = () =>
+
+                openPost(p).catch(err);
+
+            n.onkeydown = e => {
+
+                if(
+                    e.key === 'Enter' ||
+                    e.key === ' '
+                ) {
+
+                    e.preventDefault();
+
+                    openPost(p).catch(err);
+                }
+            };
 
         } else {
 
             n.append(
 
                 E(
+
                     'small',
+
                     profile.display_name +
+
                     ' · ' +
+
                     date(p.publish_at)
                 ),
 
                 E(
+
                     'p',
+
                     locked
                         ? '🔒 Protected post'
                         : p.body
@@ -1455,9 +2465,19 @@ function render() {
 
                 let box = E('div',null,'media');
 
-                for(let m of p.media || []) {
+                if(p.kind === 'audio') {
 
-                    box.append(media(m));
+                    for(let t of soundTracks([p])) {
+
+                        box.append(soundInline(t));
+                    }
+
+                } else {
+
+                    for(let m of p.media || []) {
+
+                        box.append(media(m));
+                    }
                 }
 
                 n.append(box);
@@ -1465,10 +2485,7 @@ function render() {
 
             n.append(
 
-                B(
-                    'Open post',
-                    () => openPost(p)
-                )
+                B('Open post',() => openPost(p))
             );
         }
 
@@ -1479,13 +2496,11 @@ function render() {
 
         g.append(
 
-            E(
-                'p',
-                'Nothing here yet.',
-                'muted'
-            )
+            E('p','Nothing here yet.','muted')
         );
     }
+
+    soundSync();
 }
 
 $('search').oninput = render;
@@ -1502,14 +2517,10 @@ $('layout').onclick = () => {
 };
 
 /* =========================================
-   POST VIEWER AND PASSWORD PROTECTION
+   POST VIEWER
 ========================================= */
 
 async function openPost(p) {
-
-    let n = showModal(
-        profile.display_name || 'Vieron'
-    );
 
     if(p.locked) {
 
@@ -1526,9 +2537,17 @@ async function openPost(p) {
                     target:p.id,
 
                     password
-
                 })
             );
+
+            if(!p || p.locked) {
+
+                notice(
+                    p?.body || 'Incorrect password'
+                );
+
+                return;
+            }
 
         } catch(e) {
 
@@ -1538,34 +2557,125 @@ async function openPost(p) {
         }
     }
 
-    n.append(
+    let audioPost =
 
-        E('p',p.body),
+        p.kind === 'audio' && !!soundTrack(p);
 
-        E('small',date(p.publish_at))
+    let n = showModal(
+
+        audioPost
+
+            ? 'Vieron Sound'
+
+            : profile.display_name || 'Vieron'
     );
+
+    $('modal').classList.toggle(
+
+        'sound-modal',
+
+        audioPost
+    );
+
+    soundModalId =
+        audioPost ? p.id : null;
+
+    soundModalFollows =
+
+        audioPost &&
+
+        soundCurrent()?._key === soundTrack(p)?._key;
 
     let m = E('div',null,'media');
 
-    for(let x of p.media || []) {
+    if(audioPost) {
 
-        m.append(media(x));
+        m.append(soundPanel(p));
+
+        n.append(m);
+
+        let details = E(
+            'div',
+            null,
+            'sound-post-details'
+        );
+
+        if(p.body && p.body !== soundTitle(p)) {
+
+            details.append(E('p',p.body));
+        }
+
+        details.append(
+
+            E('small',date(p.publish_at))
+        );
+
+        n.append(details);
+
+    } else {
+
+        n.append(
+
+            E('p',p.body),
+
+            E('small',date(p.publish_at))
+        );
+
+        for(let x of p.media || []) {
+
+            m.append(media(x));
+        }
+
+        n.append(m);
     }
+
+    /* CUSTOM SOUNDTRACK PLAYER */
 
     if(p.soundtrack) {
 
-        m.append(
+        let t = {
 
-            media({
+            ...p,
+
+            kind:'audio',
+
+            title:
+
+                (p.title || p.body || 'Vieron') +
+
+                ' · Soundtrack',
+
+            media:[{
 
                 path:p.soundtrack,
 
                 type:'audio'
-            })
+            }],
+
+            _path:p.soundtrack,
+
+            _key:p.id + '|' + p.soundtrack,
+
+            _title:
+
+                (p.title || p.body || 'Vieron') +
+
+                ' · Soundtrack'
+        };
+
+        let holder = E('div');
+
+        holder.append(
+
+            E('small','Post soundtrack'),
+
+            soundInline(t)
         );
+
+        n.append(holder);
     }
 
-    n.append(m);
+    /* LIKES AND SHARING */
 
     let actions = E('div',null,'row');
 
@@ -1587,10 +2697,11 @@ async function openPost(p) {
 
         target:p.id
 
-    }).then(r =>
+    }).then(r => {
 
-        like.textContent = r.data ? '♥' : '♡'
-    );
+        like.textContent =
+            r.data ? '♥' : '♡';
+    });
 
     actions.append(
 
@@ -1605,32 +2716,34 @@ async function openPost(p) {
             u.searchParams.set('post',p.id);
 
             await navigator.clipboard.writeText(
+
                 u.href
             );
 
             notice('Link copied');
-        }),
-
-        B(
-            'Cinema',
-            () => m.requestFullscreen()
-        )
+        })
     );
 
-    if(p.kind === 'audio') {
+    if(!audioPost) {
 
         actions.append(
 
             B(
-                'Play in Vieron Sound',
-                () => playList([p])
+                'Cinema',
+                () => m.requestFullscreen()
             )
         );
     }
 
+    /* EMOJI REACTIONS */
+
     if(v2) {
 
-        for(let emoji of ['🔥','😂','😍','😮']) {
+        for(let emoji of [
+
+            '🔥','😂','😍','😮'
+
+        ]) {
 
             actions.append(
 
@@ -1664,15 +2777,18 @@ async function openPost(p) {
 
         target:p.id
     });
+
+    soundSync(true);
 }
 
 /* =========================================
-   COMMENTS AND REPLIES
+   COMMENTS AND GUESTBOOK
 ========================================= */
 
 async function renderComments(id,box) {
 
     let query = pub.from('comments')
+
         .select(
             'id,nickname,body,created_at,post_id'
         );
@@ -1684,13 +2800,16 @@ async function renderComments(id,box) {
         : query.is('post_id',null);
 
     let list = await q(
+
         query.order('created_at')
     );
 
     box.replaceChildren(
 
         E(
+
             'h3',
+
             id ? 'Comments' : 'Digital Guestbook'
         )
     );
@@ -1806,18 +2925,20 @@ async function renderComments(id,box) {
 }
 
 /* =========================================
-   FULL-SCREEN REELS
+   FULL SCREEN REELS
 ========================================= */
 
 function openReel(i) {
 
     let list = filtered().filter(
+
         p => p.kind === 'video'
     );
 
     if(!list.length) return;
 
     reelIndex =
+
         (i + list.length) % list.length;
 
     let p = list[reelIndex];
@@ -1830,10 +2951,16 @@ function openReel(i) {
 
         n.append(
 
-            B(
-                'Unlock',
-                () => openPost(p)
-            )
+            B('Unlock',() => openPost(p))
+        );
+
+        return;
+    }
+
+    if(!p.media?.length) {
+
+        n.append(
+            E('p','Video unavailable')
         );
 
         return;
@@ -1852,35 +2979,44 @@ function openReel(i) {
         r,
 
         B(
+
             'Previous',
+
             () => openReel(reelIndex-1)
         ),
 
         B(
+
             'Next',
+
             () => openReel(reelIndex+1)
         ),
 
         B(
+
             'Comments',
+
             () => openPost(p)
         )
     );
 
     let start = 0;
 
-    r.ontouchstart = e =>
+    r.ontouchstart = e => {
 
         start = e.touches[0].clientY;
+    };
 
     r.ontouchend = e => {
 
         let delta =
+
             e.changedTouches[0].clientY - start;
 
         if(Math.abs(delta) > 50) {
 
             openReel(
+
                 reelIndex + (delta < 0 ? 1 : -1)
             );
         }
@@ -1888,121 +3024,2353 @@ function openReel(i) {
 }
 
 /* =========================================
-   ADVANCED MUSIC PLAYER
+   VIERON SOUND 2.1
+   CUSTOM PLAYBACK ENGINE
 ========================================= */
 
-async function playList(list) {
+const soundAudio = $('audio');
 
-    queue = list.filter(
+/* SVG MUSIC ICONS */
 
-        p => !p.locked &&
-        p.media?.some(
-            m => m.type === 'audio'
-        )
+const soundIcons = {
+
+    play:
+        '<path d="M8 5v14l11-7z"/>',
+
+    pause:
+        '<path d="M9 5H6v14h3zM18 5h-3v14h3z"/>',
+
+    prev:
+        '<path d="M5 5v14M19 5 8 12l11 7z"/>',
+
+    next:
+        '<path d="M19 5v14M5 5l11 7-11 7z"/>',
+
+    shuffle:
+        '<path d="M3 6h3c4 0 6 12 11 12h4m-4-4 4 4-4 4M3 18h3c2 0 4-3 5-5m2-4c1-2 2-3 4-3h4m-4-4 4 4-4 4"/>',
+
+    repeat:
+        '<path d="M17 2l4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4m14-1v2a3 3 0 0 1-3 3H3"/>',
+
+    volume:
+        '<path d="M3 9v6h4l5 4V5L7 9zM16 9a4 4 0 0 1 0 6m2-9a8 8 0 0 1 0 12"/>',
+
+    mute:
+        '<path d="M3 9v6h4l5 4V5L7 9zM16 9l6 6m0-6-6 6"/>',
+
+    queue:
+        '<path d="M4 6h16M4 12h12M4 18h10m4-3v7l5-3.5z"/>',
+
+    expand:
+        '<path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/>',
+
+    minimize:
+        '<path d="M5 10h14"/>',
+
+    close:
+        '<path d="m6 6 12 12M18 6 6 18"/>',
+
+    heart:
+        '<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0l-1 1-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/>',
+
+    more:
+        '<circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/>',
+
+    music:
+        '<path d="M9 18V5l12-2v13M9 9l12-2"/><ellipse cx="6" cy="18" rx="3" ry="2"/><ellipse cx="18" cy="16" rx="3" ry="2"/>'
+};
+
+function soundIcon(name) {
+
+    let s = document.createElementNS(
+
+        'http://www.w3.org/2000/svg',
+
+        'svg'
     );
 
-    trackIndex = 0;
+    s.setAttribute('viewBox','0 0 24 24');
 
-    if(queue.length) {
+    s.setAttribute('aria-hidden','true');
 
-        await playTrack();
+    s.innerHTML =
+
+        soundIcons[name] || soundIcons.music;
+
+    return s;
+}
+
+function soundSetIcon(b,name,label) {
+
+    if(b.dataset.icon !== name) {
+
+        b.replaceChildren(soundIcon(name));
+
+        b.dataset.icon = name;
+    }
+
+    b.setAttribute('aria-label',label);
+
+    b.title = label;
+}
+
+function soundButton(name,label,fn,cls='') {
+
+    let b = B('',fn);
+
+    b.className = 'sound-icon ' + cls;
+
+    soundSetIcon(b,name,label);
+
+    return b;
+}
+
+/* TRACK INFORMATION */
+
+function soundTime(v) {
+
+    if(!Number.isFinite(v) || v < 0) {
+
+        return '0:00';
+    }
+
+    let s = Math.floor(v);
+
+    let h = Math.floor(s/3600);
+
+    return (
+
+        h ? h + ':' : ''
+
+    ) + (
+
+        h
+
+            ? String(
+                Math.floor(s/60)%60
+              ).padStart(2,'0')
+
+            : Math.floor(s/60)
+
+    ) + ':' + String(s%60).padStart(2,'0');
+}
+
+function soundTitle(p) {
+
+    return p.title?.trim()
+
+        || p.body?.trim()
+
+        || 'Untitled track';
+}
+
+function soundArtist(p) {
+
+    return p.artist?.trim()
+
+        || profile.display_name
+
+        || 'Vieron';
+}
+
+function soundTracks(list) {
+
+    return list.flatMap(
+
+        p => p.locked
+
+            ? []
+
+            : (p.media || [])
+
+                .filter(m => m.type === 'audio')
+
+                .map((m,i,a) => ({
+
+                    ...p,
+
+                    _path:m.path,
+
+                    _key:p.id + '|' + m.path,
+
+                    _title:
+
+                        soundTitle(p) +
+
+                        (
+                            a.length > 1
+
+                                ? ' · ' + (i+1)
+
+                                : ''
+                        )
+                }))
+    );
+}
+
+function soundTrack(p) {
+
+    return p?._key
+
+        ? p
+
+        : soundTracks(p ? [p] : [])[0];
+}
+
+function soundTrackTitle(p) {
+
+    return p?._title || soundTitle(p || {});
+}
+
+function soundCurrent() {
+
+    return soundActive;
+}
+
+/* PLAYER STATE */
+
+let soundActive = null;
+
+let soundGeneration = 0;
+
+let soundBusy = false;
+
+let soundMessage = '';
+
+let soundRestore = null;
+
+let soundRetry = false;
+
+let soundModalId = null;
+
+let soundModalFollows = false;
+
+let soundFilters = {
+
+    artist:'',
+
+    category:''
+};
+
+let soundViews = new Set();
+
+/* RESTORE SAVED VOLUME */
+
+try {
+
+    let v = Number(localStorage.vieron_volume);
+
+    soundAudio.volume =
+
+        localStorage.vieron_volume !== undefined
+
+        && Number.isFinite(v)
+
+            ? Math.max(0,Math.min(1,v))
+
+            : .8;
+
+} catch {}
+
+/* ALBUM ART */
+
+function soundArt(p) {
+
+    let a = E('div',null,'sound-art');
+
+    let i = E('img');
+
+    i.alt = '';
+
+    i.hidden = true;
+
+    a.append(i);
+
+    soundSetArt(a,p);
+
+    return a;
+}
+
+function soundSetArt(a,p) {
+
+    let path = p?.album_cover || null;
+
+    if(a._cover === path) return;
+
+    a._cover = path;
+
+    let i = a.querySelector('img');
+
+    i.hidden = true;
+
+    i.removeAttribute('src');
+
+    if(!path) return;
+
+    url(path).then(u => {
+
+        if(a._cover === path && u) {
+
+            i.src = u;
+
+            i.hidden = false;
+        }
+
+    }).catch(() => {});
+
+    i.onerror = () => {
+
+        i.hidden = true;
+    };
+}
+
+/* CUSTOM SLIDERS */
+
+function soundRange(label,fn) {
+
+    let i = E('input');
+
+    i.type = 'range';
+
+    i.className = 'sound-range';
+
+    i.min = '0';
+
+    i.max = '100';
+
+    i.step = '0.1';
+
+    i.value = '0';
+
+    i.setAttribute('aria-label',label);
+
+    i.oninput = () => fn(Number(i.value));
+
+    return i;
+}
+
+function soundFill(i,v,max=100) {
+
+    if(!Number.isFinite(v)) v = 0;
+
+    let pct = max > 0
+
+        ? Math.max(
+            0,
+            Math.min(100,v/max*100)
+          )
+
+        : 0;
+
+    i.style.setProperty('--fill',pct+'%');
+
+    if(
+
+        document.activeElement !== i
+
+        || !i.matches(':active')
+
+    ) {
+
+        i.value = String(v);
     }
 }
 
-async function playTrack() {
+/* QUEUE MANAGEMENT */
+
+function soundListFor(p) {
+
+    let entries = soundTracks(
+
+        posts.filter(x => x.kind === 'audio')
+    );
+
+    if(!entries.some(
+
+        x => x._key === p._key
+
+    )) {
+
+        entries.unshift(p);
+    }
+
+    return entries;
+}
+
+function soundSetQueue(list,p) {
+
+    queue = list.map(soundTrack).filter(Boolean);
+
+    if(!queue.some(
+
+        x => x._key === p._key
+
+    )) {
+
+        queue.unshift(p);
+    }
+
+    trackIndex = queue.findIndex(
+
+        x => x._key === p._key
+    );
+}
+
+/* SELECT SONG */
+
+async function soundChoose(p,list,autoplay=true) {
+
+    if(!p) return;
+
+    let a = soundCurrent();
+
+    if(a?._key === p._key) {
+
+        if(list?.length) {
+
+            soundSetQueue(list,p);
+        }
+
+        $('player').hidden = false;
+
+        if(autoplay && soundAudio.paused) {
+
+            if(!soundAudio.src) {
+
+                return playTrack(true);
+            }
+
+            try {
+
+                await soundAudio.play();
+
+            } catch(e) {
+
+                soundMessage = 'Press play to resume.';
+
+                soundSync();
+
+                err(e);
+            }
+        }
+
+        soundSync();
+
+        return;
+    }
+
+    soundSetQueue(
+
+        list?.length
+
+            ? list
+
+            : soundListFor(p),
+
+        p
+    );
+
+    return playTrack(autoplay);
+}
+
+async function playList(list) {
+
+    let entries = list.flatMap(
+
+        p => p._key ? [p] : soundTracks([p])
+    );
+
+    if(!entries.length) {
+
+        notice(
+            'No playable tracks in this collection.'
+        );
+
+        return;
+    }
+
+    return soundChoose(
+
+        entries[0],
+
+        entries,
+
+        true
+    );
+}
+
+/* PLAY TRACK */
+
+async function playTrack(autoplay=true) {
 
     let p = queue[trackIndex];
 
     if(!p) return;
 
-    let u = await url(
+    let generation = ++soundGeneration;
 
-        p.media.find(
-            m => m.type === 'audio'
-        ).path
-    );
+    soundAudio.pause();
 
-    if(!u) {
+    soundAudio.removeAttribute('src');
 
-        throw Error('Audio unavailable');
-    }
+    soundAudio.load();
+
+    soundActive = p;
+
+    soundBusy = true;
+
+    soundMessage = 'Loading track…';
+
+    soundRestore = null;
+
+    soundRetry = false;
 
     $('player').hidden = false;
 
-    $('track').textContent =
-        p.title || p.body || 'Untitled';
+    soundSync(true);
 
-    $('artist').textContent =
-        p.artist || profile.display_name;
+    if(
 
-    $('album').hidden = true;
+        soundModalFollows &&
 
-    let cover = await url(p.album_cover);
+        $('modal').open &&
 
-    if(cover) {
+        soundModalId !== p.id
 
-        $('album').src = cover;
+    ) {
 
-        $('album').hidden = false;
+        openPost(p).catch(err);
     }
 
-    $('audio').src = u;
+    try {
 
-    await $('audio').play();
+        let u = await url(p._path);
+
+        if(generation !== soundGeneration) {
+
+            return;
+        }
+
+        if(!u) {
+
+            throw Error(
+
+                'Audio unavailable. Check media permissions or reopen a protected post.'
+            );
+        }
+
+        soundAudio.src = u;
+
+        soundAudio.load();
+
+        soundBusy = false;
+
+        soundMessage = '';
+
+        soundSync();
+
+        if(autoplay) {
+
+            try {
+
+                await soundAudio.play();
+
+            } catch(e) {
+
+                if(generation !== soundGeneration) {
+
+                    return;
+                }
+
+                soundMessage =
+
+                    'Press play to start listening.';
+
+                soundSync();
+            }
+        }
+
+    } catch(e) {
+
+        if(generation !== soundGeneration) {
+
+            return;
+        }
+
+        soundBusy = false;
+
+        soundMessage = e.message;
+
+        soundSync();
+
+        err(e);
+    }
 }
+
+/* PLAY AND PAUSE */
+
+async function soundToggle(p=null,list=null) {
+
+    let a = soundCurrent();
+
+    if(!a && !p) return;
+
+    if(p && p._key !== a?._key) {
+
+        return soundChoose(p,list,true);
+    }
+
+    if(soundBusy) return;
+
+    if(!soundAudio.src && a) {
+
+        return playTrack(true);
+    }
+
+    if(soundAudio.paused) {
+
+        try {
+
+            await soundAudio.play();
+
+            soundMessage = '';
+
+        } catch(e) {
+
+            soundMessage =
+
+                'Playback could not start. Try again.';
+
+            err(e);
+        }
+
+    } else {
+
+        soundAudio.pause();
+    }
+
+    soundSync();
+}
+
+/* SEEK */
+
+function soundSeek(pct) {
+
+    let d = soundAudio.duration;
+
+    if(Number.isFinite(d) && d > 0) {
+
+        soundAudio.currentTime =
+
+            Math.max(
+
+                0,
+
+                Math.min(d,d*pct/100)
+            );
+    }
+
+    soundSync();
+}
+
+/* VOLUME */
+
+function soundVolume(v) {
+
+    try {
+
+        soundAudio.volume =
+
+            Math.max(0,Math.min(1,v/100));
+
+        soundAudio.muted = false;
+
+        localStorage.vieron_volume =
+
+            String(soundAudio.volume);
+
+    } catch {}
+
+    soundSync();
+}
+
+function soundMute() {
+
+    soundAudio.muted = !soundAudio.muted;
+
+    soundSync();
+}
+
+/* SHUFFLE AND REPEAT */
+
+function soundShuffle() {
+
+    shuffle = !shuffle;
+
+    soundSync();
+}
+
+function soundRepeat() {
+
+    soundAudio.loop = !soundAudio.loop;
+
+    soundSync();
+}
+
+/* NEXT AND PREVIOUS */
 
 function skip(d) {
 
     if(!queue.length) return;
 
-    trackIndex = shuffle
+    if(d < 0 && soundAudio.currentTime > 3) {
 
-        ? Math.floor(
-            Math.random() * queue.length
-        )
+        soundAudio.currentTime = 0;
 
-        : (
-            trackIndex + d + queue.length
-        ) % queue.length;
+        soundSync();
 
-    return playTrack();
+        return;
+    }
+
+    if(shuffle && queue.length > 1) {
+
+        let next;
+
+        do {
+
+            next = Math.floor(
+
+                Math.random() * queue.length
+            );
+
+        } while(next === trackIndex);
+
+        trackIndex = next;
+
+    } else {
+
+        trackIndex =
+
+            (
+                trackIndex + d + queue.length
+            ) % queue.length;
+    }
+
+    return playTrack(true);
 }
 
-$('prev').onclick = () =>
-    skip(-1).catch(err);
+/* STOP PLAYER */
 
-$('next').onclick = () =>
-    skip(1).catch(err);
+function soundStop() {
 
-$('audio').onended = () =>
-    skip(1).catch(err);
+    ++soundGeneration;
 
-$('shuffle').onclick = () => {
+    soundAudio.pause();
 
-    $('shuffle').classList.toggle(
+    soundAudio.removeAttribute('src');
 
-        'active',
+    soundAudio.load();
 
-        shuffle = !shuffle
-    );
-};
+    soundActive = null;
 
-$('repeat').onclick = () => {
+    queue = [];
 
-    $('repeat').classList.toggle(
+    trackIndex = 0;
 
-        'active',
+    soundBusy = false;
 
-        $('audio').loop = !$('audio').loop
-    );
-};
+    soundMessage = '';
 
-$('stop').onclick = () => {
-
-    $('audio').pause();
+    soundRestore = null;
 
     $('player').hidden = true;
+
+    soundSync(true);
+}
+
+/* EXPAND AND MINIMIZE */
+
+async function soundExpand() {
+
+    let p = soundCurrent();
+
+    if(!p) return;
+
+    soundModalFollows = true;
+
+    await openPost(p);
+}
+
+function soundMini() {
+
+    let d = $('player');
+
+    d.classList.toggle('is-compact');
+
+    soundSetIcon(
+
+        soundDock.minimize,
+
+        d.classList.contains('is-compact')
+
+            ? 'expand'
+
+            : 'minimize',
+
+        d.classList.contains('is-compact')
+
+            ? 'Restore mini player'
+
+            : 'Minimize player'
+    );
+}
+
+/* PROGRESS COMPONENT */
+
+function soundProgress() {
+
+    let r = E('div',null,'sound-range-row');
+
+    let t = E('span','0:00');
+
+    let end = E('span','0:00');
+
+    let seek = soundRange(
+
+        'Playback position',
+
+        soundSeek
+    );
+
+    r.append(t,seek,end);
+
+    return {
+
+        root:r,
+
+        t,
+
+        end,
+
+        seek
+    };
+}
+
+/* VOLUME COMPONENT */
+
+function soundVolumeView() {
+
+    let root = E('div',null,'sound-volume');
+
+    let mute = soundButton(
+
+        'volume',
+
+        'Mute',
+
+        soundMute
+    );
+
+    let range = soundRange(
+
+        'Volume',
+
+        soundVolume
+    );
+
+    root.append(mute,range);
+
+    return {
+
+        root,
+
+        mute,
+
+        range
+    };
+}
+
+/* PLAYBACK CONTROL COMPONENT */
+
+function soundControls(view) {
+
+    let root = E('div',null,'sound-controls');
+
+    let sh = soundButton(
+
+        'shuffle',
+
+        'Shuffle',
+
+        soundShuffle,
+
+        'sound-extra-control'
+    );
+
+    let prev = soundButton(
+
+        'prev',
+
+        'Previous track',
+
+        () => soundViewSkip(view,-1)
+    );
+
+    let play = soundButton(
+
+        'play',
+
+        'Play',
+
+        () => soundViewToggle(view),
+
+        'sound-play'
+    );
+
+    let next = soundButton(
+
+        'next',
+
+        'Next track',
+
+        () => soundViewSkip(view,1)
+    );
+
+    let rep = soundButton(
+
+        'repeat',
+
+        'Repeat track',
+
+        soundRepeat,
+
+        'sound-extra-control'
+    );
+
+    root.append(sh,prev,play,next,rep);
+
+    Object.assign(view,{
+
+        controls:root,
+
+        sh,
+
+        prev,
+
+        play,
+
+        next,
+
+        rep
+    });
+
+    return root;
+}
+
+function soundViewTrack(v) {
+
+    return v.follow
+
+        ? soundCurrent() || v.target
+
+        : v.target;
+}
+
+function soundViewToggle(v) {
+
+    let t = soundViewTrack(v);
+
+    if(!t) return;
+
+    v.follow = true;
+
+    if(v.root.closest('#modal')) {
+
+        soundModalFollows = true;
+    }
+
+    return soundToggle(t,v.list);
+}
+
+function soundViewSkip(v,d) {
+
+    let p = soundViewTrack(v);
+
+    if(!p) return;
+
+    if(soundCurrent()?._key === p._key) {
+
+        v.follow = true;
+
+        if(v.root.closest('#modal')) {
+
+            soundModalFollows = true;
+        }
+
+        return skip(d);
+    }
+
+    let list = v.list?.length
+
+        ? v.list
+
+        : soundListFor(p);
+
+    let idx = list.findIndex(
+
+        t => t._key === p._key
+    );
+
+    v.follow = true;
+
+    if(v.root.closest('#modal')) {
+
+        soundModalFollows = true;
+    }
+
+    return soundChoose(
+
+        list[(idx+d+list.length)%list.length],
+
+        list,
+
+        true
+    );
+}
+
+/* RENDER MUSIC QUEUE */
+
+function soundQueueRender(v) {
+
+    if(!v.queueBox) return;
+
+    let p = soundViewTrack(v);
+
+    let list =
+
+        (
+            p &&
+
+            soundCurrent()?._key === p._key &&
+
+            queue.length
+        )
+
+            ? queue
+
+            : v.list || [];
+
+    let sig =
+
+        list.map(x => x._key).join(';') +
+
+        '|' +
+
+        (p?._key || '');
+
+    if(v.queueSig === sig) return;
+
+    v.queueSig = sig;
+
+    v.queueBox.replaceChildren(
+
+        E('h3','Play queue')
+    );
+
+    list.forEach((t,i) => {
+
+        let b = B('',() => {
+
+            v.follow = true;
+
+            if(v.root.closest('#modal')) {
+
+                soundModalFollows = true;
+            }
+
+            return soundChoose(t,list,true);
+        });
+
+        b.className =
+
+            'sound-queue-item' +
+
+            (
+                p?._key === t._key
+
+                    ? ' selected'
+
+                    : ''
+            );
+
+        let copy = E('div',null,'sound-copy');
+
+        copy.append(
+
+            E('strong',soundTrackTitle(t)),
+
+            E('small',soundArtist(t))
+        );
+
+        b.append(
+
+            E(
+
+                'span',
+
+                String(i+1).padStart(2,'0'),
+
+                'sound-index'
+            ),
+
+            soundArt(t),
+
+            copy,
+
+            soundIcon('play')
+        );
+
+        v.queueBox.append(b);
+    });
+
+    if(!list.length) {
+
+        v.queueBox.append(
+
+            E('small','No tracks in queue.')
+        );
+    }
+}
+
+/* =========================================
+   SYNCHRONIZE ALL MUSIC PLAYERS
+========================================= */
+
+function soundSync(full=false) {
+
+    let current = soundCurrent();
+
+    let playing =
+
+        !!current &&
+
+        !soundAudio.paused &&
+
+        !soundAudio.ended;
+
+    for(let v of [...soundViews]) {
+
+        if(!v.root.isConnected && v.mounted) {
+
+            soundViews.delete(v);
+
+            continue;
+        }
+
+        if(v.root.isConnected) {
+
+            v.mounted = true;
+        }
+
+        let p = soundViewTrack(v);
+
+        let active =
+
+            !!p && current?._key === p._key;
+
+        if(v.title) {
+
+            v.title.textContent =
+
+                p ? soundTrackTitle(p) : 'Vieron Sound';
+        }
+
+        if(v.artist) {
+
+            v.artist.textContent =
+
+                p ? soundArtist(p) : '';
+        }
+
+        if(v.category) {
+
+            v.category.textContent =
+
+                p?.category || 'Vieron Collection';
+        }
+
+        if(v.art) {
+
+            soundSetArt(v.art,p);
+        }
+
+        if(v.play) {
+
+            soundSetIcon(
+
+                v.play,
+
+                active && playing
+
+                    ? 'pause'
+
+                    : 'play',
+
+                active && playing
+
+                    ? 'Pause'
+
+                    : 'Play'
+            );
+
+            v.play.disabled =
+
+                !p || (active && soundBusy);
+        }
+
+        if(v.sh) {
+
+            v.sh.classList.toggle('is-on',shuffle);
+
+            v.sh.setAttribute(
+
+                'aria-pressed',
+
+                String(shuffle)
+            );
+        }
+
+        if(v.rep) {
+
+            v.rep.classList.toggle(
+
+                'is-on',
+
+                soundAudio.loop
+            );
+
+            v.rep.setAttribute(
+
+                'aria-pressed',
+
+                String(soundAudio.loop)
+            );
+        }
+
+        if(v.prev) v.prev.disabled = !p;
+
+        if(v.next) v.next.disabled = !p;
+
+        if(v.progress) {
+
+            let dur = active
+
+                ? soundAudio.duration
+
+                : 0;
+
+            let now = active
+
+                ? soundAudio.currentTime
+
+                : 0;
+
+            v.progress.t.textContent = soundTime(now);
+
+            v.progress.end.textContent = soundTime(dur);
+
+            v.progress.seek.disabled =
+
+                !active ||
+
+                !Number.isFinite(dur) ||
+
+                dur <= 0;
+
+            soundFill(
+
+                v.progress.seek,
+
+                Number.isFinite(dur) && dur > 0
+
+                    ? now/dur*100
+
+                    : 0
+            );
+        }
+
+        if(v.volume) {
+
+            soundSetIcon(
+
+                v.volume.mute,
+
+                soundAudio.muted || soundAudio.volume === 0
+
+                    ? 'mute'
+
+                    : 'volume',
+
+                soundAudio.muted
+
+                    ? 'Unmute'
+
+                    : 'Mute'
+            );
+
+            soundFill(
+
+                v.volume.range,
+
+                soundAudio.muted
+
+                    ? 0
+
+                    : soundAudio.volume*100
+            );
+        }
+
+        if(v.wave) {
+
+            v.wave.classList.toggle(
+
+                'playing',
+
+                active && playing
+            );
+        }
+
+        if(v.status) {
+
+            v.status.textContent =
+
+                active ? soundMessage : '';
+        }
+
+        if(full || v.queueBox) {
+
+            soundQueueRender(v);
+        }
+    }
+
+    /* PHONE LOCK SCREEN MUSIC CONTROLS */
+
+    if('mediaSession' in navigator && current) {
+
+        try {
+
+            let key = current._key;
+
+            if(soundSync.mediaKey !== key) {
+
+                soundSync.mediaKey = key;
+
+                navigator.mediaSession.metadata =
+
+                    new MediaMetadata({
+
+                        title:soundTrackTitle(current),
+
+                        artist:soundArtist(current),
+
+                        album:
+
+                            current.category ||
+
+                            'Vieron Sound'
+                    });
+
+                let art = current.album_cover;
+
+                url(art).then(u => {
+
+                    if(
+
+                        u &&
+
+                        soundCurrent()?._key === key
+
+                    ) {
+
+                        navigator.mediaSession.metadata =
+
+                            new MediaMetadata({
+
+                                title:soundTrackTitle(current),
+
+                                artist:soundArtist(current),
+
+                                album:
+
+                                    current.category ||
+
+                                    'Vieron Sound',
+
+                                artwork:[{
+                                    src:u
+                                }]
+                            });
+                    }
+
+                }).catch(() => {});
+            }
+
+            navigator.mediaSession.playbackState =
+
+                playing ? 'playing' : 'paused';
+
+        } catch {}
+
+    } else if('mediaSession' in navigator) {
+
+        try {
+
+            navigator.mediaSession.metadata = null;
+
+            navigator.mediaSession.playbackState = 'none';
+
+            soundSync.mediaKey = null;
+
+        } catch {}
+    }
+}
+
+/* PLAYBACK ANIMATION */
+
+function soundWave() {
+
+    let w = E('div',null,'sound-wave');
+
+    w.setAttribute('aria-hidden','true');
+
+    for(let j=0;j<52;j++) {
+
+        let bar = E('i');
+
+        bar.style.setProperty(
+
+            '--h',
+
+            (
+                8 +
+
+                34*Math.abs(
+
+                    Math.sin(j*1.68)*Math.cos(j*.29)
+                )
+
+            )+'px'
+        );
+
+        bar.style.setProperty(
+
+            '--d',
+
+            (-j*.073)+'s'
+        );
+
+        w.append(bar);
+    }
+
+    return w;
+}
+
+/* =========================================
+   PREMIUM EXPANDED MUSIC PLAYER
+========================================= */
+
+function soundPanel(p) {
+
+    let target = soundTrack(p);
+
+    let root = E('section',null,'sound-shell');
+
+    let v = {
+
+        root,
+
+        target,
+
+        follow:
+
+            !!target &&
+
+            soundCurrent()?._key === target._key,
+
+        list:target
+
+            ? soundListFor(target)
+
+            : []
+    };
+
+    soundViews.add(v);
+
+    let head = E('div',null,'sound-head');
+
+    head.append(
+
+        E(
+
+            'span',
+
+            'VIERON SOUND / NOW PLAYING',
+
+            'sound-kicker'
+        ),
+
+        soundButton(
+
+            'minimize',
+
+            'Close expanded player; keep music playing',
+
+            () => $('modal').close()
+        )
+    );
+
+    let hero = E('div',null,'sound-hero');
+
+    v.art = soundArt(target);
+
+    let info = E('div',null,'sound-info');
+
+    v.title = E(
+
+        'h2',
+
+        soundTrackTitle(target),
+
+        'sound-title'
+    );
+
+    v.artist = E(
+
+        'p',
+
+        soundArtist(target),
+
+        'sound-artist'
+    );
+
+    v.category = E(
+
+        'div',
+
+        target?.category || 'Vieron Collection',
+
+        'sound-category'
+    );
+
+    v.wave = soundWave();
+
+    v.progress = soundProgress();
+
+    v.status = E('div','','sound-status');
+
+    v.status.setAttribute('role','status');
+
+    v.volume = soundVolumeView();
+
+    let extra = E('div',null,'sound-extras');
+
+    let queueToggle = soundButton(
+
+        'queue',
+
+        'Show or hide play queue',
+
+        () => {
+
+            v.queueBox.hidden = !v.queueBox.hidden;
+
+            queueToggle.setAttribute(
+
+                'aria-expanded',
+
+                String(!v.queueBox.hidden)
+            );
+        }
+    );
+
+    extra.append(
+
+        v.volume.root,
+
+        queueToggle
+    );
+
+    v.queueBox = E('div',null,'sound-queue');
+
+    v.queueBox.hidden = true;
+
+    queueToggle.setAttribute(
+
+        'aria-expanded',
+
+        'false'
+    );
+
+    info.append(
+
+        E(
+
+            'span',
+
+            'THE PERSONAL COLLECTION',
+
+            'sound-kicker'
+        ),
+
+        v.title,
+
+        v.artist,
+
+        v.category,
+
+        v.wave,
+
+        E(
+
+            'span',
+
+            'PLAYBACK ANIMATION',
+
+            'sound-wave-label'
+        ),
+
+        v.progress.root,
+
+        soundControls(v),
+
+        extra,
+
+        v.status
+    );
+
+    hero.append(v.art,info);
+
+    root.append(
+
+        head,
+
+        hero,
+
+        v.queueBox
+    );
+
+    soundSync(true);
+
+    return root;
+}
+
+/* INLINE MUSIC POST PLAYER */
+
+function soundInline(p) {
+
+    let target = soundTrack(p);
+
+    if(!target) {
+
+        return E('p','Audio unavailable','muted');
+    }
+
+    let root = E('div',null,'sound-inline');
+
+    let v = {
+
+        root,
+
+        target,
+
+        follow:false,
+
+        list:soundListFor(target)
+    };
+
+    let copy = E('div',null,'sound-copy');
+
+    v.art = soundArt(target);
+
+    v.title = E(
+
+        'strong',
+
+        soundTrackTitle(target)
+    );
+
+    v.artist = E(
+
+        'small',
+
+        soundArtist(target)
+    );
+
+    let open = B(
+
+        'Open Vieron Sound',
+
+        () => openPost(p)
+    );
+
+    copy.append(
+
+        v.title,
+
+        v.artist,
+
+        open
+    );
+
+    v.play = soundButton(
+
+        'play',
+
+        'Play',
+
+        () => soundToggle(target,v.list),
+
+        'sound-play'
+    );
+
+    root.append(
+
+        v.art,
+
+        copy,
+
+        v.play
+    );
+
+    soundViews.add(v);
+
+    soundSync();
+
+    return root;
+}
+
+/* =========================================
+   DEDICATED MUSIC LIBRARY
+========================================= */
+
+function soundLibrary(list,g) {
+
+    let root = E('section',null,'sound-library');
+
+    let banner = E(
+
+        'div',
+
+        null,
+
+        'sound-library-banner'
+    );
+
+    let copy = E('div');
+
+    copy.append(
+
+        E('span','VIERON / SOUND','sound-kicker'),
+
+        E('h2','The sound collection'),
+
+        E('p','Personal favorites, artists and playlists.')
+    );
+
+    let play = B(
+
+        'Play collection',
+
+        () => playList(visible())
+    );
+
+    play.prepend(soundIcon('play'));
+
+    banner.append(copy,play);
+
+    root.append(banner);
+
+    let entries = soundTracks(list);
+
+    let filters = E('div',null,'sound-filters');
+
+    let result = E('div');
+
+    let a = E('select');
+
+    let c = E('select');
+
+    a.setAttribute('aria-label','Filter by artist');
+
+    c.setAttribute('aria-label','Filter by playlist');
+
+    function options(el,items,all,val) {
+
+        let first = E('option',all);
+
+        first.value = '';
+
+        el.append(first);
+
+        [...new Set(items.filter(Boolean))]
+
+            .sort((a,b) => a.localeCompare(b))
+
+            .forEach(x => {
+
+                let opt = E('option',x);
+
+                opt.value = x;
+
+                el.append(opt);
+            });
+
+        el.value = val;
+
+        if(el.value !== val) {
+
+            el.value = '';
+        }
+    }
+
+    options(
+
+        a,
+
+        entries.map(soundArtist),
+
+        'All artists',
+
+        soundFilters.artist
+    );
+
+    options(
+
+        c,
+
+        entries.map(x => x.category),
+
+        'All playlists',
+
+        soundFilters.category
+    );
+
+    filters.append(a,c);
+
+    root.append(filters,result);
+
+    function visible() {
+
+        return entries.filter(
+
+            x =>
+
+                (!a.value || soundArtist(x) === a.value)
+
+                &&
+
+                (!c.value || x.category === c.value)
+        );
+    }
+
+    function draw() {
+
+        soundFilters = {
+
+            artist:a.value,
+
+            category:c.value
+        };
+
+        result.replaceChildren();
+
+        let tracks = visible();
+
+        for(let p of tracks) {
+
+            let row = E(
+
+                'div',
+
+                null,
+
+                'sound-track-row'
+            );
+
+            let v = {
+
+                root:row,
+
+                target:p,
+
+                follow:false,
+
+                list:tracks
+            };
+
+            v.art = soundArt(p);
+
+            let title = E(
+
+                'strong',
+
+                soundTrackTitle(p)
+            );
+
+            let artist = E(
+
+                'small',
+
+                soundArtist(p) +
+
+                (
+                    p.category
+
+                        ? ' · ' + p.category
+
+                        : ''
+                )
+            );
+
+            let name = B(
+
+                '',
+
+                () => openPost(p)
+            );
+
+            name.className =
+
+                'sound-row-open sound-copy';
+
+            name.append(title,artist);
+
+            v.play = soundButton(
+
+                'play',
+
+                'Play',
+
+                () => soundToggle(p,tracks),
+
+                'sound-play'
+            );
+
+            row.append(
+
+                v.art,
+
+                name,
+
+                v.play,
+
+                soundButton(
+
+                    'more',
+
+                    'Open track details',
+
+                    () => openPost(p)
+                )
+            );
+
+            soundViews.add(v);
+
+            result.append(row);
+        }
+
+        for(let p of list.filter(x => x.locked)) {
+
+            let row = E(
+
+                'div',
+
+                null,
+
+                'sound-track-row'
+            );
+
+            row.append(
+
+                E('span','🔒 Protected track'),
+
+                B('Unlock',() => openPost(p))
+            );
+
+            result.append(row);
+        }
+
+        if(
+
+            !tracks.length &&
+
+            !list.some(x => x.locked)
+
+        ) {
+
+            result.append(
+
+                E('p','No tracks found.','muted')
+            );
+        }
+
+        soundSync();
+    }
+
+    a.onchange = draw;
+
+    c.onchange = draw;
+
+    g.append(root);
+
+    draw();
+}
+
+/* =========================================
+   BUILD STICKY BOTTOM PLAYER
+========================================= */
+
+const soundDock = {
+
+    root:$('player'),
+
+    follow:true,
+
+    target:null
 };
+
+soundDock.art = soundArt(null);
+
+soundDock.title = E('strong','Vieron Sound');
+
+soundDock.artist = E('small','');
+
+let dockLeft = E(
+
+    'div',
+
+    null,
+
+    'sound-left'
+);
+
+let dockCopy = B('',soundExpand);
+
+dockCopy.className = 'sound-copy';
+
+dockCopy.append(
+
+    soundDock.title,
+
+    soundDock.artist
+);
+
+soundDock.art.onclick = () => {
+
+    soundExpand().catch(err);
+};
+
+dockLeft.append(
+
+    soundDock.art,
+
+    dockCopy
+);
+
+let dockCenter = E(
+
+    'div',
+
+    null,
+
+    'sound-center'
+);
+
+soundDock.progress = soundProgress();
+
+soundDock.status = E(
+
+    'div',
+
+    '',
+
+    'sound-status'
+);
+
+soundDock.status.setAttribute(
+
+    'role',
+
+    'status'
+);
+
+dockCenter.append(
+
+    soundControls(soundDock),
+
+    soundDock.progress.root,
+
+    soundDock.status
+);
+
+let dockRight = E(
+
+    'div',
+
+    null,
+
+    'sound-right'
+);
+
+soundDock.volume = soundVolumeView();
+
+soundDock.minimize = soundButton(
+
+    'minimize',
+
+    'Minimize player',
+
+    soundMini
+);
+
+dockRight.append(
+
+    soundDock.volume.root,
+
+    soundButton(
+
+        'queue',
+
+        'Open player and queue',
+
+        async () => {
+
+            await soundExpand();
+
+            let q = $('modalBody')
+
+                .querySelector('.sound-queue');
+
+            if(q) q.hidden = false;
+        }
+    ),
+
+    soundButton(
+
+        'expand',
+
+        'Expand player',
+
+        soundExpand
+    ),
+
+    soundDock.minimize,
+
+    soundButton(
+
+        'close',
+
+        'Stop playback and close',
+
+        soundStop
+    )
+);
+
+$('player').replaceChildren(
+
+    dockLeft,
+
+    dockCenter,
+
+    dockRight,
+
+    soundAudio
+);
+
+soundViews.add(soundDock);
+
+/* AUDIO EVENTS */
+
+for(let ev of [
+
+    'timeupdate',
+
+    'durationchange',
+
+    'loadedmetadata',
+
+    'play',
+
+    'playing',
+
+    'pause',
+
+    'volumechange',
+
+    'seeked',
+
+    'canplay'
+
+]) {
+
+    soundAudio.addEventListener(ev,() => {
+
+        if(ev === 'playing') {
+
+            soundMessage = '';
+        }
+
+        if(ev === 'loadedmetadata' && soundRestore) {
+
+            let r = soundRestore;
+
+            soundRestore = null;
+
+            try {
+
+                soundAudio.currentTime =
+
+                    Math.min(
+
+                        r.time,
+
+                        Number.isFinite(soundAudio.duration)
+
+                            ? soundAudio.duration
+
+                            : r.time
+                    );
+
+            } catch {}
+
+            if(r.resume) {
+
+                soundAudio.play().catch(() => {});
+            }
+        }
+
+        soundSync();
+    });
+}
+
+/* BUFFERING */
+
+soundAudio.addEventListener('waiting',() => {
+
+    if(soundAudio.src && !soundAudio.paused) {
+
+        soundMessage = 'Buffering…';
+
+        soundSync();
+    }
+});
+
+/* AUTOMATIC NEXT SONG */
+
+soundAudio.addEventListener('ended',() => {
+
+    if(soundAudio.loop) return;
+
+    if(queue.length > 1) {
+
+        skip(1).catch(err);
+
+    } else {
+
+        soundAudio.currentTime = 0;
+
+        soundSync();
+    }
+});
+
+/* REFRESH EXPIRED MEDIA LINKS */
+
+soundAudio.addEventListener('error',async () => {
+
+    let p = soundCurrent();
+
+    let g = soundGeneration;
+
+    if(!p || !soundAudio.src) return;
+
+    if(soundRetry) {
+
+        soundMessage = 'Unable to play this file.';
+
+        soundSync();
+
+        return;
+    }
+
+    soundRetry = true;
+
+    let time = soundAudio.currentTime || 0;
+
+    cache.delete('p'+p._path);
+
+    let u = await url(p._path).catch(() => null);
+
+    if(g !== soundGeneration) return;
+
+    if(!u) {
+
+        soundMessage =
+
+            'Audio link expired or unavailable.';
+
+        soundSync();
+
+        return;
+    }
+
+    soundRestore = {
+
+        time,
+
+        resume:true
+    };
+
+    soundAudio.src = u;
+
+    soundAudio.load();
+});
+
+/* SYSTEM MEDIA CONTROLS */
+
+if('mediaSession' in navigator) {
+
+    for(let [action,fn] of [
+
+        ['play',() => soundToggle()],
+
+        ['pause',() => soundAudio.pause()],
+
+        ['previoustrack',() => skip(-1)],
+
+        ['nexttrack',() => skip(1)],
+
+        ['seekto',d => {
+
+            if(Number.isFinite(d.seekTime)) {
+
+                soundAudio.currentTime = d.seekTime;
+            }
+        }]
+
+    ]) {
+
+        try {
+
+            navigator.mediaSession.setActionHandler(
+
+                action,
+
+                d => Promise.resolve(fn(d)).catch(err)
+            );
+
+        } catch {}
+    }
+}
 
 /* =========================================
    OWNER AUTHENTICATION
@@ -2033,8 +5401,10 @@ async function studio() {
     }
 }
 
-$('studioButton').onclick = () =>
+$('studioButton').onclick = () => {
+
     studio().catch(err);
+};
 
 async function authorize() {
 
@@ -2091,7 +5461,7 @@ $('logout').onclick = async () => {
 };
 
 /* =========================================
-   PRIVATE ADMIN DATA
+   PRIVATE OWNER DATA
 ========================================= */
 
 async function refreshAdmin() {
@@ -2099,44 +5469,67 @@ async function refreshAdmin() {
     if(!owner) return;
 
     [
+
         stats,
+
         profile,
+
         allPosts,
+
         allStories,
+
         comments
+
     ] = await Promise.all([
 
         q(
+
             own.rpc('owner_stats')
         ),
 
         q(
+
             own.from('profile')
+
                 .select('*')
+
                 .eq('id',1)
+
                 .single()
         ),
 
         q(
+
             own.from('posts')
+
                 .select('*')
+
                 .order('created_at',{
+
                     ascending:false
                 })
         ),
 
         q(
+
             own.from('stories')
+
                 .select('*')
+
                 .order('created_at',{
+
                     ascending:false
                 })
         ),
 
         q(
+
             own.from('comments')
+
                 .select('*')
+
                 .order('created_at',{
+
                     ascending:false
                 })
         )
@@ -2163,6 +5556,8 @@ async function mutate(p) {
     notice('Saved');
 }
 
+/* ADMIN PANEL */
+
 function panel(title) {
 
     let n = E('div',null,'panel');
@@ -2174,9 +5569,7 @@ function panel(title) {
     return n;
 }
 
-/* =========================================
-   DYNAMIC ADMIN FORMS
-========================================= */
+/* DYNAMIC ADMIN FORMS */
 
 function adminForm(box,fields,fn) {
 
@@ -2185,11 +5578,17 @@ function adminForm(box,fields,fn) {
     for(let field of fields) {
 
         let [
+
             name,
+
             label,
+
             type,
+
             value,
+
             options
+
         ] = field;
 
         let l = E('label',label);
@@ -2238,6 +5637,7 @@ function adminForm(box,fields,fn) {
         if(type === 'file') {
 
             i.accept = options ||
+
                 'image/*,video/*,audio/*';
 
             if(name === 'media') {
@@ -2283,13 +5683,17 @@ function adminForm(box,fields,fn) {
 }
 
 /* =========================================
-   IMAGE COMPRESSION AND UPLOAD PROGRESS
+   IMAGE COMPRESSION AND FILE UPLOADS
 ========================================= */
 
 async function upload(
+
     file,
+
     compress=false,
+
     watermark=false
+
 ) {
 
     if(!owner) {
@@ -2300,8 +5704,11 @@ async function upload(
     if(!file?.size) return null;
 
     if(
-        (compress || watermark) &&
-        /^image\/(jpeg|png|webp)$/.test(file.type)
+
+        (compress || watermark)
+
+        && /^image\/(jpeg|png|webp)$/.test(file.type)
+
     ) {
 
         let bitmap = await createImageBitmap(file);
@@ -2311,28 +5718,35 @@ async function upload(
         let scale = compress
 
             ? Math.min(
+
                 1,
+
                 1920 / Math.max(
+
                     bitmap.width,
+
                     bitmap.height
                 )
             )
 
             : 1;
 
-        c.width =
-            Math.round(bitmap.width * scale);
+        c.width = Math.round(bitmap.width*scale);
 
-        c.height =
-            Math.round(bitmap.height * scale);
+        c.height = Math.round(bitmap.height*scale);
 
         let ctx = c.getContext('2d');
 
         ctx.drawImage(
+
             bitmap,
+
             0,
+
             0,
+
             c.width,
+
             c.height
         );
 
@@ -2341,9 +5755,8 @@ async function upload(
         if(watermark) {
 
             ctx.font =
-                `bold ${Math.max(
-                    16,c.width*.025
-                )}px sans-serif`;
+
+                `bold ${Math.max(16,c.width*.025)}px sans-serif`;
 
             ctx.fillStyle = '#fffd';
 
@@ -2386,7 +5799,9 @@ async function upload(
         '-' +
 
         file.name.replace(
+
             /[^a-zA-Z0-9._-]/g,
+
             '_'
         );
 
@@ -2399,7 +5814,9 @@ async function upload(
     try {
 
         let session = (
+
             await own.auth.getSession()
+
         ).data.session;
 
         if(!session) {
@@ -2416,22 +5833,30 @@ async function upload(
                 'POST',
 
                 SUPABASE_URL +
+
                 '/storage/v1/object/media/' +
+
                 encodeURIComponent(path)
             );
 
             x.setRequestHeader(
+
                 'apikey',
+
                 SUPABASE_KEY
             );
 
             x.setRequestHeader(
+
                 'Authorization',
+
                 'Bearer ' + session.access_token
             );
 
             x.setRequestHeader(
+
                 'Content-Type',
+
                 file.type
             );
 
@@ -2474,7 +5899,7 @@ async function upload(
 }
 
 /* =========================================
-   VIERON STUDIO
+   VIERON STUDIO DASHBOARD
 ========================================= */
 
 function adminRender() {
@@ -2523,7 +5948,9 @@ function adminRender() {
 
     $('adminBody').replaceChildren();
 
-    /* PRIVATE ANALYTICS */
+    /* =====================================
+       PRIVATE ANALYTICS
+    ===================================== */
 
     if(adminTab === 'Overview') {
 
@@ -2552,7 +5979,9 @@ function adminRender() {
             p.append(
 
                 B(
+
                     'Daily analytics / countries',
+
                     async () => {
 
                         let data = await q(
@@ -2561,10 +5990,13 @@ function adminRender() {
                         );
 
                         showModal('Private analytics')
+
                             .append(
 
                                 E(
+
                                     'pre',
+
                                     JSON.stringify(
                                         data,null,2
                                     )
@@ -2578,73 +6010,112 @@ function adminRender() {
         return;
     }
 
-    /* CREATE POST */
+    /* =====================================
+       CREATE NEW POST
+    ===================================== */
 
     if(adminTab === 'Create') {
 
         let fields = [
 
             [
+
                 'kind',
+
                 'Post type',
+
                 'select',
+
                 'text',
+
                 ['text','photo','video','audio']
             ],
 
             [
+
                 'body',
+
                 'Caption',
+
                 'textarea',
+
                 ''
             ],
 
             [
+
                 'media',
+
                 'Upload media',
+
                 'file'
             ],
 
             [
+
                 'soundtrack',
+
                 'Optional soundtrack',
+
                 'file',
+
                 null,
+
                 'audio/*'
             ],
 
             [
+
                 'compress',
+
                 'Compress photos',
+
                 'checkbox',
+
                 true
             ],
 
             [
+
                 'watermark',
+
                 'Signature watermark',
+
                 'checkbox',
+
                 false
             ],
 
             [
+
                 'pinned',
+
                 'Pin post',
+
                 'checkbox',
+
                 false
             ],
 
             [
+
                 'state',
+
                 'Publishing',
+
                 'select',
+
                 'published',
+
                 ['published','draft']
             ],
 
             [
+
                 'date',
+
                 'Schedule',
+
                 'datetime-local'
             ]
         ];
@@ -2654,42 +6125,64 @@ function adminRender() {
             fields.push(
 
                 [
+
                     'title',
+
                     'Music title',
+
                     'text'
                 ],
 
                 [
+
                     'artist',
+
                     'Artist',
+
                     'text'
                 ],
 
                 [
+
                     'category',
+
                     'Category / playlist',
+
                     'text'
                 ],
 
                 [
+
                     'hashtags',
+
                     'Hashtags separated by spaces',
+
                     'text'
                 ],
 
                 [
+
                     'album_cover',
+
                     'Album cover',
+
                     'file',
+
                     null,
+
                     'image/*'
                 ],
 
                 [
+
                     'thumbnail',
+
                     'Video thumbnail',
+
                     'file',
+
                     null,
+
                     'image/*'
                 ]
             );
@@ -2706,6 +6199,7 @@ function adminRender() {
                 let kind = d.get('kind');
 
                 let files = d.getAll('media')
+
                     .filter(f => f.size);
 
                 let expected = {
@@ -2719,10 +6213,15 @@ function adminRender() {
                 }[kind];
 
                 if(
+
                     expected &&
+
                     (
+
                         !files.length ||
+
                         files.some(
+
                             f => !f.type.startsWith(
                                 expected + '/'
                             )
@@ -2731,6 +6230,7 @@ function adminRender() {
                 ) {
 
                     throw Error(
+
                         'Select matching files in Upload media'
                     );
                 }
@@ -2738,13 +6238,17 @@ function adminRender() {
                 if(!expected && files.length) {
 
                     throw Error(
+
                         'Choose a media post type'
                     );
                 }
 
                 if(
+
                     !files.length &&
+
                     !d.get('body').trim()
+
                 ) {
 
                     throw Error('Empty post');
@@ -2768,6 +6272,7 @@ function adminRender() {
                 }
 
                 let soundtrack = await upload(
+
                     d.get('soundtrack')
                 );
 
@@ -2780,6 +6285,7 @@ function adminRender() {
                     media,
 
                     soundtrack:
+
                         soundtrack?.path || null,
 
                     pinned:d.has('pinned'),
@@ -2787,11 +6293,14 @@ function adminRender() {
                     state:d.get('state'),
 
                     publish_at:
+
                         d.get('date')
 
                             ? new Date(
+
                                 d.get('date')
-                            ).toISOString()
+
+                              ).toISOString()
 
                             : new Date().toISOString()
                 };
@@ -2799,28 +6308,40 @@ function adminRender() {
                 if(v2) {
 
                     for(let k of [
+
                         'title',
+
                         'artist',
+
                         'category'
+
                     ]) {
 
                         p[k] = d.get(k) || '';
                     }
 
                     p.hashtags =
+
                         d.get('hashtags')
+
                             .split(/\s+/)
+
                             .filter(Boolean);
 
                     for(let k of [
+
                         'album_cover',
+
                         'thumbnail'
+
                     ]) {
 
                         p[k] = (
 
                             await upload(
+
                                 d.get(k),
+
                                 true
                             )
 
@@ -2838,7 +6359,9 @@ function adminRender() {
         return;
     }
 
-    /* MANAGE POSTS */
+    /* =====================================
+       MANAGE EXISTING POSTS
+    ===================================== */
 
     if(adminTab === 'Posts') {
 
@@ -2855,6 +6378,7 @@ function adminRender() {
             n.append(
 
                 E(
+
                     'small',
 
                     post.kind +
@@ -2871,6 +6395,7 @@ function adminRender() {
                 text,
 
                 B(
+
                     'Save caption',
 
                     () => mutate(
@@ -2878,6 +6403,7 @@ function adminRender() {
                         own.from('posts')
 
                             .update({
+
                                 body:text.value
                             })
 
@@ -2886,6 +6412,7 @@ function adminRender() {
                 ),
 
                 B(
+
                     'Publish now',
 
                     () => mutate(
@@ -2897,7 +6424,9 @@ function adminRender() {
                                 state:'published',
 
                                 publish_at:
+
                                     new Date()
+
                                         .toISOString()
                             })
 
@@ -2906,6 +6435,7 @@ function adminRender() {
                 ),
 
                 B(
+
                     'Draft',
 
                     () => mutate(
@@ -2913,6 +6443,7 @@ function adminRender() {
                         own.from('posts')
 
                             .update({
+
                                 state:'draft'
                             })
 
@@ -2921,6 +6452,7 @@ function adminRender() {
                 ),
 
                 B(
+
                     'Archive',
 
                     () => mutate(
@@ -2928,6 +6460,7 @@ function adminRender() {
                         own.from('posts')
 
                             .update({
+
                                 state:'archived'
                             })
 
@@ -2936,15 +6469,15 @@ function adminRender() {
                 ),
 
                 B(
-                    post.pinned
-                        ? 'Unpin'
-                        : 'Pin',
+
+                    post.pinned ? 'Unpin' : 'Pin',
 
                     () => mutate(
 
                         own.from('posts')
 
                             .update({
+
                                 pinned:!post.pinned
                             })
 
@@ -2955,7 +6488,9 @@ function adminRender() {
                 B('Delete',() => {
 
                     if(confirm(
+
                         'Delete post permanently?'
+
                     )) {
 
                         return mutate(
@@ -2970,16 +6505,133 @@ function adminRender() {
                 })
             );
 
+            /* EDIT MUSIC INFORMATION */
+
+            if(v2 && post.kind === 'audio') {
+
+                n.append(
+
+                    B('Edit music details',() => {
+
+                        let box = showModal(
+
+                            'Edit music details'
+                        );
+
+                        adminForm(
+
+                            box,
+
+                            [
+
+                                [
+
+                                    'title',
+
+                                    'Song title',
+
+                                    'text',
+
+                                    post.title
+                                ],
+
+                                [
+
+                                    'artist',
+
+                                    'Artist',
+
+                                    'text',
+
+                                    post.artist
+                                ],
+
+                                [
+
+                                    'category',
+
+                                    'Playlist / category',
+
+                                    'text',
+
+                                    post.category
+                                ],
+
+                                [
+
+                                    'album_cover',
+
+                                    'Replace album cover',
+
+                                    'file',
+
+                                    null,
+
+                                    'image/*'
+                                ]
+                            ],
+
+                            async d => {
+
+                                let update = {
+
+                                    title:
+
+                                        d.get('title').trim(),
+
+                                    artist:
+
+                                        d.get('artist').trim(),
+
+                                    category:
+
+                                        d.get('category').trim()
+                                };
+
+                                let cover = await upload(
+
+                                    d.get('album_cover'),
+
+                                    true
+                                );
+
+                                if(cover) {
+
+                                    update.album_cover =
+
+                                        cover.path;
+                                }
+
+                                await mutate(
+
+                                    own.from('posts')
+
+                                        .update(update)
+
+                                        .eq('id',post.id)
+                                );
+
+                                $('modal').close();
+                            }
+                        );
+                    })
+                );
+            }
+
+            /* PASSWORD PROTECTED POSTS */
+
             if(v2) {
 
                 n.append(
 
                     B(
+
                         'Set post password',
 
                         async () => {
 
                             let password = prompt(
+
                                 'Password (empty removes protection)'
                             );
 
@@ -2988,8 +6640,11 @@ function adminRender() {
                                 await mutate(
 
                                     own.rpc(
+
                                         'set_post_password',
+
                                         {
+
                                             target:post.id,
 
                                             password
@@ -3008,7 +6663,9 @@ function adminRender() {
         return;
     }
 
-    /* STORIES */
+    /* =====================================
+       STORIES AND HIGHLIGHTS
+    ===================================== */
 
     if(adminTab === 'Stories') {
 
@@ -3021,16 +6678,24 @@ function adminRender() {
                 ['title','Title','text'],
 
                 [
+
                     'file',
+
                     'Photo or video',
+
                     'file',
+
                     null,
+
                     'image/*,video/*'
                 ],
 
                 [
+
                     'highlight',
+
                     'Permanent highlight',
+
                     'checkbox'
                 ]
             ],
@@ -3038,17 +6703,19 @@ function adminRender() {
             async d => {
 
                 let m = await upload(
+
                     d.get('file')
                 );
 
                 if(
+
                     !m ||
+
                     !['image','video'].includes(m.type)
+
                 ) {
 
-                    throw Error(
-                        'Select photo or video'
-                    );
+                    throw Error('Select photo or video');
                 }
 
                 await mutate(
@@ -3086,6 +6753,7 @@ function adminRender() {
                         own.from('stories')
 
                             .update({
+
                                 highlight:!s.highlight
                             })
 
@@ -3113,7 +6781,9 @@ function adminRender() {
         return;
     }
 
-    /* COMMENTS MODERATION */
+    /* =====================================
+       COMMENT MODERATION
+    ===================================== */
 
     if(adminTab === 'Comments') {
 
@@ -3130,6 +6800,7 @@ function adminRender() {
                 E('p',c.body),
 
                 B(
+
                     'Delete',
 
                     () => mutate(
@@ -3148,6 +6819,7 @@ function adminRender() {
                 n.append(
 
                     B(
+
                         'Block visitor',
 
                         () => mutate(
@@ -3167,7 +6839,9 @@ function adminRender() {
         return;
     }
 
-    /* EDIT PROFILE */
+    /* =====================================
+       PROFILE SETTINGS
+    ===================================== */
 
     if(adminTab === 'Profile') {
 
@@ -3178,68 +6852,107 @@ function adminRender() {
             [
 
                 [
+
                     'display_name',
+
                     'Display name',
+
                     'text',
+
                     profile.display_name
                 ],
 
                 [
+
                     'username',
+
                     'Username',
+
                     'text',
+
                     profile.username
                 ],
 
                 [
+
                     'bio',
+
                     'Biography',
+
                     'textarea',
+
                     profile.bio
                 ],
 
                 [
+
                     'status',
+
                     'Vieron Now',
+
                     'text',
+
                     profile.status
                 ],
 
                 [
+
                     'mood',
+
                     'Mood',
+
                     'text',
+
                     profile.mood
                 ],
 
                 [
+
                     'avatar',
+
                     'Profile picture',
+
                     'file',
+
                     null,
+
                     'image/*'
                 ],
 
                 [
+
                     'cover',
+
                     'Cover',
+
                     'file',
+
                     null,
+
                     'image/*'
                 ],
 
                 [
+
                     'logo',
+
                     'Logo',
+
                     'file',
+
                     null,
+
                     'image/*'
                 ],
 
                 [
+
                     'maintenance',
+
                     'Maintenance mode',
+
                     'checkbox',
+
                     profile.maintenance
                 ]
             ],
@@ -3279,7 +6992,9 @@ function adminRender() {
                 ]) {
 
                     let m = await upload(
+
                         d.get(k),
+
                         true
                     );
 
@@ -3303,7 +7018,9 @@ function adminRender() {
         return;
     }
 
-    /* APPEARANCE AND FEATURE SETTINGS */
+    /* =====================================
+       APPEARANCE AND CUSTOMIZATION
+    ===================================== */
 
     if(adminTab === 'Appearance') {
 
@@ -3314,7 +7031,9 @@ function adminRender() {
             p.append(
 
                 E(
+
                     'p',
+
                     'Requires V2 SQL migration. Existing content is unchanged.'
                 )
             );
@@ -3325,50 +7044,79 @@ function adminRender() {
         let fields = [
 
             [
+
                 'font',
+
                 'Font',
+
                 'select',
+
                 settings.font || 'system-ui',
+
                 [
+
                     'system-ui',
+
                     'Arial',
+
                     'Georgia',
+
                     'monospace'
                 ]
             ],
 
             [
+
                 'radius',
+
                 'Corner radius',
+
                 'number',
+
                 settings.radius || 20
             ],
 
             [
+
                 'welcome',
+
                 'Welcome screen text',
+
                 'text',
+
                 settings.welcome || 'VIERON'
             ],
 
             [
+
                 'quote',
+
                 'Daily quote',
+
                 'textarea',
+
                 settings.quote
             ],
 
             [
+
                 'countdown',
+
                 'Countdown date',
+
                 'datetime-local',
+
                 settings.countdown?.slice(0,16)
             ],
 
             [
+
                 'countdownTitle',
+
                 'Countdown title',
+
                 'text',
+
                 settings.countdownTitle
             ]
         ];
@@ -3448,8 +7196,10 @@ function adminRender() {
             s.countdown = d.get('countdown')
 
                 ? new Date(
+
                     d.get('countdown')
-                ).toISOString()
+
+                  ).toISOString()
 
                 : null;
 
@@ -3472,9 +7222,11 @@ function adminRender() {
             ]) {
 
                 s.features[t] =
+
                     d.has('feature_' + t);
 
                 s.nav[t] =
+
                     d.get('nav_' + t);
             }
 
@@ -3491,7 +7243,9 @@ function adminRender() {
         return;
     }
 
-    /* MEDIA LIBRARY */
+    /* =====================================
+       MEDIA LIBRARY
+    ===================================== */
 
     if(adminTab === 'Media') {
 
@@ -3523,8 +7277,11 @@ function adminRender() {
                 for(let f of list) {
 
                     let n = E(
+
                         'div',
+
                         null,
+
                         'comment'
                     );
 
@@ -3535,15 +7292,20 @@ function adminRender() {
                         B('Preview',async () => {
 
                             let u = await url(
+
                                 f.name,
+
                                 true
                             );
 
                             if(u) {
 
                                 window.open(
+
                                     u,
+
                                     '_blank',
+
                                     'noopener'
                                 );
                             }
@@ -3558,7 +7320,9 @@ function adminRender() {
         return;
     }
 
-    /* SECURITY AND AUTHENTICATOR */
+    /* =====================================
+       SECURITY
+    ===================================== */
 
     if(adminTab === 'Security') {
 
@@ -3567,7 +7331,9 @@ function adminRender() {
         p.append(
 
             E(
+
                 'p',
+
                 'Owner permissions are enforced by Supabase. MFA enrollment alone does not enforce MFA on database operations.'
             )
         );
@@ -3575,6 +7341,7 @@ function adminRender() {
         p.append(
 
             B(
+
                 'Enroll authenticator',
 
                 async () => {
@@ -3590,6 +7357,7 @@ function adminRender() {
                     );
 
                     let n = showModal(
+
                         'Scan with authenticator'
                     );
 
@@ -3604,25 +7372,45 @@ function adminRender() {
                         E('p',data.totp.secret)
                     );
 
-                    let code = prompt(
-                        'Enter the 6-digit code after scanning the QR shown'
-                    );
+                    let codeInput = E('input');
 
-                    if(code) {
+                    codeInput.placeholder =
 
-                        await q(
+                        'Enter your 6-digit code';
 
-                            own.auth.mfa.challengeAndVerify({
+                    codeInput.inputMode = 'numeric';
 
-                                factorId:data.id,
+                    codeInput.maxLength = 6;
 
-                                code
-                            })
-                        );
-                    }
+                    n.append(
 
-                    notice(
-                        'Authenticator enrollment submitted'
+                        codeInput,
+
+                        B('Verify authenticator',async () => {
+
+                            let code = codeInput.value.trim();
+
+                            if(!/^\d{6}$/.test(code)) {
+
+                                throw Error(
+                                    'Enter a valid 6-digit code'
+                                );
+                            }
+
+                            await q(
+
+                                own.auth.mfa.challengeAndVerify({
+
+                                    factorId:data.id,
+
+                                    code
+                                })
+                            );
+
+                            $('modal').close();
+
+                            notice('Authenticator verified');
+                        })
                     );
                 }
             )
@@ -3631,7 +7419,9 @@ function adminRender() {
         return;
     }
 
-    /* BACKUP AND EXPORT */
+    /* =====================================
+       BACKUP AND EXPORT
+    ===================================== */
 
     if(adminTab === 'Backup') {
 
@@ -3659,6 +7449,7 @@ function adminRender() {
                     ],
 
                     {
+
                         type:'application/json'
                     }
                 );
@@ -3682,7 +7473,9 @@ function adminRender() {
             }),
 
             E(
+
                 'p',
+
                 'Export includes records, not media binaries. Restore requires a verified migration.'
             )
         );
@@ -3709,15 +7502,15 @@ setInterval(() => {
 
             'Countdown'
 
-        ) +
+          ) +
 
-        ' · ' +
+          ' · ' +
 
-        Math.floor(d / 86400000) + 'd ' +
+          Math.floor(d/86400000) + 'd ' +
 
-        Math.floor(d / 3600000) % 24 + 'h ' +
+          Math.floor(d/3600000)%24 + 'h ' +
 
-        Math.floor(d / 60000) % 60 + 'm'
+          Math.floor(d/60000)%60 + 'm'
 
         : '';
 
@@ -3730,8 +7523,11 @@ setInterval(() => {
 setInterval(() => {
 
     if(
+
         !$('public').hidden &&
+
         !$('modal').open
+
     ) {
 
         load();
@@ -3740,18 +7536,21 @@ setInterval(() => {
 },60000);
 
 /* =========================================
-   INITIALIZE VIERON
+   INITIALIZE WEBSITE
 ========================================= */
 
 load().then(() => {
 
     let id = new URLSearchParams(
+
         location.search
+
     ).get('post');
 
     if(id) {
 
         let p = posts.find(
+
             p => p.id === id
         );
 
@@ -3766,6 +7565,21 @@ if(location.hash === '#admin') {
 
     studio().catch(err);
 }
+
+/*
+    VIERON V2.1 — SOUND EDITION
+
+    Compatible with existing V2 database.
+    No additional SQL migration required.
+
+    Custom expanded player and bottom player
+    use the same audio engine.
+
+    Playback bars are animated indicators,
+    not live frequency analysis.
+
+    Live deployment testing is still required.
+*/
 
 </script>
 
