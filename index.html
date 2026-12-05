@@ -11,11 +11,9 @@
 
 <style>
 
-/* =========================================
-   VIERON V2.1 — SOUND EDITION
-========================================= */
+/* VIERON V2.2 — SOUND & LISTENERS EDITION */
 
-:root {
+:root{
     --bg:#0c0c0e;
     --panel:#151518;
     --ink:#f5f5f5;
@@ -30,19 +28,17 @@
     --sound-muted:#a7a7ae;
 }
 
-* {
-    box-sizing:border-box;
-}
+*{box-sizing:border-box}
 
-body {
+body{
     margin:0;
     background:var(--bg);
     color:var(--ink);
     font:15px var(--font);
-    padding-bottom:150px;
+    padding-bottom:100px;
 }
 
-body.light {
+body.light{
     --bg:#f5f5f5;
     --panel:#fff;
     --ink:#151515;
@@ -50,7 +46,7 @@ body.light {
     --accent:#111;
 }
 
-button,input,textarea,select {
+button,input,textarea,select{
     font:inherit;
     color:inherit;
     background:var(--panel);
@@ -59,39 +55,24 @@ button,input,textarea,select {
     padding:11px;
 }
 
-button {
-    cursor:pointer;
-}
+button{cursor:pointer}
+button:hover{filter:brightness(1.25)}
 
-button:hover {
-    filter:brightness(1.25);
-}
-
-button:disabled {
-    opacity:.5;
-    cursor:not-allowed;
-}
-
-button.primary {
+button.primary{
     background:var(--ink);
     color:var(--bg);
     font-weight:700;
 }
 
-input,textarea,select {
+input,textarea,select{
     max-width:100%;
     width:100%;
 }
 
-input[type=checkbox] {
-    width:auto;
-}
+input[type=checkbox]{width:auto}
+textarea{min-height:100px}
 
-textarea {
-    min-height:100px;
-}
-
-header {
+header{
     position:sticky;
     top:0;
     z-index:5;
@@ -104,19 +85,19 @@ header {
     gap:10px;
 }
 
-.brand {
+.brand{
     letter-spacing:.35em;
     font-weight:900;
     font-size:21px;
 }
 
-main {
+main{
     max-width:1100px;
     margin:auto;
     padding:24px;
 }
 
-.cover {
+.cover{
     height:250px;
     border-radius:var(--radius);
     background:repeating-radial-gradient(
@@ -129,13 +110,13 @@ main {
     overflow:hidden;
 }
 
-.cover img {
+.cover img{
     width:100%;
     height:100%;
     object-fit:cover;
 }
 
-.avatar {
+.avatar{
     width:112px;
     height:112px;
     border:5px solid var(--bg);
@@ -150,21 +131,16 @@ main {
     color:white;
 }
 
-.avatar img {
+.avatar img{
     width:100%;
     height:100%;
     object-fit:cover;
 }
 
-h1,h2,h3,p {
-    margin:0 0 12px;
-}
+h1,h2,h3,p{margin:0 0 12px}
+small,.muted{color:var(--muted)}
 
-small,.muted {
-    color:var(--muted);
-}
-
-.panel {
+.panel{
     background:var(--panel);
     border:1px solid var(--line);
     border-radius:var(--radius);
@@ -172,44 +148,36 @@ small,.muted {
     margin:16px 0;
 }
 
-.row {
+.row{
     display:flex;
     gap:10px;
     align-items:center;
     flex-wrap:wrap;
 }
 
-.spread {
-    justify-content:space-between;
-}
+.spread{justify-content:space-between}
 
-/* NAVIGATION */
-
-.tabs {
+.tabs{
     display:flex;
     gap:8px;
     overflow:auto;
     padding:12px 0;
 }
 
-.tabs button {
-    white-space:nowrap;
-}
+.tabs button{white-space:nowrap}
 
-.active {
+.active{
     background:var(--ink);
     color:var(--bg);
 }
 
-/* POSTS */
-
-.grid {
+.grid{
     display:grid;
     grid-template-columns:repeat(3,minmax(0,1fr));
     gap:8px;
 }
 
-.tile {
+.tile{
     aspect-ratio:1;
     position:relative;
     overflow:hidden;
@@ -221,20 +189,20 @@ small,.muted {
     cursor:pointer;
 }
 
-.tile img,.tile video {
+.tile img,.tile video{
     width:100%;
     height:100%;
     object-fit:cover;
 }
 
-.tile p {
+.tile p{
     padding:15px;
     overflow:hidden;
     max-height:100%;
     overflow-wrap:anywhere;
 }
 
-.tag {
+.tag{
     position:absolute;
     top:8px;
     right:8px;
@@ -245,32 +213,28 @@ small,.muted {
     font-size:11px;
 }
 
-.feed {
+.feed{
     max-width:650px;
     margin:auto;
 }
 
-.media img,.media video {
+.media img,.media video{
     width:100%;
     max-height:75vh;
     object-fit:contain;
     background:#080808;
 }
 
-.media audio {
-    width:100%;
-}
+.media audio{width:100%}
 
-/* STORIES */
-
-.story {
+.story{
     width:76px;
     flex:none;
     text-align:center;
     cursor:pointer;
 }
 
-.story img,.story .circle {
+.story img,.story .circle{
     width:68px;
     height:68px;
     border:2px solid var(--muted);
@@ -280,16 +244,14 @@ small,.muted {
     place-items:center;
 }
 
-.stories {
+.stories{
     display:flex;
     gap:14px;
     overflow:auto;
     padding:12px 0;
 }
 
-/* MODALS */
-
-dialog {
+dialog{
     background:var(--panel);
     color:var(--ink);
     border:1px solid var(--line);
@@ -299,25 +261,23 @@ dialog {
     padding:20px;
 }
 
-dialog::backdrop {
+dialog::backdrop{
     background:#000c;
     backdrop-filter:blur(8px);
 }
 
-/* ADMIN */
-
-.form {
+.form{
     display:grid;
     gap:12px;
 }
 
-.form label {
+.form label{
     display:grid;
     gap:5px;
     color:var(--muted);
 }
 
-.stats {
+.stats{
     display:grid;
     grid-template-columns:repeat(
         auto-fit,minmax(130px,1fr)
@@ -325,24 +285,24 @@ dialog::backdrop {
     gap:10px;
 }
 
-.stat {
+.stat{
     padding:20px;
     border:1px solid var(--line);
     border-radius:15px;
 }
 
-.stat b {
+.stat b{
     display:block;
     font-size:28px;
 }
 
-.comment {
+.comment{
     padding:12px 0;
     border-bottom:1px solid var(--line);
     overflow-wrap:anywhere;
 }
 
-.notice {
+.notice{
     position:fixed;
     top:80px;
     right:15px;
@@ -354,9 +314,7 @@ dialog::backdrop {
     max-width:90vw;
 }
 
-/* WELCOME SCREEN */
-
-.splash {
+.splash{
     position:fixed;
     inset:0;
     background:#080808;
@@ -370,53 +328,41 @@ dialog::backdrop {
     pointer-events:none;
 }
 
-@keyframes fade {
-    0%,55% {
-        opacity:1;
-    }
-    100% {
-        opacity:0;
-        visibility:hidden;
-    }
+@keyframes fade{
+    0%,55%{opacity:1}
+    100%{opacity:0;visibility:hidden}
 }
 
-[hidden] {
-    display:none!important;
-}
+[hidden]{display:none!important}
 
-.reel video {
+.reel video{
     height:75vh;
     width:100%;
     object-fit:contain;
 }
 
-.progress {
-    width:100%;
-}
+.progress{width:100%}
+a{color:inherit}
 
-a {
-    color:inherit;
-}
-
-footer {
+footer{
     text-align:center;
     padding:35px;
     color:var(--muted);
 }
 
 /* =========================================
-   VIERON SOUND — PREMIUM MUSIC SYSTEM
+   VIERON SOUND — PREMIUM PLAYER
 ========================================= */
 
 .sound-shell,
 .sound-library,
 .sound-inline,
-.sound-dock {
+.sound-dock{
     font-family:system-ui,-apple-system,
         BlinkMacSystemFont,'Segoe UI',sans-serif;
 }
 
-.sound-shell,.sound-inline {
+.sound-shell,.sound-inline{
     background:linear-gradient(
         150deg,#252528 0%,#151517 54%,#101012 100%
     );
@@ -432,7 +378,7 @@ footer {
 
 .sound-shell button,
 .sound-inline button,
-.sound-dock button {
+.sound-dock button{
     color:var(--sound-ink);
     background:transparent;
     border:0;
@@ -443,17 +389,17 @@ footer {
 
 .sound-shell button:hover,
 .sound-inline button:hover,
-.sound-dock button:hover {
+.sound-dock button:hover{
     background:#ffffff12;
 }
 
 .sound-shell small,
 .sound-inline small,
-.sound-dock small {
+.sound-dock small{
     color:var(--sound-muted);
 }
 
-.sound-icon {
+.sound-icon{
     width:38px;
     height:38px;
     flex:none;
@@ -464,7 +410,7 @@ footer {
     line-height:1;
 }
 
-.sound-icon svg {
+.sound-icon svg{
     width:20px;
     height:20px;
     display:block;
@@ -476,12 +422,12 @@ footer {
     pointer-events:none;
 }
 
-.sound-icon.is-on {
+.sound-icon.is-on{
     color:#fff;
     background:#ffffff1c;
 }
 
-.sound-icon.is-on:after {
+.sound-icon.is-on:after{
     content:'';
     position:absolute;
     bottom:1px;
@@ -491,27 +437,25 @@ footer {
     border-radius:50%;
 }
 
-.sound-icon.sound-play {
+.sound-icon.sound-play{
     background:#f8f8f8!important;
     color:#111!important;
     width:50px;
     height:50px;
 }
 
-.sound-icon.sound-play:hover {
+.sound-icon.sound-play:hover{
     transform:scale(1.04);
 }
 
-.sound-icon.sound-play svg {
+.sound-icon.sound-play svg{
     width:23px;
     height:23px;
     fill:currentColor;
     stroke-width:1.4;
 }
 
-/* ALBUM ARTWORK */
-
-.sound-art {
+.sound-art{
     width:100%;
     aspect-ratio:1;
     position:relative;
@@ -529,7 +473,7 @@ footer {
     flex:none;
 }
 
-.sound-art:before {
+.sound-art:before{
     content:'V';
     font-weight:800;
     font-size:clamp(18px,5vw,68px);
@@ -543,7 +487,7 @@ footer {
     letter-spacing:-.08em;
 }
 
-.sound-art img {
+.sound-art img{
     position:absolute;
     inset:0;
     width:100%;
@@ -553,11 +497,11 @@ footer {
     background:#181818;
 }
 
-.sound-art img[hidden] {
+.sound-art img[hidden]{
     display:none!important;
 }
 
-.sound-kicker {
+.sound-kicker{
     font-size:10px;
     letter-spacing:.25em;
     font-weight:750;
@@ -565,7 +509,7 @@ footer {
     color:var(--sound-muted);
 }
 
-.sound-head {
+.sound-head{
     display:flex;
     justify-content:space-between;
     align-items:center;
@@ -573,31 +517,27 @@ footer {
     gap:12px;
 }
 
-.sound-head strong {
+.sound-head strong{
     font-size:12px;
     letter-spacing:.12em;
 }
 
-/* EXPANDED PLAYER */
-
-.sound-hero {
+.sound-hero{
     display:grid;
     grid-template-columns:minmax(0,.82fr) minmax(0,1fr);
     gap:clamp(20px,4vw,40px);
     align-items:center;
 }
 
-.sound-hero>.sound-art {
+.sound-hero>.sound-art{
     max-width:340px;
     justify-self:center;
     box-shadow:0 18px 40px #0006;
 }
 
-.sound-info {
-    min-width:0;
-}
+.sound-info{min-width:0}
 
-.sound-title {
+.sound-title{
     font-size:clamp(23px,4vw,38px);
     line-height:1.1;
     letter-spacing:-.04em;
@@ -605,20 +545,20 @@ footer {
     margin:8px 0;
 }
 
-.sound-artist {
+.sound-artist{
     color:var(--sound-muted);
     font-size:14px;
     margin:0 0 6px;
     overflow-wrap:anywhere;
 }
 
-.sound-category {
+.sound-category{
     font-size:11px;
     color:#aaa;
     overflow-wrap:anywhere;
 }
 
-.sound-controls {
+.sound-controls{
     display:flex;
     align-items:center;
     justify-content:center;
@@ -626,12 +566,12 @@ footer {
     margin:12px 0;
 }
 
-.sound-shell .sound-play {
+.sound-shell .sound-play{
     width:58px;
     height:58px;
 }
 
-.sound-range-row {
+.sound-range-row{
     display:flex;
     align-items:center;
     gap:9px;
@@ -641,15 +581,13 @@ footer {
     direction:ltr;
 }
 
-.sound-range-row span {
+.sound-range-row span{
     min-width:31px;
     text-align:center;
     white-space:nowrap;
 }
 
-/* CUSTOM PROGRESS AND VOLUME */
-
-input.sound-range {
+input.sound-range{
     --fill:0%;
     appearance:none;
     -webkit-appearance:none;
@@ -672,7 +610,7 @@ input.sound-range {
     outline-offset:7px;
 }
 
-input.sound-range::-webkit-slider-thumb {
+input.sound-range::-webkit-slider-thumb{
     appearance:none;
     width:12px;
     height:12px;
@@ -682,7 +620,7 @@ input.sound-range::-webkit-slider-thumb {
     box-shadow:0 0 0 2px #151517;
 }
 
-input.sound-range::-moz-range-thumb {
+input.sound-range::-moz-range-thumb{
     width:12px;
     height:12px;
     background:#fff;
@@ -690,14 +628,12 @@ input.sound-range::-moz-range-thumb {
     border-radius:50%;
 }
 
-input.sound-range:disabled {
+input.sound-range:disabled{
     opacity:.55;
     cursor:default;
 }
 
-/* ANIMATED PLAYBACK BARS */
-
-.sound-wave {
+.sound-wave{
     height:44px;
     display:flex;
     gap:3px;
@@ -707,7 +643,7 @@ input.sound-range:disabled {
     justify-content:space-between;
 }
 
-.sound-wave i {
+.sound-wave i{
     width:3px;
     flex:1;
     max-width:5px;
@@ -718,37 +654,33 @@ input.sound-range:disabled {
     transform-origin:center;
 }
 
-.sound-wave.playing i {
+.sound-wave.playing i{
     animation:soundPulse .75s ease-in-out infinite alternate;
     animation-delay:var(--d);
     opacity:.82;
     background:#eaeaea;
 }
 
-@keyframes soundPulse {
-    from {
-        transform:scaleY(.35);
-    }
-    to {
-        transform:scaleY(1);
-    }
+@keyframes soundPulse{
+    from{transform:scaleY(.35)}
+    to{transform:scaleY(1)}
 }
 
-.sound-wave-label {
+.sound-wave-label{
     font-size:9px;
     color:#909096;
     letter-spacing:.12em;
     text-transform:uppercase;
 }
 
-.sound-status {
+.sound-status{
     font-size:11px;
     color:#b9b9be;
     min-height:16px;
     margin:10px 0 0;
 }
 
-.sound-extras {
+.sound-extras{
     display:flex;
     align-items:center;
     justify-content:space-between;
@@ -757,7 +689,7 @@ input.sound-range:disabled {
     margin-top:10px;
 }
 
-.sound-volume {
+.sound-volume{
     display:flex;
     align-items:center;
     gap:7px;
@@ -765,13 +697,9 @@ input.sound-range:disabled {
     width:122px;
 }
 
-.sound-volume input {
-    max-width:75px;
-}
+.sound-volume input{max-width:75px}
 
-/* PLAY QUEUE */
-
-.sound-queue {
+.sound-queue{
     border-top:1px solid #343438;
     margin-top:16px;
     padding-top:14px;
@@ -779,12 +707,12 @@ input.sound-range:disabled {
     overflow:auto;
 }
 
-.sound-queue h3 {
+.sound-queue h3{
     font-size:13px;
     margin:0 0 8px;
 }
 
-.sound-queue-item {
+.sound-queue-item{
     display:flex;
     align-items:center;
     width:100%;
@@ -794,37 +722,37 @@ input.sound-range:disabled {
     padding:8px!important;
 }
 
-.sound-queue-item .sound-art {
+.sound-queue-item .sound-art{
     width:38px;
     border-radius:6px;
 }
 
-.sound-queue-item .sound-art:before {
+.sound-queue-item .sound-art:before{
     font-size:15px;
 }
 
-.sound-queue-item .sound-copy {
+.sound-queue-item .sound-copy{
     flex:1;
     min-width:0;
 }
 
 .sound-queue-item .sound-copy strong,
-.sound-queue-item .sound-copy small {
+.sound-queue-item .sound-copy small{
     display:block;
     white-space:nowrap;
     overflow:hidden;
     text-overflow:ellipsis;
 }
 
-.sound-queue-item.selected {
+.sound-queue-item.selected{
     background:#ffffff12!important;
 }
 
-.sound-queue-item.selected .sound-index {
+.sound-queue-item.selected .sound-index{
     color:white;
 }
 
-.sound-index {
+.sound-index{
     font-size:11px;
     color:#9b9ba0;
     width:23px;
@@ -832,11 +760,9 @@ input.sound-range:disabled {
     flex:none;
 }
 
-/* =========================================
-   STICKY BOTTOM MUSIC PLAYER
-========================================= */
+/* STICKY BOTTOM PLAYER */
 
-.sound-dock {
+.sound-dock{
     position:fixed;
     z-index:8;
     bottom:0;
@@ -859,86 +785,78 @@ input.sound-range:disabled {
     direction:ltr;
 }
 
-.sound-dock .sound-art {
+.sound-dock .sound-art{
     width:58px;
     border-radius:10px;
     cursor:pointer;
 }
 
-.sound-dock .sound-art:before {
-    font-size:20px;
-}
+.sound-dock .sound-art:before{font-size:20px}
 
-.sound-dock .sound-left {
+.sound-dock .sound-left{
     display:flex;
     gap:12px;
     align-items:center;
     min-width:0;
 }
 
-.sound-dock .sound-copy {
+.sound-dock .sound-copy{
     min-width:0;
     text-align:left;
     flex:1;
 }
 
 .sound-dock .sound-copy strong,
-.sound-dock .sound-copy small {
+.sound-dock .sound-copy small{
     display:block;
     overflow:hidden;
     white-space:nowrap;
     text-overflow:ellipsis;
 }
 
-.sound-dock .sound-copy strong {
-    font-size:14px;
-}
+.sound-dock .sound-copy strong{font-size:14px}
 
-.sound-dock .sound-copy small {
+.sound-dock .sound-copy small{
     font-size:12px;
     margin-top:3px;
 }
 
-.sound-dock .sound-controls {
+.sound-dock .sound-controls{
     margin:0 0 6px;
     gap:9px;
 }
 
-.sound-dock .sound-icon.sound-play {
+.sound-dock .sound-icon.sound-play{
     width:40px;
     height:40px;
 }
 
-.sound-dock .sound-icon {
+.sound-dock .sound-icon{
     width:32px;
     height:32px;
 }
 
-.sound-dock .sound-icon svg {
+.sound-dock .sound-icon svg{
     width:18px;
     height:18px;
 }
 
-.sound-dock .sound-right {
+.sound-dock .sound-right{
     display:flex;
     align-items:center;
     justify-content:flex-end;
     gap:6px;
 }
 
-.sound-dock .sound-status {
+.sound-dock .sound-status{
     margin:2px 0 0;
     text-align:center;
     min-height:0;
 }
 
-.sound-dock .sound-status:empty {
-    display:none;
-}
+.sound-dock .sound-status:empty{display:none}
 
-/* MINI PLAYER */
-
-.sound-dock.is-compact {
+.sound-dock.is-compact{
     grid-template-columns:minmax(0,1fr) auto auto;
     max-width:560px;
     left:auto;
@@ -953,32 +871,22 @@ input.sound-range:disabled {
 .sound-dock.is-compact .sound-range-row,
 .sound-dock.is-compact .sound-volume,
 .sound-dock.is-compact .sound-extra-control,
-.sound-dock.is-compact .sound-status {
+.sound-dock.is-compact .sound-status{
     display:none;
 }
 
-.sound-dock.is-compact .sound-controls {
-    margin:0;
-}
+.sound-dock.is-compact .sound-controls{margin:0}
+.sound-dock.is-compact .sound-art{width:42px}
+.sound-dock.is-compact .sound-right{gap:2px}
 
-.sound-dock.is-compact .sound-art {
-    width:42px;
-}
+/* MUSIC LIBRARY */
 
-.sound-dock.is-compact .sound-right {
-    gap:2px;
-}
-
-/* =========================================
-   VIERON MUSIC LIBRARY
-========================================= */
-
-.sound-library {
+.sound-library{
     grid-column:1/-1;
     min-width:0;
 }
 
-.sound-library-banner {
+.sound-library-banner{
     display:flex;
     align-items:flex-end;
     justify-content:space-between;
@@ -992,18 +900,18 @@ input.sound-range:disabled {
     margin-bottom:16px;
 }
 
-.sound-library-banner h2 {
+.sound-library-banner h2{
     font-size:clamp(28px,5vw,42px);
     letter-spacing:-.05em;
     margin:7px 0;
 }
 
-.sound-library-banner p {
+.sound-library-banner p{
     color:#aaa;
     margin:0;
 }
 
-.sound-library-banner button {
+.sound-library-banner button{
     background:#fff;
     color:#111;
     border:0;
@@ -1015,26 +923,26 @@ input.sound-range:disabled {
     padding:12px 20px;
 }
 
-.sound-library-banner button svg {
+.sound-library-banner button svg{
     width:19px;
     height:19px;
 }
 
-.sound-filters {
+.sound-filters{
     display:flex;
     gap:8px;
     flex-wrap:wrap;
     margin:14px 0;
 }
 
-.sound-filters select {
+.sound-filters select{
     width:auto;
     max-width:100%;
     min-width:120px;
     flex:1;
 }
 
-.sound-track-row {
+.sound-track-row{
     display:flex;
     align-items:center;
     gap:13px;
@@ -1046,56 +954,52 @@ input.sound-range:disabled {
     min-width:0;
 }
 
-.sound-track-row .sound-art {
+.sound-track-row .sound-art{
     width:54px;
     border-radius:9px;
 }
 
-.sound-track-row .sound-art:before {
-    font-size:18px;
-}
+.sound-track-row .sound-art:before{font-size:18px}
 
-.sound-track-row .sound-copy {
+.sound-track-row .sound-copy{
     flex:1;
     min-width:0;
 }
 
 .sound-track-row .sound-copy strong,
-.sound-track-row .sound-copy small {
+.sound-track-row .sound-copy small{
     display:block;
     overflow:hidden;
     text-overflow:ellipsis;
     white-space:nowrap;
 }
 
-.sound-track-row .sound-copy small {
+.sound-track-row .sound-copy small{
     margin-top:3px;
     font-size:12px;
 }
 
-.sound-track-row button {
-    flex:none;
-}
+.sound-track-row button{flex:none}
 
-.sound-track-row .sound-icon {
+.sound-track-row .sound-icon{
     border:1px solid var(--line);
     color:var(--ink);
     background:var(--panel);
 }
 
-.sound-track-row .sound-icon.sound-play {
+.sound-track-row .sound-icon.sound-play{
     background:var(--ink)!important;
     color:var(--bg)!important;
     width:40px;
     height:40px;
 }
 
-.sound-track-row .sound-play svg {
+.sound-track-row .sound-play svg{
     width:17px;
     height:17px;
 }
 
-.sound-row-open {
+.sound-row-open{
     background:transparent;
     border:0;
     text-align:left;
@@ -1104,11 +1008,9 @@ input.sound-range:disabled {
     flex:1!important;
 }
 
-.sound-row-open:hover {
-    text-decoration:underline;
-}
+.sound-row-open:hover{text-decoration:underline}
 
-.sound-tile-label {
+.sound-tile-label{
     position:absolute;
     bottom:0;
     left:0;
@@ -1122,47 +1024,45 @@ input.sound-range:disabled {
     white-space:nowrap;
 }
 
-.tile .sound-art {
+.tile .sound-art{
     border-radius:0;
     width:100%;
     height:100%;
 }
 
-.sound-inline {
+.sound-inline{
     padding:14px;
     display:flex;
     align-items:center;
     gap:12px;
 }
 
-.sound-inline .sound-art {
+.sound-inline .sound-art{
     width:55px;
     border-radius:8px;
 }
 
-.sound-inline .sound-art:before {
-    font-size:20px;
-}
+.sound-inline .sound-art:before{font-size:20px}
 
-.sound-inline .sound-copy {
+.sound-inline .sound-copy{
     min-width:0;
     flex:1;
 }
 
 .sound-inline .sound-copy strong,
-.sound-inline .sound-copy small {
+.sound-inline .sound-copy small{
     display:block;
     overflow:hidden;
     white-space:nowrap;
     text-overflow:ellipsis;
 }
 
-.sound-inline .sound-play {
+.sound-inline .sound-play{
     width:42px;
     height:42px;
 }
 
-.sound-inline .sound-copy button {
+.sound-inline .sound-copy button{
     display:block;
     text-align:left;
     margin-top:4px;
@@ -1170,160 +1070,191 @@ input.sound-range:disabled {
     font-size:12px;
 }
 
-#modal.sound-modal {
-    width:min(880px,96vw);
-}
+#modal.sound-modal{width:min(880px,96vw)}
+#modal.sound-modal>.row{margin-bottom:8px}
 
-#modal.sound-modal>.row {
-    margin-bottom:8px;
-}
-
-#modalBody .sound-post-details {
+#modalBody .sound-post-details{
     padding:12px 0;
 }
 
-#modalBody .sound-post-details p {
+#modalBody .sound-post-details p{
     white-space:pre-wrap;
     overflow-wrap:anywhere;
 }
 
 .sound-shell button:focus-visible,
 .sound-dock button:focus-visible,
-.sound-inline button:focus-visible {
+.sound-inline button:focus-visible{
     outline:2px solid #fff;
     outline-offset:3px;
 }
 
 .sound-shell .sound-controls button:disabled,
-.sound-dock button:disabled {
+.sound-dock button:disabled{
     opacity:.35;
     cursor:default;
 }
 
-/* MOBILE RESPONSIVE */
+/* =========================================
+   VIERON V2.2 — LISTENER COUNTERS
+========================================= */
 
-@media(max-width:760px) {
+.listener-count{
+    display:block;
+    font-size:12px;
+    font-weight:550;
+    line-height:1.45;
+    letter-spacing:0;
+    white-space:normal!important;
+    color:var(--muted);
+    margin-top:5px;
+    font-variant-numeric:tabular-nums;
+}
 
-    .sound-dock {
+.sound-shell .listener-count,
+.sound-dock .listener-count,
+.sound-inline .listener-count{
+    color:var(--sound-muted);
+}
+
+.sound-shell .listener-count{
+    display:inline-flex;
+    align-items:center;
+    border:1px solid #444448;
+    border-radius:999px;
+    padding:6px 11px;
+    margin:9px 0 2px;
+}
+
+.sound-dock .listener-count{
+    font-size:10px;
+    margin-top:3px;
+}
+
+.listener-admin-card{
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:16px;
+    margin:12px 0;
+    background:var(--panel);
+}
+
+.listener-admin-card .sound-art{
+    width:54px;
+    border-radius:9px;
+}
+
+.listener-admin-card .sound-art:before{
+    font-size:17px;
+}
+
+.listener-admin-card .stats{margin:12px 0}
+.listener-admin-card .stat{padding:12px}
+
+.listener-admin-card .stat b{
+    font-size:21px;
+    overflow-wrap:anywhere;
+}
+
+.listener-admin-card form{
+    display:flex;
+    gap:8px;
+    align-items:end;
+    flex-wrap:wrap;
+}
+
+.listener-admin-card form label{
+    flex:1;
+    min-width:150px;
+    display:grid;
+    gap:5px;
+    font-size:13px;
+    color:var(--muted);
+}
+
+.listener-admin-card .listener-note{
+    font-size:12px;
+    color:var(--muted);
+    margin:8px 0 0;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media(max-width:760px){
+
+    .sound-dock{
         grid-template-columns:minmax(0,1fr) auto;
         gap:6px 12px;
         padding:9px 12px
             calc(9px + env(safe-area-inset-bottom));
     }
 
-    .sound-dock .sound-left {
-        grid-column:1;
-    }
+    .sound-dock .sound-left{grid-column:1}
 
-    .sound-dock .sound-center {
+    .sound-dock .sound-center{
         grid-row:2;
         grid-column:1/-1;
     }
 
-    .sound-dock .sound-right {
+    .sound-dock .sound-right{
         grid-column:2;
         grid-row:1;
     }
 
-    .sound-dock .sound-art {
-        width:44px;
-    }
+    .sound-dock .sound-art{width:44px}
+    .sound-dock .sound-controls{margin:0 0 5px}
+    .sound-dock .sound-volume{display:none}
+    .sound-dock .sound-extra-control{display:none}
 
-    .sound-dock .sound-controls {
-        margin:0 0 5px;
-    }
+    body{padding-bottom:150px}
 
-    .sound-dock .sound-volume {
-        display:none;
-    }
-
-    .sound-dock .sound-extra-control {
-        display:none;
-    }
-
-    body {
-        padding-bottom:150px;
-    }
-
-    .sound-dock.is-compact {
+    .sound-dock.is-compact{
         left:8px;
         right:8px;
         bottom:8px;
         grid-template-columns:1fr auto;
     }
 
-    .sound-dock.is-compact .sound-center {
+    .sound-dock.is-compact .sound-center{
         grid-row:2;
         grid-column:1/-1;
     }
 
-    .sound-hero {
-        grid-template-columns:1fr;
-    }
+    .sound-hero{grid-template-columns:1fr}
+    .sound-hero>.sound-art{max-width:240px}
+    .sound-title{font-size:28px}
+    .sound-shell{padding:17px}
 
-    .sound-hero>.sound-art {
-        max-width:240px;
-    }
-
-    .sound-title {
-        font-size:28px;
-    }
-
-    .sound-shell {
-        padding:17px;
-    }
-
-    .sound-track-row {
+    .sound-track-row{
         gap:8px;
         padding:8px;
     }
 
-    .sound-track-row .sound-art {
-        width:44px;
-    }
-
-    .sound-track-row .sound-copy strong {
-        font-size:13px;
-    }
+    .sound-track-row .sound-art{width:44px}
+    .sound-track-row .sound-copy strong{font-size:13px}
 }
 
-@media(max-width:600px) {
+@media(max-width:600px){
 
-    main {
-        padding:12px;
-    }
+    main{padding:12px}
+    .cover{height:165px}
+    .grid{gap:4px}
 
-    .cover {
-        height:165px;
-    }
-
-    .grid {
-        gap:4px;
-    }
-
-    .tile p {
+    .tile p{
         font-size:11px;
         padding:7px;
     }
 
-    .brand {
-        font-size:16px;
-    }
+    .brand{font-size:16px}
+    .sound-dock .listener-count{font-size:10px}
+    .listener-admin-card form button{flex:1}
 }
 
-@media(prefers-reduced-motion:reduce) {
+@media(prefers-reduced-motion:reduce){
 
-    * {
-        animation:none!important;
-    }
-
-    .splash {
-        display:none;
-    }
-
-    .sound-wave.playing i {
-        animation:none!important;
-    }
+    *{animation:none!important}
+    .splash{display:none}
+    .sound-wave.playing i{animation:none!important}
 }
 
 </style>
@@ -1331,13 +1262,9 @@ input.sound-range:disabled {
 
 <body>
 
-<!-- WELCOME SCREEN -->
-
 <div class="splash" id="splash">
     VIERON
 </div>
-
-<!-- WEBSITE HEADER -->
 
 <header>
 
@@ -1357,9 +1284,7 @@ input.sound-range:disabled {
 
         </select>
 
-        <button id="theme" title="Change theme">
-            ◐
-        </button>
+        <button id="theme">◐</button>
 
         <button id="homeButton">
             Home
@@ -1380,15 +1305,11 @@ input.sound-range:disabled {
     <div id="content">
 
         <div class="cover" id="cover"></div>
-
-        <div class="avatar" id="avatar">
-            V
-        </div>
+        <div class="avatar" id="avatar">V</div>
 
         <h1 id="name">Vieron ✓</h1>
 
         <p class="muted" id="username"></p>
-
         <p id="bio"></p>
 
         <div class="panel">
@@ -1398,9 +1319,7 @@ input.sound-range:disabled {
             <h3 id="status"></h3>
 
             <p id="mood"></p>
-
             <p id="quote"></p>
-
             <p id="countdown"></p>
 
         </div>
@@ -1411,11 +1330,9 @@ input.sound-range:disabled {
 
         <div class="row">
 
-            <input
-                id="search"
+            <input id="search"
                 placeholder="Search songs, artists, captions and hashtags"
-                style="flex:1"
-            >
+                style="flex:1">
 
             <button id="layout">
                 Feed / Grid
@@ -1423,16 +1340,14 @@ input.sound-range:disabled {
 
         </div>
 
-        <div
-            id="posts"
-            class="grid"
-            style="margin-top:16px">
+        <div id="posts"
+             class="grid"
+             style="margin-top:16px">
         </div>
 
-        <div
-            id="guestbook"
-            class="panel"
-            hidden>
+        <div id="guestbook"
+             class="panel"
+             hidden>
         </div>
 
     </div>
@@ -1451,7 +1366,7 @@ input.sound-range:disabled {
 
 </main>
 
-<!-- PRIVATE ADMIN DASHBOARD -->
+<!-- OWNER STUDIO -->
 
 <main id="admin" hidden>
 
@@ -1469,19 +1384,15 @@ input.sound-range:disabled {
 
         <h2>Owner login</h2>
 
-        <input
-            name="email"
-            type="email"
-            required
-            placeholder="Email"
-        >
+        <input name="email"
+               type="email"
+               required
+               placeholder="Email">
 
-        <input
-            name="password"
-            type="password"
-            required
-            placeholder="Password"
-        >
+        <input name="password"
+               type="password"
+               required
+               placeholder="Password">
 
         <button class="primary">
             Sign in
@@ -1499,8 +1410,6 @@ input.sound-range:disabled {
 
 </main>
 
-<!-- POST AND MUSIC VIEWER -->
-
 <dialog id="modal">
 
     <div class="row spread">
@@ -1509,9 +1418,7 @@ input.sound-range:disabled {
             Vieron
         </strong>
 
-        <button id="close">
-            Close ✕
-        </button>
+        <button id="close">Close ✕</button>
 
     </div>
 
@@ -1519,19 +1426,17 @@ input.sound-range:disabled {
 
 </dialog>
 
-<!-- SINGLE AUDIO ENGINE -->
+<!-- SHARED AUDIO ENGINE -->
 
-<div
-    id="player"
-    class="sound-dock"
-    hidden
-    aria-label="Vieron Sound mini player">
+<div id="player"
+     class="sound-dock"
+     hidden
+     aria-label="Vieron Sound mini player">
 
-    <audio
-        id="audio"
-        preload="metadata"
-        playsinline
-        hidden>
+    <audio id="audio"
+           preload="metadata"
+           playsinline
+           hidden>
     </audio>
 
 </div>
@@ -1541,7 +1446,7 @@ input.sound-range:disabled {
 <script>
 
 /* =========================================
-   SUPABASE CONNECTION
+   SUPABASE CONFIGURATION
 ========================================= */
 
 const SUPABASE_URL =
@@ -1550,9 +1455,7 @@ const SUPABASE_URL =
 const SUPABASE_KEY =
     'sb_publishable_serRECGFHunOk-lXUA3uhg_m9qn8PyG';
 
-/* =========================================
-   APPLICATION HELPERS
-========================================= */
+/* APPLICATION HELPERS */
 
 const $ = id => document.getElementById(id);
 
@@ -1574,22 +1477,18 @@ const B = (text,fn) => {
     n.type = 'button';
 
     n.onclick = () =>
-        Promise.resolve()
-            .then(fn)
-            .catch(err);
+        Promise.resolve().then(fn).catch(err);
 
     return n;
 };
 
-/* VISITOR IDENTIFICATION */
+/* VISITOR IDENTIFIER */
 
 let guest = localStorage.vieron_guest ||
     (
         localStorage.vieron_guest =
         crypto.randomUUID()
     );
-
-/* PUBLIC SUPABASE CONNECTION */
 
 const pub = supabase.createClient(
     SUPABASE_URL,
@@ -1608,8 +1507,6 @@ const pub = supabase.createClient(
     }
 );
 
-/* OWNER SUPABASE CONNECTION */
-
 const own = supabase.createClient(
     SUPABASE_URL,
     SUPABASE_KEY,
@@ -1626,12 +1523,14 @@ const own = supabase.createClient(
 let profile = {};
 let posts = [];
 let stories = [];
+
 let allPosts = [];
 let allStories = [];
+
 let comments = [];
 let stats = {};
-let owner = false;
 
+let owner = false;
 let tab = 'Posts';
 
 let layout =
@@ -1649,9 +1548,7 @@ let reelIndex = 0;
 
 const cache = new Map();
 
-/* NOTIFICATIONS */
-
-function notice(s) {
+function notice(s){
 
     $('notice').textContent = s;
 
@@ -1665,16 +1562,16 @@ function notice(s) {
     );
 }
 
-function err(e) {
+function err(e){
 
     notice(e.message || String(e));
 }
 
-async function q(p) {
+async function q(p){
 
     let r = await p;
 
-    if(r.error) {
+    if(r.error){
 
         throw Error(r.error.message);
     }
@@ -1682,14 +1579,12 @@ async function q(p) {
     return r.data;
 }
 
-function date(x) {
+function date(x){
 
     return new Date(x).toLocaleString();
 }
 
-/* FORM HANDLER */
-
-function form(id,fn) {
+function form(id,fn){
 
     $(id).onsubmit = async e => {
 
@@ -1701,18 +1596,18 @@ function form(id,fn) {
 
         if(b) b.disabled = true;
 
-        try {
+        try{
 
             await fn(
                 new FormData(e.target),
                 e.target
             );
 
-        } catch(e) {
+        }catch(e){
 
             err(e);
 
-        } finally {
+        }finally{
 
             if(b) b.disabled = false;
         }
@@ -1721,10 +1616,9 @@ function form(id,fn) {
 
 /* MODAL SYSTEM */
 
-function showModal(title) {
+function showModal(title){
 
     soundModalId = null;
-
     soundModalFollows = false;
 
     $('modal').classList.remove('sound-modal');
@@ -1733,7 +1627,7 @@ function showModal(title) {
 
     $('modalBody').replaceChildren();
 
-    if(!$('modal').open) {
+    if(!$('modal').open){
 
         $('modal').showModal();
     }
@@ -1741,10 +1635,7 @@ function showModal(title) {
     return $('modalBody');
 }
 
-$('close').onclick = () => {
-
-    $('modal').close();
-};
+$('close').onclick = () => $('modal').close();
 
 $('modal').onclose = () => {
 
@@ -1759,11 +1650,9 @@ $('modal').onclose = () => {
     soundSync();
 };
 
-/* =========================================
-   PRIVATE MEDIA STORAGE
-========================================= */
+/* PRIVATE MEDIA STORAGE */
 
-async function url(path,privateOwner=false) {
+async function url(path,privateOwner=false){
 
     if(!path) return null;
 
@@ -1771,7 +1660,7 @@ async function url(path,privateOwner=false) {
 
     let c = cache.get(k);
 
-    if(c && c.until > Date.now()) {
+    if(c && c.until > Date.now()){
 
         return c.url;
     }
@@ -1792,28 +1681,23 @@ async function url(path,privateOwner=false) {
     return r.data.signedUrl;
 }
 
-function media(m,thumb=false,privateOwner=false) {
+function media(m,thumb=false,privateOwner=false){
 
     let n = E(
-
         m.type === 'image'
-
             ? 'img'
-
             : m.type === 'video'
-
                 ? 'video'
-
                 : 'audio'
     );
 
-    if(n.tagName === 'IMG') {
+    if(n.tagName === 'IMG'){
 
         n.loading = 'lazy';
 
         n.alt = 'Vieron media';
 
-    } else {
+    }else{
 
         n.controls = !thumb;
 
@@ -1832,13 +1716,13 @@ function media(m,thumb=false,privateOwner=false) {
     return n;
 }
 
-async function image(id,path) {
+async function image(id,path){
 
     let n = $(id);
 
     n.replaceChildren();
 
-    if(id === 'avatar') {
+    if(id === 'avatar'){
 
         n.textContent =
             (profile.display_name || 'V')[0];
@@ -1846,7 +1730,7 @@ async function image(id,path) {
 
     let u = await url(path);
 
-    if(u) {
+    if(u){
 
         let i = E('img');
 
@@ -1856,82 +1740,58 @@ async function image(id,path) {
     }
 }
 
-/* =========================================
-   MULTIPLE LANGUAGES
-========================================= */
+/* LANGUAGES */
 
 const translations = {
 
     ar:{
 
         Posts:'المنشورات',
-
         Gallery:'الصور',
-
         Reels:'الفيديو',
-
         Sound:'الموسيقى',
-
         Timeline:'التسلسل الزمني',
-
         Memories:'الذكريات',
-
         Guestbook:'سجل الزوار',
-
         Home:'الرئيسية'
     },
 
     ku:{
 
         Posts:'پۆستەکان',
-
         Gallery:'وێنەکان',
-
         Reels:'ڤیدیۆکان',
-
         Sound:'مۆسیقا',
-
         Timeline:'هێڵی کات',
-
         Memories:'یادەوەری',
-
         Guestbook:'دەفتەری میوان',
-
         Home:'سەرەکی'
     }
 };
 
-function tr(t) {
+function tr(t){
 
     return translations[
         $('language').value
     ]?.[t] || t;
 }
 
-/* =========================================
-   APPEARANCE AND THEME
-========================================= */
+/* THEME SETTINGS */
 
-function applyTheme() {
+function applyTheme(){
 
     document.body.classList.toggle(
-
         'light',
-
         localStorage.vieron_theme === 'light'
     );
 
     document.documentElement.style.setProperty(
-
         '--font',
-
         settings.font || 'system-ui'
     );
 
     document.documentElement.style.setProperty(
-
         '--radius',
-
         (Number(settings.radius)||20)+'px'
     );
 
@@ -1976,12 +1836,12 @@ $('language').onchange = () => {
 $('language').onchange();
 
 /* =========================================
-   PUBLIC WEBSITE DATA
+   LOAD PUBLIC WEBSITE
 ========================================= */
 
-async function load() {
+async function load(){
 
-    try {
+    try{
 
         let now = new Date().toISOString();
 
@@ -1989,41 +1849,28 @@ async function load() {
             await Promise.all([
 
                 q(
-
                     pub.from('profile')
-
                         .select('*')
-
                         .eq('id',1)
-
                         .single()
                 ),
 
                 q(
-
                     pub.from('posts')
-
                         .select('*')
-
                         .eq('state','published')
-
                         .lte('publish_at',now)
-
                         .order('pinned',{
                             ascending:false
                         })
-
                         .order('publish_at',{
                             ascending:false
                         })
                 ),
 
                 q(
-
                     pub.from('stories')
-
                         .select('*')
-
                         .order('created_at',{
                             ascending:false
                         })
@@ -2042,7 +1889,7 @@ async function load() {
         $('content').hidden =
             !!profile.maintenance;
 
-        if(profile.maintenance) {
+        if(profile.maintenance){
 
             soundStop();
 
@@ -2050,14 +1897,11 @@ async function load() {
         }
 
         if(
-
             soundCurrent() &&
-
             !posts.some(
                 p => p.id === soundCurrent().id
             )
-
-        ) {
+        ){
 
             soundStop();
         }
@@ -2084,13 +1928,13 @@ async function load() {
 
         image('avatar',profile.avatar);
 
-        if(profile.logo) {
+        if(profile.logo){
 
             let brand = $('brand');
 
             url(profile.logo).then(u => {
 
-                if(u) {
+                if(u){
 
                     let logo = E('img');
 
@@ -2105,15 +1949,13 @@ async function load() {
                         'margin-inline-end:10px';
 
                     brand.replaceChildren(
-
                         logo,
-
                         document.createTextNode('VIERON')
                     );
                 }
             });
 
-        } else {
+        }else{
 
             $('brand').textContent = 'VIERON';
         }
@@ -2124,34 +1966,29 @@ async function load() {
 
         render();
 
+        listenerRefresh();
+
         pub.rpc('record_view',{
             target:null
         });
 
-    } catch(e) {
+    }catch(e){
 
         err(e);
     }
 }
 
-/* CUSTOM NAVIGATION */
+/* NAVIGATION */
 
-function renderTabs() {
+function renderTabs(){
 
     let names = [
-
         'Posts',
-
         'Gallery',
-
         'Reels',
-
         'Sound',
-
         'Timeline',
-
         'Memories',
-
         'Guestbook'
     ];
 
@@ -2159,23 +1996,18 @@ function renderTabs() {
 
     for(let t of names.filter(
         t => settings.features?.[t] !== false
-    )) {
+    )){
 
         let b = B(
-
             tr(settings.nav?.[t] || t),
-
             () => {
-
                 tab = t;
-
                 renderTabs();
-
                 render();
             }
         );
 
-        if(t === tab) {
+        if(t === tab){
 
             b.className = 'active';
         }
@@ -2184,36 +2016,28 @@ function renderTabs() {
     }
 }
 
-/* STORIES AND HIGHLIGHTS */
+/* STORIES */
 
-function renderStories() {
+function renderStories(){
 
     $('stories').replaceChildren();
 
     for(let s of stories.filter(
-
         s => s.highlight ||
-
         Date.now() - new Date(s.created_at)
             < 86400000
-
-    )) {
+    )){
 
         let n = E('div',null,'story');
 
         n.append(
-
             s.media.type === 'image'
-
                 ? media(s.media,true)
-
                 : E('div','▶','circle'),
-
             E('small',s.title)
         );
 
         n.onclick = () =>
-
             showModal(s.title)
                 .append(media(s.media));
 
@@ -2221,9 +2045,9 @@ function renderStories() {
     }
 }
 
-/* SEARCH AND FILTERING */
+/* SEARCH */
 
-function filtered() {
+function filtered(){
 
     let text =
         $('search').value.toLowerCase();
@@ -2231,49 +2055,41 @@ function filtered() {
     return posts.filter(p => {
 
         if(![
-
             p.body,
-
             p.title,
-
             p.artist,
-
             p.category,
-
             (p.hashtags || []).join(' ')
-
         ].join(' ')
          .toLowerCase()
-         .includes(text)) {
+         .includes(text)){
 
             return false;
         }
 
-        if(tab === 'Gallery') {
+        if(tab === 'Gallery'){
 
             return p.kind === 'photo';
         }
 
-        if(tab === 'Reels') {
+        if(tab === 'Reels'){
 
             return p.kind === 'video';
         }
 
-        if(tab === 'Sound') {
+        if(tab === 'Sound'){
 
             return p.kind === 'audio';
         }
 
-        if(tab === 'Memories') {
+        if(tab === 'Memories'){
 
             let d = new Date(p.publish_at);
 
             let n = new Date();
 
             return d.getMonth() === n.getMonth()
-
                 && d.getDate() === n.getDate()
-
                 && d.getFullYear() < n.getFullYear();
         }
 
@@ -2281,11 +2097,9 @@ function filtered() {
     });
 }
 
-/* =========================================
-   RENDER PUBLIC POSTS
-========================================= */
+/* PUBLIC POSTS */
 
-function render() {
+function render(){
 
     let g = $('posts');
 
@@ -2294,7 +2108,7 @@ function render() {
     $('guestbook').hidden =
         tab !== 'Guestbook';
 
-    if(tab === 'Guestbook') {
+    if(tab === 'Guestbook'){
 
         renderComments(
             null,
@@ -2311,7 +2125,7 @@ function render() {
 
     let list = filtered();
 
-    if(tab === 'Sound') {
+    if(tab === 'Sound'){
 
         g.className = '';
 
@@ -2320,39 +2134,30 @@ function render() {
         return;
     }
 
-    if(tab === 'Timeline') {
+    if(tab === 'Timeline'){
 
         list.sort(
-
             (a,b) =>
-
                 new Date(b.publish_at) -
-
                 new Date(a.publish_at)
         );
     }
 
-    if(tab === 'Reels') {
+    if(tab === 'Reels'){
 
         g.append(
-
             B(
-
                 'Watch full-screen reels',
-
                 () => openReel(0)
             )
         );
     }
 
-    for(let p of list) {
+    for(let p of list){
 
         let n = E(
-
             'article',
-
             null,
-
             layout === 'grid'
                 ? 'tile'
                 : 'panel'
@@ -2360,30 +2165,25 @@ function render() {
 
         let locked = p.locked === true;
 
-        if(layout === 'grid') {
+        if(layout === 'grid'){
 
             let m = p.thumbnail
-
                 ? {
                     path:p.thumbnail,
                     type:'image'
                 }
-
                 : p.media?.[0];
 
-            if(locked) {
+            if(locked){
 
                 n.append(
-
                     E('p','🔒 Protected post')
                 );
 
-            } else if(p.kind === 'audio') {
+            }else if(p.kind === 'audio'){
 
                 n.append(
-
                     soundArt(p),
-
                     E(
                         'div',
                         soundTitle(p),
@@ -2391,26 +2191,19 @@ function render() {
                     )
                 );
 
-            } else {
+            }else{
 
                 n.append(
-
                     m && m.type !== 'audio'
-
                         ? media(m,true)
-
                         : E('p',p.body)
                 );
             }
 
             n.append(
-
                 E(
-
                     'span',
-
                     p.pinned ? 'Pinned' : p.kind,
-
                     'tag'
                 )
             );
@@ -2420,7 +2213,6 @@ function render() {
             n.setAttribute('role','button');
 
             n.onclick = () =>
-
                 openPost(p).catch(err);
 
             n.onkeydown = e => {
@@ -2428,7 +2220,7 @@ function render() {
                 if(
                     e.key === 'Enter' ||
                     e.key === ' '
-                ) {
+                ){
 
                     e.preventDefault();
 
@@ -2436,45 +2228,37 @@ function render() {
                 }
             };
 
-        } else {
+        }else{
 
             n.append(
-
                 E(
-
                     'small',
-
                     profile.display_name +
-
                     ' · ' +
-
                     date(p.publish_at)
                 ),
-
                 E(
-
                     'p',
-
                     locked
                         ? '🔒 Protected post'
                         : p.body
                 )
             );
 
-            if(!locked) {
+            if(!locked){
 
                 let box = E('div',null,'media');
 
-                if(p.kind === 'audio') {
+                if(p.kind === 'audio'){
 
-                    for(let t of soundTracks([p])) {
+                    for(let t of soundTracks([p])){
 
                         box.append(soundInline(t));
                     }
 
-                } else {
+                }else{
 
-                    for(let m of p.media || []) {
+                    for(let m of p.media || []){
 
                         box.append(media(m));
                     }
@@ -2484,7 +2268,6 @@ function render() {
             }
 
             n.append(
-
                 B('Open post',() => openPost(p))
             );
         }
@@ -2492,10 +2275,9 @@ function render() {
         g.append(n);
     }
 
-    if(!list.length) {
+    if(!list.length){
 
         g.append(
-
             E('p','Nothing here yet.','muted')
         );
     }
@@ -2516,31 +2298,26 @@ $('layout').onclick = () => {
     render();
 };
 
-/* =========================================
-   POST VIEWER
-========================================= */
+/* POST VIEWER */
 
-async function openPost(p) {
+async function openPost(p){
 
-    if(p.locked) {
+    if(p.locked){
 
         let password = prompt('Post password');
 
         if(password === null) return;
 
-        try {
+        try{
 
             p = await q(
-
                 pub.rpc('unlock_post',{
-
                     target:p.id,
-
                     password
                 })
             );
 
-            if(!p || p.locked) {
+            if(!p || p.locked){
 
                 notice(
                     p?.body || 'Incorrect password'
@@ -2549,7 +2326,7 @@ async function openPost(p) {
                 return;
             }
 
-        } catch(e) {
+        }catch(e){
 
             err(e);
 
@@ -2558,22 +2335,16 @@ async function openPost(p) {
     }
 
     let audioPost =
-
         p.kind === 'audio' && !!soundTrack(p);
 
     let n = showModal(
-
         audioPost
-
             ? 'Vieron Sound'
-
             : profile.display_name || 'Vieron'
     );
 
     $('modal').classList.toggle(
-
         'sound-modal',
-
         audioPost
     );
 
@@ -2581,18 +2352,18 @@ async function openPost(p) {
         audioPost ? p.id : null;
 
     soundModalFollows =
-
         audioPost &&
-
         soundCurrent()?._key === soundTrack(p)?._key;
 
     let m = E('div',null,'media');
 
-    if(audioPost) {
+    if(audioPost){
 
         m.append(soundPanel(p));
 
         n.append(m);
+
+        listenerRefresh(soundTracks([p]));
 
         let details = E(
             'div',
@@ -2600,28 +2371,25 @@ async function openPost(p) {
             'sound-post-details'
         );
 
-        if(p.body && p.body !== soundTitle(p)) {
+        if(p.body && p.body !== soundTitle(p)){
 
             details.append(E('p',p.body));
         }
 
         details.append(
-
             E('small',date(p.publish_at))
         );
 
         n.append(details);
 
-    } else {
+    }else{
 
         n.append(
-
             E('p',p.body),
-
             E('small',date(p.publish_at))
         );
 
-        for(let x of p.media || []) {
+        for(let x of p.media || []){
 
             m.append(media(x));
         }
@@ -2629,9 +2397,7 @@ async function openPost(p) {
         n.append(m);
     }
 
-    /* CUSTOM SOUNDTRACK PLAYER */
-
-    if(p.soundtrack) {
+    if(p.soundtrack){
 
         let t = {
 
@@ -2639,52 +2405,42 @@ async function openPost(p) {
 
             kind:'audio',
 
+            _soundtrack:true,
+
             title:
-
                 (p.title || p.body || 'Vieron') +
-
                 ' · Soundtrack',
 
             media:[{
-
                 path:p.soundtrack,
-
                 type:'audio'
             }],
 
             _path:p.soundtrack,
 
-            _key:p.id + '|' + p.soundtrack,
+            _key:p.id+'|'+p.soundtrack,
 
             _title:
-
                 (p.title || p.body || 'Vieron') +
-
                 ' · Soundtrack'
         };
 
         let holder = E('div');
 
         holder.append(
-
             E('small','Post soundtrack'),
-
             soundInline(t)
         );
 
         n.append(holder);
     }
 
-    /* LIKES AND SHARING */
-
     let actions = E('div',null,'row');
 
     let like = B('♡',async () => {
 
         let yes = await q(
-
             pub.rpc('toggle_like',{
-
                 target:p.id
             })
         );
@@ -2694,9 +2450,7 @@ async function openPost(p) {
     });
 
     pub.rpc('my_like',{
-
         target:p.id
-
     }).then(r => {
 
         like.textContent =
@@ -2716,7 +2470,6 @@ async function openPost(p) {
             u.searchParams.set('post',p.id);
 
             await navigator.clipboard.writeText(
-
                 u.href
             );
 
@@ -2724,10 +2477,9 @@ async function openPost(p) {
         })
     );
 
-    if(!audioPost) {
+    if(!audioPost){
 
         actions.append(
-
             B(
                 'Cinema',
                 () => m.requestFullscreen()
@@ -2735,26 +2487,18 @@ async function openPost(p) {
         );
     }
 
-    /* EMOJI REACTIONS */
-
-    if(v2) {
+    if(v2){
 
         for(let emoji of [
-
             '🔥','😂','😍','😮'
-
-        ]) {
+        ]){
 
             actions.append(
-
                 B(emoji,async () => {
 
                     await q(
-
                         pub.rpc('set_reaction',{
-
                             target:p.id,
-
                             emoji
                         })
                     );
@@ -2774,63 +2518,49 @@ async function openPost(p) {
     await renderComments(p.id,c);
 
     pub.rpc('record_view',{
-
         target:p.id
     });
 
     soundSync(true);
 }
 
-/* =========================================
-   COMMENTS AND GUESTBOOK
-========================================= */
+/* COMMENTS */
 
-async function renderComments(id,box) {
+async function renderComments(id,box){
 
     let query = pub.from('comments')
-
         .select(
             'id,nickname,body,created_at,post_id'
         );
 
     query = id
-
         ? query.eq('post_id',id)
-
         : query.is('post_id',null);
 
     let list = await q(
-
         query.order('created_at')
     );
 
     box.replaceChildren(
-
         E(
-
             'h3',
-
             id ? 'Comments' : 'Digital Guestbook'
         )
     );
 
-    for(let c of list) {
+    for(let c of list){
 
         let n = E('div',null,'comment');
 
         n.append(
-
             E('strong',c.nickname),
-
             E('p',c.body),
-
             E('small',date(c.created_at))
         );
 
-        if(v2) {
+        if(v2){
 
             n.append(
-
                 B('Reply',() => {
 
                     reply = c.id;
@@ -2857,15 +2587,11 @@ async function renderComments(id,box) {
     let submit = E('button','Publish');
 
     nick.placeholder = 'Nickname';
-
     nick.required = true;
-
     nick.maxLength = 40;
 
     message.placeholder = 'Write a message';
-
     message.required = true;
-
     message.maxLength = 1000;
 
     f.append(nick,message,submit);
@@ -2876,34 +2602,25 @@ async function renderComments(id,box) {
 
         submit.disabled = true;
 
-        try {
+        try{
 
-            if(reply) {
+            if(reply){
 
                 await q(
-
                     pub.rpc('add_reply',{
-
                         target:id,
-
                         parent:reply,
-
                         nick:nick.value,
-
                         message:message.value
                     })
                 );
 
-            } else {
+            }else{
 
                 await q(
-
                     pub.rpc('add_comment',{
-
                         target:id,
-
                         nick:nick.value,
-
                         message:message.value
                     })
                 );
@@ -2911,11 +2628,11 @@ async function renderComments(id,box) {
 
             await renderComments(id,box);
 
-        } catch(e) {
+        }catch(e){
 
             err(e);
 
-        } finally {
+        }finally{
 
             submit.disabled = false;
         }
@@ -2924,21 +2641,17 @@ async function renderComments(id,box) {
     box.append(f);
 }
 
-/* =========================================
-   FULL SCREEN REELS
-========================================= */
+/* FULL SCREEN REELS */
 
-function openReel(i) {
+function openReel(i){
 
     let list = filtered().filter(
-
         p => p.kind === 'video'
     );
 
     if(!list.length) return;
 
     reelIndex =
-
         (i + list.length) % list.length;
 
     let p = list[reelIndex];
@@ -2947,20 +2660,10 @@ function openReel(i) {
 
     let r = E('div',null,'reel');
 
-    if(p.locked) {
+    if(p.locked){
 
         n.append(
-
             B('Unlock',() => openPost(p))
-        );
-
-        return;
-    }
-
-    if(!p.media?.length) {
-
-        n.append(
-            E('p','Video unavailable')
         );
 
         return;
@@ -2975,27 +2678,20 @@ function openReel(i) {
     r.append(video,E('p',p.body));
 
     n.append(
-
         r,
 
         B(
-
             'Previous',
-
             () => openReel(reelIndex-1)
         ),
 
         B(
-
             'Next',
-
             () => openReel(reelIndex+1)
         ),
 
         B(
-
             'Comments',
-
             () => openPost(p)
         )
     );
@@ -3010,13 +2706,11 @@ function openReel(i) {
     r.ontouchend = e => {
 
         let delta =
-
             e.changedTouches[0].clientY - start;
 
-        if(Math.abs(delta) > 50) {
+        if(Math.abs(delta) > 50){
 
             openReel(
-
                 reelIndex + (delta < 0 ? 1 : -1)
             );
         }
@@ -3024,13 +2718,375 @@ function openReel(i) {
 }
 
 /* =========================================
-   VIERON SOUND 2.1
-   CUSTOM PLAYBACK ENGINE
+   VIERON V2.2 LISTENER SYSTEM
+
+   Requires the separate V2.2 SQL migration.
+
+   Each audio file has its own listener count.
+   Actual counts remain private.
+   Owner-adjusted totals are labeled publicly.
+========================================= */
+
+const listenerCounts = new Map();
+
+const listenerRecorded = new Set();
+
+const listenerPending = new Set();
+
+const listenerRetryAfter = new Map();
+
+let listenerUnavailableUntil = 0;
+
+let listenerRequestId = 0;
+
+function listenerKey(id,path){
+
+    return id+'|'+path;
+}
+
+function listenerEligible(t){
+
+    return !!t &&
+        t.kind === 'audio' &&
+        !t._soundtrack &&
+        !t.locked &&
+        !!t.id &&
+        !!t._path;
+}
+
+function listenerNumber(n){
+
+    const x = Number(n);
+
+    return Number.isSafeInteger(x) && x >= 0
+        ? x
+        : null;
+}
+
+function listenerFormat(n){
+
+    return Number(n).toLocaleString('en-US');
+}
+
+function listenerLabel(t){
+
+    if(!listenerEligible(t)) return '';
+
+    const r = listenerCounts.get(
+        listenerKey(t.id,t._path)
+    );
+
+    if(!r) return 'Listeners: —';
+
+    return listenerFormat(r.display_count) +
+        (
+            r.display_count === 1
+                ? ' listener'
+                : ' listeners'
+        ) +
+        (
+            r.adjusted
+                ? ' (adjusted)'
+                : ''
+        );
+}
+
+function listenerNode(){
+
+    return E('small','','listener-count');
+}
+
+function listenerUpdateView(v,t){
+
+    if(v.listeners){
+
+        v.listeners.hidden =
+            !listenerEligible(t);
+
+        const label = listenerLabel(t);
+
+        if(v.listeners.textContent !== label){
+
+            v.listeners.textContent = label;
+        }
+
+        v.listeners.title =
+            'Estimated unique listening browsers. ' +
+            'Adjusted totals include an owner-set adjustment.';
+    }
+}
+
+function listenerAccept(row){
+
+    if(!row || !row.post_id || !row.media_path){
+
+        return;
+    }
+
+    const n = listenerNumber(
+        row.display_count
+    );
+
+    if(n === null) return;
+
+    listenerCounts.set(
+
+        listenerKey(
+            row.post_id,
+            row.media_path
+        ),
+
+        {
+            display_count:n,
+
+            adjusted:
+                row.adjusted === true ||
+                (
+                    row.adjustment != null &&
+                    Number(row.adjustment) !== 0
+                )
+        }
+    );
+}
+
+function listenerMissing(e){
+
+    return ['PGRST202','42883'].includes(e?.code);
+}
+
+function listenerPayload(list){
+
+    return [
+
+        ...new Map(
+
+            list.filter(listenerEligible)
+                .map(t => [
+
+                    listenerKey(t.id,t._path),
+
+                    {
+                        post_id:t.id,
+                        media_path:t._path
+                    }
+                ])
+
+        ).values()
+    ];
+}
+
+/* FETCH PUBLIC LISTENER COUNTS */
+
+async function listenerRefresh(extra=[]){
+
+    if(
+        Date.now() < listenerUnavailableUntil ||
+        profile.maintenance
+    ){
+
+        return;
+    }
+
+    const tracks = listenerPayload([
+
+        ...soundTracks(
+            posts.filter(p => p.kind === 'audio')
+        ),
+
+        soundCurrent(),
+
+        ...extra
+    ]);
+
+    if(!tracks.length) return;
+
+    const request = ++listenerRequestId;
+
+    try{
+
+        const rows = [];
+
+        for(let i=0;i<tracks.length;i+=100){
+
+            const r = await pub.rpc(
+                'music_listener_counts',
+                {
+                    p_tracks:tracks.slice(i,i+100)
+                }
+            );
+
+            if(r.error){
+
+                if(listenerMissing(r.error)){
+
+                    listenerUnavailableUntil =
+                        Date.now()+60000;
+                }
+
+                return;
+            }
+
+            if(!Array.isArray(r.data)) return;
+
+            rows.push(...r.data);
+        }
+
+        if(request !== listenerRequestId) return;
+
+        for(const row of rows){
+
+            listenerAccept(row);
+        }
+
+        soundSync();
+
+    }catch(e){
+
+        console.warn(
+            'Vieron listener totals unavailable',
+            e.message
+        );
+    }
+}
+
+/* RECORD QUALIFIED LISTENERS */
+
+async function listenerRecord(){
+
+    const t = soundCurrent();
+
+    if(
+        !listenerEligible(t) ||
+        soundBusy ||
+        soundAudio.seeking ||
+        !soundAudio.src ||
+        Date.now() < listenerUnavailableUntil
+    ){
+
+        return;
+    }
+
+    const key = listenerKey(t.id,t._path);
+
+    if(
+        listenerRecorded.has(key) ||
+        listenerPending.has(key) ||
+        (listenerRetryAfter.get(key)||0) > Date.now()
+    ){
+
+        return;
+    }
+
+    const duration = soundAudio.duration;
+
+    if(
+        !Number.isFinite(duration) ||
+        duration <= 0
+    ){
+
+        return;
+    }
+
+    const needed = Math.min(30,duration*0.8);
+
+    /*
+        Count actual played media ranges.
+        Simply seeking forward does not qualify.
+    */
+
+    let seconds = 0;
+
+    for(let i=0;i<soundAudio.played.length;i++){
+
+        seconds += Math.max(
+            0,
+            soundAudio.played.end(i) -
+            soundAudio.played.start(i)
+        );
+    }
+
+    if(seconds+0.01 < needed) return;
+
+    listenerPending.add(key);
+
+    try{
+
+        const r = await pub.rpc(
+
+            'record_music_listener',
+
+            {
+                p_post_id:t.id,
+                p_media_path:t._path
+            }
+        );
+
+        if(r.error){
+
+            if(listenerMissing(r.error)){
+
+                listenerUnavailableUntil =
+                    Date.now()+60000;
+            }
+
+            listenerRetryAfter.set(
+                key,
+                Date.now()+30000
+            );
+
+            return;
+        }
+
+        const row = Array.isArray(r.data)
+            ? r.data[0]
+            : r.data;
+
+        if(
+            !row ||
+            listenerNumber(row.display_count) === null
+        ){
+
+            listenerRetryAfter.set(
+                key,
+                Date.now()+30000
+            );
+
+            return;
+        }
+
+        listenerRecorded.add(key);
+
+        ++listenerRequestId;
+
+        listenerAccept(row);
+
+        soundSync();
+
+        listenerRefresh([t]);
+
+    }catch(e){
+
+        listenerRetryAfter.set(
+            key,
+            Date.now()+30000
+        );
+
+        console.warn(
+            'Listener tracking unavailable',
+            e.message
+        );
+
+    }finally{
+
+        listenerPending.delete(key);
+    }
+}
+
+/* =========================================
+   VIERON SOUND — AUDIO ENGINE
 ========================================= */
 
 const soundAudio = $('audio');
-
-/* SVG MUSIC ICONS */
 
 const soundIcons = {
 
@@ -3080,12 +3136,10 @@ const soundIcons = {
         '<path d="M9 18V5l12-2v13M9 9l12-2"/><ellipse cx="6" cy="18" rx="3" ry="2"/><ellipse cx="18" cy="16" rx="3" ry="2"/>'
 };
 
-function soundIcon(name) {
+function soundIcon(name){
 
     let s = document.createElementNS(
-
         'http://www.w3.org/2000/svg',
-
         'svg'
     );
 
@@ -3094,15 +3148,14 @@ function soundIcon(name) {
     s.setAttribute('aria-hidden','true');
 
     s.innerHTML =
-
         soundIcons[name] || soundIcons.music;
 
     return s;
 }
 
-function soundSetIcon(b,name,label) {
+function soundSetIcon(b,name,label){
 
-    if(b.dataset.icon !== name) {
+    if(b.dataset.icon !== name){
 
         b.replaceChildren(soundIcon(name));
 
@@ -3114,7 +3167,7 @@ function soundSetIcon(b,name,label) {
     b.title = label;
 }
 
-function soundButton(name,label,fn,cls='') {
+function soundButton(name,label,fn,cls=''){
 
     let b = B('',fn);
 
@@ -3125,11 +3178,9 @@ function soundButton(name,label,fn,cls='') {
     return b;
 }
 
-/* TRACK INFORMATION */
+function soundTime(v){
 
-function soundTime(v) {
-
-    if(!Number.isFinite(v) || v < 0) {
+    if(!Number.isFinite(v) || v < 0){
 
         return '0:00';
     }
@@ -3138,42 +3189,37 @@ function soundTime(v) {
 
     let h = Math.floor(s/3600);
 
-    return (
+    return (h ? h+':' : '') +
 
-        h ? h + ':' : ''
+        (
+            h
+                ? String(
+                    Math.floor(s/60)%60
+                  ).padStart(2,'0')
 
-    ) + (
+                : Math.floor(s/60)
+        ) +
 
-        h
+        ':' +
 
-            ? String(
-                Math.floor(s/60)%60
-              ).padStart(2,'0')
-
-            : Math.floor(s/60)
-
-    ) + ':' + String(s%60).padStart(2,'0');
+        String(s%60).padStart(2,'0');
 }
 
-function soundTitle(p) {
+function soundTitle(p){
 
     return p.title?.trim()
-
         || p.body?.trim()
-
         || 'Untitled track';
 }
 
-function soundArtist(p) {
+function soundArtist(p){
 
     return p.artist?.trim()
-
         || profile.display_name
-
         || 'Vieron';
 }
 
-function soundTracks(list) {
+function soundTracks(list){
 
     return list.flatMap(
 
@@ -3191,24 +3237,20 @@ function soundTracks(list) {
 
                     _path:m.path,
 
-                    _key:p.id + '|' + m.path,
+                    _key:p.id+'|'+m.path,
 
                     _title:
-
                         soundTitle(p) +
-
                         (
                             a.length > 1
-
-                                ? ' · ' + (i+1)
-
+                                ? ' · '+(i+1)
                                 : ''
                         )
                 }))
     );
 }
 
-function soundTrack(p) {
+function soundTrack(p){
 
     return p?._key
 
@@ -3217,12 +3259,12 @@ function soundTrack(p) {
         : soundTracks(p ? [p] : [])[0];
 }
 
-function soundTrackTitle(p) {
+function soundTrackTitle(p){
 
     return p?._title || soundTitle(p || {});
 }
 
-function soundCurrent() {
+function soundCurrent(){
 
     return soundActive;
 }
@@ -3246,35 +3288,27 @@ let soundModalId = null;
 let soundModalFollows = false;
 
 let soundFilters = {
-
     artist:'',
-
     category:''
 };
 
 let soundViews = new Set();
 
-/* RESTORE SAVED VOLUME */
-
-try {
+try{
 
     let v = Number(localStorage.vieron_volume);
 
     soundAudio.volume =
-
         localStorage.vieron_volume !== undefined
-
         && Number.isFinite(v)
-
             ? Math.max(0,Math.min(1,v))
-
             : .8;
 
-} catch {}
+}catch{}
 
-/* ALBUM ART */
+/* ALBUM ARTWORK */
 
-function soundArt(p) {
+function soundArt(p){
 
     let a = E('div',null,'sound-art');
 
@@ -3291,7 +3325,7 @@ function soundArt(p) {
     return a;
 }
 
-function soundSetArt(a,p) {
+function soundSetArt(a,p){
 
     let path = p?.album_cover || null;
 
@@ -3309,7 +3343,7 @@ function soundSetArt(a,p) {
 
     url(path).then(u => {
 
-        if(a._cover === path && u) {
+        if(a._cover === path && u){
 
             i.src = u;
 
@@ -3324,9 +3358,9 @@ function soundSetArt(a,p) {
     };
 }
 
-/* CUSTOM SLIDERS */
+/* SLIDERS */
 
-function soundRange(label,fn) {
+function soundRange(label,fn){
 
     let i = E('input');
 
@@ -3349,7 +3383,7 @@ function soundRange(label,fn) {
     return i;
 }
 
-function soundFill(i,v,max=100) {
+function soundFill(i,v,max=100){
 
     if(!Number.isFinite(v)) v = 0;
 
@@ -3365,31 +3399,25 @@ function soundFill(i,v,max=100) {
     i.style.setProperty('--fill',pct+'%');
 
     if(
-
-        document.activeElement !== i
-
-        || !i.matches(':active')
-
-    ) {
+        document.activeElement !== i ||
+        !i.matches(':active')
+    ){
 
         i.value = String(v);
     }
 }
 
-/* QUEUE MANAGEMENT */
+/* QUEUE */
 
-function soundListFor(p) {
+function soundListFor(p){
 
     let entries = soundTracks(
-
         posts.filter(x => x.kind === 'audio')
     );
 
     if(!entries.some(
-
         x => x._key === p._key
-
-    )) {
+    )){
 
         entries.unshift(p);
     }
@@ -3397,54 +3425,51 @@ function soundListFor(p) {
     return entries;
 }
 
-function soundSetQueue(list,p) {
+function soundSetQueue(list,p){
 
     queue = list.map(soundTrack).filter(Boolean);
 
     if(!queue.some(
-
         x => x._key === p._key
-
-    )) {
+    )){
 
         queue.unshift(p);
     }
 
     trackIndex = queue.findIndex(
-
         x => x._key === p._key
     );
 }
 
-/* SELECT SONG */
+/* SONG SELECTION */
 
-async function soundChoose(p,list,autoplay=true) {
+async function soundChoose(p,list,autoplay=true){
 
     if(!p) return;
 
     let a = soundCurrent();
 
-    if(a?._key === p._key) {
+    if(a?._key === p._key){
 
-        if(list?.length) {
+        if(list?.length){
 
             soundSetQueue(list,p);
         }
 
         $('player').hidden = false;
 
-        if(autoplay && soundAudio.paused) {
+        if(autoplay && soundAudio.paused){
 
-            if(!soundAudio.src) {
+            if(!soundAudio.src){
 
                 return playTrack(true);
             }
 
-            try {
+            try{
 
                 await soundAudio.play();
 
-            } catch(e) {
+            }catch(e){
 
                 soundMessage = 'Press play to resume.';
 
@@ -3462,9 +3487,7 @@ async function soundChoose(p,list,autoplay=true) {
     soundSetQueue(
 
         list?.length
-
             ? list
-
             : soundListFor(p),
 
         p
@@ -3473,14 +3496,13 @@ async function soundChoose(p,list,autoplay=true) {
     return playTrack(autoplay);
 }
 
-async function playList(list) {
+async function playList(list){
 
     let entries = list.flatMap(
-
         p => p._key ? [p] : soundTracks([p])
     );
 
-    if(!entries.length) {
+    if(!entries.length){
 
         notice(
             'No playable tracks in this collection.'
@@ -3490,18 +3512,15 @@ async function playList(list) {
     }
 
     return soundChoose(
-
         entries[0],
-
         entries,
-
         true
     );
 }
 
 /* PLAY TRACK */
 
-async function playTrack(autoplay=true) {
+async function playTrack(autoplay=true){
 
     let p = queue[trackIndex];
 
@@ -3530,31 +3549,26 @@ async function playTrack(autoplay=true) {
     soundSync(true);
 
     if(
-
         soundModalFollows &&
-
         $('modal').open &&
-
         soundModalId !== p.id
-
-    ) {
+    ){
 
         openPost(p).catch(err);
     }
 
-    try {
+    try{
 
         let u = await url(p._path);
 
-        if(generation !== soundGeneration) {
+        if(generation !== soundGeneration){
 
             return;
         }
 
-        if(!u) {
+        if(!u){
 
             throw Error(
-
                 'Audio unavailable. Check media permissions or reopen a protected post.'
             );
         }
@@ -3569,30 +3583,29 @@ async function playTrack(autoplay=true) {
 
         soundSync();
 
-        if(autoplay) {
+        if(autoplay){
 
-            try {
+            try{
 
                 await soundAudio.play();
 
-            } catch(e) {
+            }catch(e){
 
-                if(generation !== soundGeneration) {
+                if(generation !== soundGeneration){
 
                     return;
                 }
 
                 soundMessage =
-
                     'Press play to start listening.';
 
                 soundSync();
             }
         }
 
-    } catch(e) {
+    }catch(e){
 
-        if(generation !== soundGeneration) {
+        if(generation !== soundGeneration){
 
             return;
         }
@@ -3609,42 +3622,41 @@ async function playTrack(autoplay=true) {
 
 /* PLAY AND PAUSE */
 
-async function soundToggle(p=null,list=null) {
+async function soundToggle(p=null,list=null){
 
     let a = soundCurrent();
 
     if(!a && !p) return;
 
-    if(p && p._key !== a?._key) {
+    if(p && p._key !== a?._key){
 
         return soundChoose(p,list,true);
     }
 
     if(soundBusy) return;
 
-    if(!soundAudio.src && a) {
+    if(!soundAudio.src && a){
 
         return playTrack(true);
     }
 
-    if(soundAudio.paused) {
+    if(soundAudio.paused){
 
-        try {
+        try{
 
             await soundAudio.play();
 
             soundMessage = '';
 
-        } catch(e) {
+        }catch(e){
 
             soundMessage =
-
                 'Playback could not start. Try again.';
 
             err(e);
         }
 
-    } else {
+    }else{
 
         soundAudio.pause();
     }
@@ -3654,18 +3666,15 @@ async function soundToggle(p=null,list=null) {
 
 /* SEEK */
 
-function soundSeek(pct) {
+function soundSeek(pct){
 
     let d = soundAudio.duration;
 
-    if(Number.isFinite(d) && d > 0) {
+    if(Number.isFinite(d) && d > 0){
 
         soundAudio.currentTime =
-
             Math.max(
-
                 0,
-
                 Math.min(d,d*pct/100)
             );
     }
@@ -3675,55 +3684,51 @@ function soundSeek(pct) {
 
 /* VOLUME */
 
-function soundVolume(v) {
+function soundVolume(v){
 
-    try {
+    try{
 
         soundAudio.volume =
-
             Math.max(0,Math.min(1,v/100));
 
         soundAudio.muted = false;
 
         localStorage.vieron_volume =
-
             String(soundAudio.volume);
 
-    } catch {}
+    }catch{}
 
     soundSync();
 }
 
-function soundMute() {
+function soundMute(){
 
     soundAudio.muted = !soundAudio.muted;
 
     soundSync();
 }
 
-/* SHUFFLE AND REPEAT */
-
-function soundShuffle() {
+function soundShuffle(){
 
     shuffle = !shuffle;
 
     soundSync();
 }
 
-function soundRepeat() {
+function soundRepeat(){
 
     soundAudio.loop = !soundAudio.loop;
 
     soundSync();
 }
 
-/* NEXT AND PREVIOUS */
+/* SKIP */
 
-function skip(d) {
+function skip(d){
 
     if(!queue.length) return;
 
-    if(d < 0 && soundAudio.currentTime > 3) {
+    if(d < 0 && soundAudio.currentTime > 3){
 
         soundAudio.currentTime = 0;
 
@@ -3732,36 +3737,32 @@ function skip(d) {
         return;
     }
 
-    if(shuffle && queue.length > 1) {
+    if(shuffle && queue.length > 1){
 
         let next;
 
-        do {
+        do{
 
             next = Math.floor(
-
-                Math.random() * queue.length
+                Math.random()*queue.length
             );
 
-        } while(next === trackIndex);
+        }while(next === trackIndex);
 
         trackIndex = next;
 
-    } else {
+    }else{
 
         trackIndex =
-
-            (
-                trackIndex + d + queue.length
-            ) % queue.length;
+            (trackIndex+d+queue.length)%queue.length;
     }
 
     return playTrack(true);
 }
 
-/* STOP PLAYER */
+/* STOP */
 
-function soundStop() {
+function soundStop(){
 
     ++soundGeneration;
 
@@ -3790,7 +3791,7 @@ function soundStop() {
 
 /* EXPAND AND MINIMIZE */
 
-async function soundExpand() {
+async function soundExpand(){
 
     let p = soundCurrent();
 
@@ -3801,7 +3802,7 @@ async function soundExpand() {
     await openPost(p);
 }
 
-function soundMini() {
+function soundMini(){
 
     let d = $('player');
 
@@ -3812,22 +3813,18 @@ function soundMini() {
         soundDock.minimize,
 
         d.classList.contains('is-compact')
-
             ? 'expand'
-
             : 'minimize',
 
         d.classList.contains('is-compact')
-
             ? 'Restore mini player'
-
             : 'Minimize player'
     );
 }
 
-/* PROGRESS COMPONENT */
+/* PLAYER COMPONENTS */
 
-function soundProgress() {
+function soundProgress(){
 
     let r = E('div',null,'sound-range-row');
 
@@ -3836,138 +3833,96 @@ function soundProgress() {
     let end = E('span','0:00');
 
     let seek = soundRange(
-
         'Playback position',
-
         soundSeek
     );
 
     r.append(t,seek,end);
 
     return {
-
         root:r,
-
         t,
-
         end,
-
         seek
     };
 }
 
-/* VOLUME COMPONENT */
-
-function soundVolumeView() {
+function soundVolumeView(){
 
     let root = E('div',null,'sound-volume');
 
     let mute = soundButton(
-
         'volume',
-
         'Mute',
-
         soundMute
     );
 
     let range = soundRange(
-
         'Volume',
-
         soundVolume
     );
 
     root.append(mute,range);
 
     return {
-
         root,
-
         mute,
-
         range
     };
 }
 
-/* PLAYBACK CONTROL COMPONENT */
-
-function soundControls(view) {
+function soundControls(view){
 
     let root = E('div',null,'sound-controls');
 
     let sh = soundButton(
-
         'shuffle',
-
         'Shuffle',
-
         soundShuffle,
-
         'sound-extra-control'
     );
 
     let prev = soundButton(
-
         'prev',
-
         'Previous track',
-
         () => soundViewSkip(view,-1)
     );
 
     let play = soundButton(
-
         'play',
-
         'Play',
-
         () => soundViewToggle(view),
-
         'sound-play'
     );
 
     let next = soundButton(
-
         'next',
-
         'Next track',
-
         () => soundViewSkip(view,1)
     );
 
     let rep = soundButton(
-
         'repeat',
-
         'Repeat track',
-
         soundRepeat,
-
         'sound-extra-control'
     );
 
     root.append(sh,prev,play,next,rep);
 
     Object.assign(view,{
-
         controls:root,
-
         sh,
-
         prev,
-
         play,
-
         next,
-
         rep
     });
 
     return root;
 }
 
-function soundViewTrack(v) {
+function soundViewTrack(v){
 
     return v.follow
 
@@ -3976,7 +3931,7 @@ function soundViewTrack(v) {
         : v.target;
 }
 
-function soundViewToggle(v) {
+function soundViewToggle(v){
 
     let t = soundViewTrack(v);
 
@@ -3984,7 +3939,7 @@ function soundViewToggle(v) {
 
     v.follow = true;
 
-    if(v.root.closest('#modal')) {
+    if(v.root.closest('#modal')){
 
         soundModalFollows = true;
     }
@@ -3992,17 +3947,17 @@ function soundViewToggle(v) {
     return soundToggle(t,v.list);
 }
 
-function soundViewSkip(v,d) {
+function soundViewSkip(v,d){
 
     let p = soundViewTrack(v);
 
     if(!p) return;
 
-    if(soundCurrent()?._key === p._key) {
+    if(soundCurrent()?._key === p._key){
 
         v.follow = true;
 
-        if(v.root.closest('#modal')) {
+        if(v.root.closest('#modal')){
 
             soundModalFollows = true;
         }
@@ -4011,19 +3966,16 @@ function soundViewSkip(v,d) {
     }
 
     let list = v.list?.length
-
         ? v.list
-
         : soundListFor(p);
 
     let idx = list.findIndex(
-
         t => t._key === p._key
     );
 
     v.follow = true;
 
-    if(v.root.closest('#modal')) {
+    if(v.root.closest('#modal')){
 
         soundModalFollows = true;
     }
@@ -4038,34 +3990,26 @@ function soundViewSkip(v,d) {
     );
 }
 
-/* RENDER MUSIC QUEUE */
+/* MUSIC QUEUE */
 
-function soundQueueRender(v) {
+function soundQueueRender(v){
 
     if(!v.queueBox) return;
 
     let p = soundViewTrack(v);
 
     let list =
-
         (
             p &&
-
             soundCurrent()?._key === p._key &&
-
             queue.length
         )
-
             ? queue
-
             : v.list || [];
 
     let sig =
-
         list.map(x => x._key).join(';') +
-
         '|' +
-
         (p?._key || '');
 
     if(v.queueSig === sig) return;
@@ -4073,7 +4017,6 @@ function soundQueueRender(v) {
     v.queueSig = sig;
 
     v.queueBox.replaceChildren(
-
         E('h3','Play queue')
     );
 
@@ -4083,7 +4026,7 @@ function soundQueueRender(v) {
 
             v.follow = true;
 
-            if(v.root.closest('#modal')) {
+            if(v.root.closest('#modal')){
 
                 soundModalFollows = true;
             }
@@ -4092,82 +4035,65 @@ function soundQueueRender(v) {
         });
 
         b.className =
-
             'sound-queue-item' +
-
             (
                 p?._key === t._key
-
                     ? ' selected'
-
                     : ''
             );
 
         let copy = E('div',null,'sound-copy');
 
         copy.append(
-
             E('strong',soundTrackTitle(t)),
-
             E('small',soundArtist(t))
         );
 
         b.append(
-
             E(
-
                 'span',
-
                 String(i+1).padStart(2,'0'),
-
                 'sound-index'
             ),
-
             soundArt(t),
-
             copy,
-
             soundIcon('play')
         );
 
         v.queueBox.append(b);
     });
 
-    if(!list.length) {
+    if(!list.length){
 
         v.queueBox.append(
-
             E('small','No tracks in queue.')
         );
     }
 }
 
 /* =========================================
-   SYNCHRONIZE ALL MUSIC PLAYERS
+   SYNCHRONIZE PLAYERS AND LISTENER COUNTS
 ========================================= */
 
-function soundSync(full=false) {
+function soundSync(full=false){
 
     let current = soundCurrent();
 
     let playing =
-
         !!current &&
-
         !soundAudio.paused &&
-
         !soundAudio.ended;
 
-    for(let v of [...soundViews]) {
+    for(let v of [...soundViews]){
 
-        if(!v.root.isConnected && v.mounted) {
+        if(!v.root.isConnected && v.mounted){
 
             soundViews.delete(v);
 
             continue;
         }
 
-        if(v.root.isConnected) {
+        if(v.root.isConnected){
 
             v.mounted = true;
         }
@@ -4175,84 +4101,71 @@ function soundSync(full=false) {
         let p = soundViewTrack(v);
 
         let active =
-
             !!p && current?._key === p._key;
 
-        if(v.title) {
+        listenerUpdateView(v,p);
+
+        if(v.title){
 
             v.title.textContent =
-
                 p ? soundTrackTitle(p) : 'Vieron Sound';
         }
 
-        if(v.artist) {
+        if(v.artist){
 
             v.artist.textContent =
-
                 p ? soundArtist(p) : '';
         }
 
-        if(v.category) {
+        if(v.category){
 
             v.category.textContent =
-
                 p?.category || 'Vieron Collection';
         }
 
-        if(v.art) {
+        if(v.art){
 
             soundSetArt(v.art,p);
         }
 
-        if(v.play) {
+        if(v.play){
 
             soundSetIcon(
 
                 v.play,
 
                 active && playing
-
                     ? 'pause'
-
                     : 'play',
 
                 active && playing
-
                     ? 'Pause'
-
                     : 'Play'
             );
 
             v.play.disabled =
-
                 !p || (active && soundBusy);
         }
 
-        if(v.sh) {
+        if(v.sh){
 
             v.sh.classList.toggle('is-on',shuffle);
 
             v.sh.setAttribute(
-
                 'aria-pressed',
-
                 String(shuffle)
             );
         }
 
-        if(v.rep) {
+        if(v.rep){
 
             v.rep.classList.toggle(
-
                 'is-on',
-
                 soundAudio.loop
             );
 
             v.rep.setAttribute(
-
                 'aria-pressed',
-
                 String(soundAudio.loop)
             );
         }
@@ -4261,30 +4174,25 @@ function soundSync(full=false) {
 
         if(v.next) v.next.disabled = !p;
 
-        if(v.progress) {
+        if(v.progress){
 
             let dur = active
-
                 ? soundAudio.duration
-
                 : 0;
 
             let now = active
-
                 ? soundAudio.currentTime
-
                 : 0;
 
-            v.progress.t.textContent = soundTime(now);
+            v.progress.t.textContent =
+                soundTime(now);
 
-            v.progress.end.textContent = soundTime(dur);
+            v.progress.end.textContent =
+                soundTime(dur);
 
             v.progress.seek.disabled =
-
                 !active ||
-
                 !Number.isFinite(dur) ||
-
                 dur <= 0;
 
             soundFill(
@@ -4292,29 +4200,24 @@ function soundSync(full=false) {
                 v.progress.seek,
 
                 Number.isFinite(dur) && dur > 0
-
                     ? now/dur*100
-
                     : 0
             );
         }
 
-        if(v.volume) {
+        if(v.volume){
 
             soundSetIcon(
 
                 v.volume.mute,
 
-                soundAudio.muted || soundAudio.volume === 0
-
+                soundAudio.muted ||
+                soundAudio.volume === 0
                     ? 'mute'
-
                     : 'volume',
 
                 soundAudio.muted
-
                     ? 'Unmute'
-
                     : 'Mute'
             );
 
@@ -4323,50 +4226,44 @@ function soundSync(full=false) {
                 v.volume.range,
 
                 soundAudio.muted
-
                     ? 0
-
                     : soundAudio.volume*100
             );
         }
 
-        if(v.wave) {
+        if(v.wave){
 
             v.wave.classList.toggle(
-
                 'playing',
-
                 active && playing
             );
         }
 
-        if(v.status) {
+        if(v.status){
 
             v.status.textContent =
-
                 active ? soundMessage : '';
         }
 
-        if(full || v.queueBox) {
+        if(full || v.queueBox){
 
             soundQueueRender(v);
         }
     }
 
-    /* PHONE LOCK SCREEN MUSIC CONTROLS */
+    /* PHONE MEDIA CONTROLS */
 
-    if('mediaSession' in navigator && current) {
+    if('mediaSession' in navigator && current){
 
-        try {
+        try{
 
             let key = current._key;
 
-            if(soundSync.mediaKey !== key) {
+            if(soundSync.mediaKey !== key){
 
                 soundSync.mediaKey = key;
 
                 navigator.mediaSession.metadata =
-
                     new MediaMetadata({
 
                         title:soundTrackTitle(current),
@@ -4374,9 +4271,7 @@ function soundSync(full=false) {
                         artist:soundArtist(current),
 
                         album:
-
                             current.category ||
-
                             'Vieron Sound'
                     });
 
@@ -4385,15 +4280,11 @@ function soundSync(full=false) {
                 url(art).then(u => {
 
                     if(
-
                         u &&
-
                         soundCurrent()?._key === key
-
-                    ) {
+                    ){
 
                         navigator.mediaSession.metadata =
-
                             new MediaMetadata({
 
                                 title:soundTrackTitle(current),
@@ -4401,9 +4292,7 @@ function soundSync(full=false) {
                                 artist:soundArtist(current),
 
                                 album:
-
                                     current.category ||
-
                                     'Vieron Sound',
 
                                 artwork:[{
@@ -4416,14 +4305,13 @@ function soundSync(full=false) {
             }
 
             navigator.mediaSession.playbackState =
-
                 playing ? 'playing' : 'paused';
 
-        } catch {}
+        }catch{}
 
-    } else if('mediaSession' in navigator) {
+    }else if('mediaSession' in navigator){
 
-        try {
+        try{
 
             navigator.mediaSession.metadata = null;
 
@@ -4431,19 +4319,19 @@ function soundSync(full=false) {
 
             soundSync.mediaKey = null;
 
-        } catch {}
+        }catch{}
     }
 }
 
-/* PLAYBACK ANIMATION */
+/* ANIMATED WAVEFORM */
 
-function soundWave() {
+function soundWave(){
 
     let w = E('div',null,'sound-wave');
 
     w.setAttribute('aria-hidden','true');
 
-    for(let j=0;j<52;j++) {
+    for(let j=0;j<52;j++){
 
         let bar = E('i');
 
@@ -4452,20 +4340,14 @@ function soundWave() {
             '--h',
 
             (
-                8 +
-
-                34*Math.abs(
-
+                8+34*Math.abs(
                     Math.sin(j*1.68)*Math.cos(j*.29)
                 )
-
             )+'px'
         );
 
         bar.style.setProperty(
-
             '--d',
-
             (-j*.073)+'s'
         );
 
@@ -4476,10 +4358,10 @@ function soundWave() {
 }
 
 /* =========================================
-   PREMIUM EXPANDED MUSIC PLAYER
+   EXPANDED MUSIC PLAYER
 ========================================= */
 
-function soundPanel(p) {
+function soundPanel(p){
 
     let target = soundTrack(p);
 
@@ -4492,15 +4374,11 @@ function soundPanel(p) {
         target,
 
         follow:
-
             !!target &&
-
             soundCurrent()?._key === target._key,
 
         list:target
-
             ? soundListFor(target)
-
             : []
     };
 
@@ -4511,20 +4389,14 @@ function soundPanel(p) {
     head.append(
 
         E(
-
             'span',
-
             'VIERON SOUND / NOW PLAYING',
-
             'sound-kicker'
         ),
 
         soundButton(
-
             'minimize',
-
             'Close expanded player; keep music playing',
-
             () => $('modal').close()
         )
     );
@@ -4536,31 +4408,26 @@ function soundPanel(p) {
     let info = E('div',null,'sound-info');
 
     v.title = E(
-
         'h2',
-
         soundTrackTitle(target),
-
         'sound-title'
     );
 
     v.artist = E(
-
         'p',
-
         soundArtist(target),
-
         'sound-artist'
     );
 
     v.category = E(
-
         'div',
-
         target?.category || 'Vieron Collection',
-
         'sound-category'
     );
+
+    /* NEW LISTENER COUNTER */
+
+    v.listeners = listenerNode();
 
     v.wave = soundWave();
 
@@ -4582,21 +4449,18 @@ function soundPanel(p) {
 
         () => {
 
-            v.queueBox.hidden = !v.queueBox.hidden;
+            v.queueBox.hidden =
+                !v.queueBox.hidden;
 
             queueToggle.setAttribute(
-
                 'aria-expanded',
-
                 String(!v.queueBox.hidden)
             );
         }
     );
 
     extra.append(
-
         v.volume.root,
-
         queueToggle
     );
 
@@ -4605,20 +4469,15 @@ function soundPanel(p) {
     v.queueBox.hidden = true;
 
     queueToggle.setAttribute(
-
         'aria-expanded',
-
         'false'
     );
 
     info.append(
 
         E(
-
             'span',
-
             'THE PERSONAL COLLECTION',
-
             'sound-kicker'
         ),
 
@@ -4628,14 +4487,13 @@ function soundPanel(p) {
 
         v.category,
 
+        v.listeners,
+
         v.wave,
 
         E(
-
             'span',
-
             'PLAYBACK ANIMATION',
-
             'sound-wave-label'
         ),
 
@@ -4651,11 +4509,8 @@ function soundPanel(p) {
     hero.append(v.art,info);
 
     root.append(
-
         head,
-
         hero,
-
         v.queueBox
     );
 
@@ -4664,13 +4519,13 @@ function soundPanel(p) {
     return root;
 }
 
-/* INLINE MUSIC POST PLAYER */
+/* INLINE PLAYER */
 
-function soundInline(p) {
+function soundInline(p){
 
     let target = soundTrack(p);
 
-    if(!target) {
+    if(!target){
 
         return E('p','Audio unavailable','muted');
     }
@@ -4678,13 +4533,9 @@ function soundInline(p) {
     let root = E('div',null,'sound-inline');
 
     let v = {
-
         root,
-
         target,
-
         follow:false,
-
         list:soundListFor(target)
     };
 
@@ -4693,32 +4544,26 @@ function soundInline(p) {
     v.art = soundArt(target);
 
     v.title = E(
-
         'strong',
-
         soundTrackTitle(target)
     );
 
     v.artist = E(
-
         'small',
-
         soundArtist(target)
     );
 
     let open = B(
-
         'Open Vieron Sound',
-
         () => openPost(p)
     );
 
+    v.listeners = listenerNode();
+
     copy.append(
-
         v.title,
-
         v.artist,
-
+        v.listeners,
         open
     );
 
@@ -4734,11 +4579,8 @@ function soundInline(p) {
     );
 
     root.append(
-
         v.art,
-
         copy,
-
         v.play
     );
 
@@ -4750,19 +4592,16 @@ function soundInline(p) {
 }
 
 /* =========================================
-   DEDICATED MUSIC LIBRARY
+   MUSIC LIBRARY AND LISTENER COUNTS
 ========================================= */
 
-function soundLibrary(list,g) {
+function soundLibrary(list,g){
 
     let root = E('section',null,'sound-library');
 
     let banner = E(
-
         'div',
-
         null,
-
         'sound-library-banner'
     );
 
@@ -4770,17 +4609,22 @@ function soundLibrary(list,g) {
 
     copy.append(
 
-        E('span','VIERON / SOUND','sound-kicker'),
+        E(
+            'span',
+            'VIERON / SOUND',
+            'sound-kicker'
+        ),
 
         E('h2','The sound collection'),
 
-        E('p','Personal favorites, artists and playlists.')
+        E(
+            'p',
+            'Personal favorites, artists and playlists.'
+        )
     );
 
     let play = B(
-
         'Play collection',
-
         () => playList(visible())
     );
 
@@ -4800,11 +4644,17 @@ function soundLibrary(list,g) {
 
     let c = E('select');
 
-    a.setAttribute('aria-label','Filter by artist');
+    a.setAttribute(
+        'aria-label',
+        'Filter by artist'
+    );
 
-    c.setAttribute('aria-label','Filter by playlist');
+    c.setAttribute(
+        'aria-label',
+        'Filter by playlist'
+    );
 
-    function options(el,items,all,val) {
+    function options(el,items,all,val){
 
         let first = E('option',all);
 
@@ -4827,7 +4677,7 @@ function soundLibrary(list,g) {
 
         el.value = val;
 
-        if(el.value !== val) {
+        if(el.value !== val){
 
             el.value = '';
         }
@@ -4859,12 +4709,11 @@ function soundLibrary(list,g) {
 
     root.append(filters,result);
 
-    function visible() {
+    function visible(){
 
         return entries.filter(
 
             x =>
-
                 (!a.value || soundArtist(x) === a.value)
 
                 &&
@@ -4873,12 +4722,10 @@ function soundLibrary(list,g) {
         );
     }
 
-    function draw() {
+    function draw(){
 
         soundFilters = {
-
             artist:a.value,
-
             category:c.value
         };
 
@@ -4886,34 +4733,25 @@ function soundLibrary(list,g) {
 
         let tracks = visible();
 
-        for(let p of tracks) {
+        for(let p of tracks){
 
             let row = E(
-
                 'div',
-
                 null,
-
                 'sound-track-row'
             );
 
             let v = {
-
                 root:row,
-
                 target:p,
-
                 follow:false,
-
                 list:tracks
             };
 
             v.art = soundArt(p);
 
             let title = E(
-
                 'strong',
-
                 soundTrackTitle(p)
             );
 
@@ -4922,28 +4760,28 @@ function soundLibrary(list,g) {
                 'small',
 
                 soundArtist(p) +
-
                 (
                     p.category
-
-                        ? ' · ' + p.category
-
+                        ? ' · '+p.category
                         : ''
                 )
             );
 
             let name = B(
-
                 '',
-
                 () => openPost(p)
             );
 
             name.className =
-
                 'sound-row-open sound-copy';
 
-            name.append(title,artist);
+            v.listeners = listenerNode();
+
+            name.append(
+                title,
+                artist,
+                v.listeners
+            );
 
             v.play = soundButton(
 
@@ -4979,21 +4817,16 @@ function soundLibrary(list,g) {
             result.append(row);
         }
 
-        for(let p of list.filter(x => x.locked)) {
+        for(let p of list.filter(x => x.locked)){
 
             let row = E(
-
                 'div',
-
                 null,
-
                 'sound-track-row'
             );
 
             row.append(
-
                 E('span','🔒 Protected track'),
-
                 B('Unlock',() => openPost(p))
             );
 
@@ -5001,15 +4834,11 @@ function soundLibrary(list,g) {
         }
 
         if(
-
             !tracks.length &&
-
             !list.some(x => x.locked)
-
-        ) {
+        ){
 
             result.append(
-
                 E('p','No tracks found.','muted')
             );
         }
@@ -5027,7 +4856,7 @@ function soundLibrary(list,g) {
 }
 
 /* =========================================
-   BUILD STICKY BOTTOM PLAYER
+   BOTTOM MUSIC PLAYER
 ========================================= */
 
 const soundDock = {
@@ -5046,11 +4875,8 @@ soundDock.title = E('strong','Vieron Sound');
 soundDock.artist = E('small','');
 
 let dockLeft = E(
-
     'div',
-
     null,
-
     'sound-left'
 );
 
@@ -5058,11 +4884,12 @@ let dockCopy = B('',soundExpand);
 
 dockCopy.className = 'sound-copy';
 
+soundDock.listeners = listenerNode();
+
 dockCopy.append(
-
     soundDock.title,
-
-    soundDock.artist
+    soundDock.artist,
+    soundDock.listeners
 );
 
 soundDock.art.onclick = () => {
@@ -5071,36 +4898,26 @@ soundDock.art.onclick = () => {
 };
 
 dockLeft.append(
-
     soundDock.art,
-
     dockCopy
 );
 
 let dockCenter = E(
-
     'div',
-
     null,
-
     'sound-center'
 );
 
 soundDock.progress = soundProgress();
 
 soundDock.status = E(
-
     'div',
-
     '',
-
     'sound-status'
 );
 
 soundDock.status.setAttribute(
-
     'role',
-
     'status'
 );
 
@@ -5114,11 +4931,8 @@ dockCenter.append(
 );
 
 let dockRight = E(
-
     'div',
-
     null,
-
     'sound-right'
 );
 
@@ -5148,7 +4962,6 @@ dockRight.append(
             await soundExpand();
 
             let q = $('modalBody')
-
                 .querySelector('.sound-queue');
 
             if(q) q.hidden = false;
@@ -5189,6 +5002,35 @@ $('player').replaceChildren(
 
 soundViews.add(soundDock);
 
+/* LISTENER TRACKING EVENTS */
+
+soundAudio.addEventListener(
+    'timeupdate',
+    listenerRecord
+);
+
+soundAudio.addEventListener(
+    'ended',
+    listenerRecord
+);
+
+/* Refresh public counts every 30 seconds */
+
+setInterval(() => {
+
+    if(
+        !document.hidden &&
+        (
+            !$('public').hidden ||
+            soundCurrent()
+        )
+    ){
+
+        listenerRefresh();
+    }
+
+},30000);
+
 /* AUDIO EVENTS */
 
 for(let ev of [
@@ -5211,39 +5053,40 @@ for(let ev of [
 
     'canplay'
 
-]) {
+]){
 
     soundAudio.addEventListener(ev,() => {
 
-        if(ev === 'playing') {
+        if(ev === 'playing'){
 
             soundMessage = '';
         }
 
-        if(ev === 'loadedmetadata' && soundRestore) {
+        if(
+            ev === 'loadedmetadata' &&
+            soundRestore
+        ){
 
             let r = soundRestore;
 
             soundRestore = null;
 
-            try {
+            try{
 
-                soundAudio.currentTime =
+                soundAudio.currentTime = Math.min(
 
-                    Math.min(
+                    r.time,
 
-                        r.time,
+                    Number.isFinite(soundAudio.duration)
 
-                        Number.isFinite(soundAudio.duration)
+                        ? soundAudio.duration
 
-                            ? soundAudio.duration
+                        : r.time
+                );
 
-                            : r.time
-                    );
+            }catch{}
 
-            } catch {}
-
-            if(r.resume) {
+            if(r.resume){
 
                 soundAudio.play().catch(() => {});
             }
@@ -5257,7 +5100,10 @@ for(let ev of [
 
 soundAudio.addEventListener('waiting',() => {
 
-    if(soundAudio.src && !soundAudio.paused) {
+    if(
+        soundAudio.src &&
+        !soundAudio.paused
+    ){
 
         soundMessage = 'Buffering…';
 
@@ -5265,17 +5111,17 @@ soundAudio.addEventListener('waiting',() => {
     }
 });
 
-/* AUTOMATIC NEXT SONG */
+/* NEXT TRACK */
 
 soundAudio.addEventListener('ended',() => {
 
     if(soundAudio.loop) return;
 
-    if(queue.length > 1) {
+    if(queue.length > 1){
 
         skip(1).catch(err);
 
-    } else {
+    }else{
 
         soundAudio.currentTime = 0;
 
@@ -5283,7 +5129,7 @@ soundAudio.addEventListener('ended',() => {
     }
 });
 
-/* REFRESH EXPIRED MEDIA LINKS */
+/* EXPIRED MEDIA URL RECOVERY */
 
 soundAudio.addEventListener('error',async () => {
 
@@ -5293,7 +5139,7 @@ soundAudio.addEventListener('error',async () => {
 
     if(!p || !soundAudio.src) return;
 
-    if(soundRetry) {
+    if(soundRetry){
 
         soundMessage = 'Unable to play this file.';
 
@@ -5312,10 +5158,9 @@ soundAudio.addEventListener('error',async () => {
 
     if(g !== soundGeneration) return;
 
-    if(!u) {
+    if(!u){
 
         soundMessage =
-
             'Audio link expired or unavailable.';
 
         soundSync();
@@ -5324,9 +5169,7 @@ soundAudio.addEventListener('error',async () => {
     }
 
     soundRestore = {
-
         time,
-
         resume:true
     };
 
@@ -5335,9 +5178,9 @@ soundAudio.addEventListener('error',async () => {
     soundAudio.load();
 });
 
-/* SYSTEM MEDIA CONTROLS */
+/* SYSTEM MEDIA SESSION */
 
-if('mediaSession' in navigator) {
+if('mediaSession' in navigator){
 
     for(let [action,fn] of [
 
@@ -5351,15 +5194,15 @@ if('mediaSession' in navigator) {
 
         ['seekto',d => {
 
-            if(Number.isFinite(d.seekTime)) {
+            if(Number.isFinite(d.seekTime)){
 
                 soundAudio.currentTime = d.seekTime;
             }
         }]
 
-    ]) {
+    ]){
 
-        try {
+        try{
 
             navigator.mediaSession.setActionHandler(
 
@@ -5368,7 +5211,7 @@ if('mediaSession' in navigator) {
                 d => Promise.resolve(fn(d)).catch(err)
             );
 
-        } catch {}
+        }catch{}
     }
 }
 
@@ -5376,7 +5219,7 @@ if('mediaSession' in navigator) {
    OWNER AUTHENTICATION
 ========================================= */
 
-function home() {
+function home(){
 
     $('admin').hidden = true;
 
@@ -5387,7 +5230,7 @@ function home() {
 
 $('homeButton').onclick = home;
 
-async function studio() {
+async function studio(){
 
     $('public').hidden = true;
 
@@ -5395,7 +5238,7 @@ async function studio() {
 
     let s = await own.auth.getSession();
 
-    if(s.data.session) {
+    if(s.data.session){
 
         await authorize();
     }
@@ -5406,10 +5249,9 @@ $('studioButton').onclick = () => {
     studio().catch(err);
 };
 
-async function authorize() {
+async function authorize(){
 
     stats = await q(
-
         own.rpc('owner_stats')
     );
 
@@ -5460,11 +5302,9 @@ $('logout').onclick = async () => {
     $('login').hidden = false;
 };
 
-/* =========================================
-   PRIVATE OWNER DATA
-========================================= */
+/* PRIVATE ADMIN DATA */
 
-async function refreshAdmin() {
+async function refreshAdmin(){
 
     if(!owner) return;
 
@@ -5483,53 +5323,36 @@ async function refreshAdmin() {
     ] = await Promise.all([
 
         q(
-
             own.rpc('owner_stats')
         ),
 
         q(
-
             own.from('profile')
-
                 .select('*')
-
                 .eq('id',1)
-
                 .single()
         ),
 
         q(
-
             own.from('posts')
-
                 .select('*')
-
                 .order('created_at',{
-
                     ascending:false
                 })
         ),
 
         q(
-
             own.from('stories')
-
                 .select('*')
-
                 .order('created_at',{
-
                     ascending:false
                 })
         ),
 
         q(
-
             own.from('comments')
-
                 .select('*')
-
                 .order('created_at',{
-
                     ascending:false
                 })
         )
@@ -5542,9 +5365,9 @@ async function refreshAdmin() {
     adminRender();
 }
 
-async function mutate(p) {
+async function mutate(p){
 
-    if(!owner) {
+    if(!owner){
 
         throw Error('Owner required');
     }
@@ -5556,9 +5379,7 @@ async function mutate(p) {
     notice('Saved');
 }
 
-/* ADMIN PANEL */
-
-function panel(title) {
+function panel(title){
 
     let n = E('div',null,'panel');
 
@@ -5569,26 +5390,20 @@ function panel(title) {
     return n;
 }
 
-/* DYNAMIC ADMIN FORMS */
+/* ADMIN FORM GENERATOR */
 
-function adminForm(box,fields,fn) {
+function adminForm(box,fields,fn){
 
     let f = E('form',null,'form');
 
-    for(let field of fields) {
+    for(let field of fields){
 
         let [
-
             name,
-
             label,
-
             type,
-
             value,
-
             options
-
         ] = field;
 
         let l = E('label',label);
@@ -5608,14 +5423,14 @@ function adminForm(box,fields,fn) {
 
         i.name = name;
 
-        if(i.tagName === 'INPUT') {
+        if(i.tagName === 'INPUT'){
 
             i.type = type;
         }
 
-        if(type === 'select') {
+        if(type === 'select'){
 
-            for(let opt of options || []) {
+            for(let opt of options || []){
 
                 let o = E('option',opt);
 
@@ -5625,22 +5440,21 @@ function adminForm(box,fields,fn) {
             }
         }
 
-        if(type === 'checkbox') {
+        if(type === 'checkbox'){
 
             i.checked = !!value;
 
-        } else if(type !== 'file') {
+        }else if(type !== 'file'){
 
             i.value = value ?? '';
         }
 
-        if(type === 'file') {
+        if(type === 'file'){
 
             i.accept = options ||
-
                 'image/*,video/*,audio/*';
 
-            if(name === 'media') {
+            if(name === 'media'){
 
                 i.multiple = true;
             }
@@ -5661,17 +5475,17 @@ function adminForm(box,fields,fn) {
 
         b.disabled = true;
 
-        try {
+        try{
 
             await fn(new FormData(f));
 
             notice('Saved');
 
-        } catch(e) {
+        }catch(e){
 
             err(e);
 
-        } finally {
+        }finally{
 
             b.disabled = false;
         }
@@ -5683,20 +5497,16 @@ function adminForm(box,fields,fn) {
 }
 
 /* =========================================
-   IMAGE COMPRESSION AND FILE UPLOADS
+   MEDIA UPLOADS AND COMPRESSION
 ========================================= */
 
 async function upload(
-
     file,
-
     compress=false,
-
     watermark=false
+){
 
-) {
-
-    if(!owner) {
+    if(!owner){
 
         throw Error('Owner required');
     }
@@ -5704,12 +5514,9 @@ async function upload(
     if(!file?.size) return null;
 
     if(
-
-        (compress || watermark)
-
-        && /^image\/(jpeg|png|webp)$/.test(file.type)
-
-    ) {
+        (compress || watermark) &&
+        /^image\/(jpeg|png|webp)$/.test(file.type)
+    ){
 
         let bitmap = await createImageBitmap(file);
 
@@ -5722,9 +5529,7 @@ async function upload(
                 1,
 
                 1920 / Math.max(
-
                     bitmap.width,
-
                     bitmap.height
                 )
             )
@@ -5738,24 +5543,18 @@ async function upload(
         let ctx = c.getContext('2d');
 
         ctx.drawImage(
-
             bitmap,
-
             0,
-
             0,
-
             c.width,
-
             c.height
         );
 
         bitmap.close();
 
-        if(watermark) {
+        if(watermark){
 
             ctx.font =
-
                 `bold ${Math.max(16,c.width*.025)}px sans-serif`;
 
             ctx.fillStyle = '#fffd';
@@ -5763,11 +5562,8 @@ async function upload(
             ctx.textAlign = 'right';
 
             ctx.fillText(
-
                 'VIERON',
-
                 c.width-15,
-
                 c.height-15
             );
         }
@@ -5787,21 +5583,16 @@ async function upload(
         );
     }
 
-    if(file.size > 52428800) {
+    if(file.size > 52428800){
 
         throw Error('Maximum file size 50 MB');
     }
 
     let path =
-
         crypto.randomUUID() +
-
         '-' +
-
         file.name.replace(
-
             /[^a-zA-Z0-9._-]/g,
-
             '_'
         );
 
@@ -5811,15 +5602,13 @@ async function upload(
 
     $('adminBody').prepend(progress);
 
-    try {
+    try{
 
         let session = (
-
             await own.auth.getSession()
-
         ).data.session;
 
-        if(!session) {
+        if(!session){
 
             throw Error('Sign in again');
         }
@@ -5833,36 +5622,28 @@ async function upload(
                 'POST',
 
                 SUPABASE_URL +
-
                 '/storage/v1/object/media/' +
-
                 encodeURIComponent(path)
             );
 
             x.setRequestHeader(
-
                 'apikey',
-
                 SUPABASE_KEY
             );
 
             x.setRequestHeader(
-
                 'Authorization',
-
-                'Bearer ' + session.access_token
+                'Bearer '+session.access_token
             );
 
             x.setRequestHeader(
-
                 'Content-Type',
-
                 file.type
             );
 
             x.upload.onprogress = e => {
 
-                if(e.lengthComputable) {
+                if(e.lengthComputable){
 
                     progress.max = e.total;
 
@@ -5892,17 +5673,463 @@ async function upload(
             type:file.type.split('/')[0]
         };
 
-    } finally {
+    }finally{
 
         progress.remove();
     }
 }
 
 /* =========================================
-   VIERON STUDIO DASHBOARD
+   NEW OWNER STUDIO LISTENER MANAGEMENT
+
+   Actual count = tracked unique browsers.
+
+   Displayed count = tracked count plus
+   the owner's adjustment.
+
+   Editing displayed count does not overwrite
+   actual listening records.
 ========================================= */
 
-function adminRender() {
+async function renderListenerStudio(){
+
+    const box = panel('Music listener analytics');
+
+    box.append(
+
+        E(
+
+            'p',
+
+            'Each audio file has its own count. A browser qualifies after playing 30 seconds, or 80% of a shorter track. Repeat listening from that same browser does not add another unique listener.',
+
+            'muted'
+        )
+    );
+
+    box.append(
+
+        E(
+
+            'p',
+
+            'Set a displayed total or reset it to the tracked total. Adjusted public totals are labeled; new qualified listeners continue increasing the total.',
+
+            'muted'
+        )
+    );
+
+    const content = E('div');
+
+    box.append(
+
+        B('Refresh counts',() => {
+
+            if(
+                owner &&
+                adminTab === 'Listeners'
+            ){
+
+                adminRender();
+            }
+        }),
+
+        content
+    );
+
+    const tracks = soundTracks(
+
+        allPosts.filter(
+            p => p.kind === 'audio'
+        ).map(p => ({
+
+            ...p,
+
+            locked:false
+        }))
+    );
+
+    if(!tracks.length){
+
+        content.append(
+            E('p','No audio tracks yet.','muted')
+        );
+
+        return;
+    }
+
+    content.append(
+        E(
+            'p',
+            'Loading listener statistics…',
+            'muted'
+        )
+    );
+
+    try{
+
+        const rows = [];
+
+        const payload = listenerPayload(tracks);
+
+        for(let i=0;i<payload.length;i+=100){
+
+            const r = await own.rpc(
+
+                'owner_music_listener_counts',
+
+                {
+                    p_tracks:payload.slice(i,i+100)
+                }
+            );
+
+            if(r.error){
+
+                if(listenerMissing(r.error)){
+
+                    throw Error(
+                        'Install the Vieron 2.2 listener SQL migration first. Your music and posts are unchanged.'
+                    );
+                }
+
+                throw Error(r.error.message);
+            }
+
+            if(!Array.isArray(r.data)){
+
+                throw Error('Unexpected listener data.');
+            }
+
+            rows.push(...r.data);
+        }
+
+        if(!owner || !box.isConnected) return;
+
+        const byKey = new Map(
+
+            rows.map(r => [
+
+                listenerKey(
+                    r.post_id,
+                    r.media_path
+                ),
+
+                r
+            ])
+        );
+
+        content.replaceChildren();
+
+        for(const track of tracks){
+
+            const r = byKey.get(
+
+                listenerKey(
+                    track.id,
+                    track._path
+                )
+            );
+
+            const card = E(
+                'div',
+                null,
+                'listener-admin-card'
+            );
+
+            const heading = E(
+                'div',
+                null,
+                'row'
+            );
+
+            const title = E('div');
+
+            title.append(
+
+                E(
+                    'strong',
+                    soundTrackTitle(track)
+                ),
+
+                E(
+                    'p',
+                    soundArtist(track),
+                    'muted'
+                )
+            );
+
+            heading.append(
+                soundArt(track),
+                title
+            );
+
+            card.append(heading);
+
+            content.append(card);
+
+            if(
+                !r ||
+                listenerNumber(r.actual_count) === null ||
+                listenerNumber(r.display_count) === null
+            ){
+
+                card.append(
+                    E(
+                        'p',
+                        'Listener statistics unavailable for this track.',
+                        'muted'
+                    )
+                );
+
+                continue;
+            }
+
+            const counts = E(
+                'div',
+                null,
+                'stats'
+            );
+
+            const real = E(
+
+                'b',
+
+                listenerFormat(r.actual_count)
+            );
+
+            const displayed = E(
+
+                'b',
+
+                listenerFormat(r.display_count)
+            );
+
+            const adjusted = E(
+
+                'b',
+
+                Number(r.adjustment||0)
+                    .toLocaleString(
+                        'en-US',
+                        {signDisplay:'exceptZero'}
+                    )
+            );
+
+            for(const [label,value] of [
+
+                ['Tracked listeners',real],
+
+                ['Public displayed total',displayed],
+
+                ['Owner adjustment',adjusted]
+
+            ]){
+
+                const stat = E(
+                    'div',
+                    null,
+                    'stat'
+                );
+
+                stat.append(
+                    E('small',label),
+                    value
+                );
+
+                counts.append(stat);
+            }
+
+            const f = E('form');
+
+            const label = E(
+                'label',
+                'Set displayed listener total'
+            );
+
+            const input = E('input');
+
+            input.type = 'number';
+
+            input.min = '0';
+
+            input.max = '1000000000000';
+
+            input.step = '1';
+
+            input.required = true;
+
+            input.value = String(r.display_count);
+
+            label.append(input);
+
+            const save = E(
+                'button',
+                'Save count',
+                'primary'
+            );
+
+            save.type = 'submit';
+
+            const reset = B(
+
+                'Use tracked count',
+
+                () => update(null)
+            );
+
+            let working = false;
+
+            async function update(value){
+
+                if(!owner || working) return;
+
+                working = true;
+
+                save.disabled = true;
+
+                reset.disabled = true;
+
+                try{
+
+                    const result = await q(
+
+                        own.rpc(
+
+                            'set_music_listener_count',
+
+                            {
+
+                                p_post_id:track.id,
+
+                                p_media_path:track._path,
+
+                                p_display_count:value
+                            }
+                        )
+                    );
+
+                    const row = Array.isArray(result)
+
+                        ? result[0]
+
+                        : result;
+
+                    if(
+                        !row ||
+                        listenerNumber(row.actual_count) === null ||
+                        listenerNumber(row.display_count) === null
+                    ){
+
+                        throw Error(
+                            'No updated count returned.'
+                        );
+                    }
+
+                    real.textContent =
+                        listenerFormat(row.actual_count);
+
+                    displayed.textContent =
+                        listenerFormat(row.display_count);
+
+                    adjusted.textContent =
+                        Number(row.adjustment||0)
+                            .toLocaleString(
+                                'en-US',
+                                {
+                                    signDisplay:'exceptZero'
+                                }
+                            );
+
+                    input.value =
+                        String(row.display_count);
+
+                    ++listenerRequestId;
+
+                    /*
+                        Only public API responses populate
+                        public listener labels.
+                    */
+
+                    listenerRefresh();
+
+                    notice('Listener count saved.');
+
+                }catch(e){
+
+                    err(e);
+
+                }finally{
+
+                    working = false;
+
+                    save.disabled = false;
+
+                    reset.disabled = false;
+                }
+            }
+
+            f.onsubmit = e => {
+
+                e.preventDefault();
+
+                const value = Number(input.value);
+
+                if(
+                    !input.value ||
+                    !Number.isSafeInteger(value) ||
+                    value < 0 ||
+                    value > 1000000000000
+                ){
+
+                    notice(
+                        'Enter a whole number from 0 to 1 trillion.'
+                    );
+
+                    return;
+                }
+
+                update(value);
+            };
+
+            f.append(
+                label,
+                save,
+                reset
+            );
+
+            card.append(
+
+                counts,
+
+                f,
+
+                E(
+
+                    'p',
+
+                    'The real listener count is retained. New listeners will increment the displayed total.',
+
+                    'listener-note'
+                )
+            );
+        }
+
+    }catch(e){
+
+        if(box.isConnected){
+
+            content.replaceChildren(
+                E('p',e.message,'muted')
+            );
+        }
+    }
+}
+
+/* =========================================
+   VIERON STUDIO ADMIN DASHBOARD
+========================================= */
+
+function adminRender(){
 
     let tabs = [
 
@@ -5922,6 +6149,8 @@ function adminRender() {
 
         'Media',
 
+        'Listeners',
+
         'Security',
 
         'Backup'
@@ -5929,7 +6158,7 @@ function adminRender() {
 
     $('adminTabs').replaceChildren();
 
-    for(let t of tabs) {
+    for(let t of tabs){
 
         let b = B(t,() => {
 
@@ -5938,7 +6167,7 @@ function adminRender() {
             adminRender();
         });
 
-        if(t === adminTab) {
+        if(t === adminTab){
 
             b.className = 'active';
         }
@@ -5948,24 +6177,29 @@ function adminRender() {
 
     $('adminBody').replaceChildren();
 
-    /* =====================================
-       PRIVATE ANALYTICS
-    ===================================== */
+    /* LISTENERS TAB */
 
-    if(adminTab === 'Overview') {
+    if(adminTab === 'Listeners'){
+
+        renderListenerStudio();
+
+        return;
+    }
+
+    /* PRIVATE ANALYTICS */
+
+    if(adminTab === 'Overview'){
 
         let p = panel('Private analytics');
 
         let g = E('div',null,'stats');
 
-        for(let [k,v] of Object.entries(stats)) {
+        for(let [k,v] of Object.entries(stats)){
 
             let n = E('div',null,'stat');
 
             n.append(
-
                 E('small',k),
-
                 E('b',String(v))
             );
 
@@ -5974,7 +6208,7 @@ function adminRender() {
 
         p.append(g);
 
-        if(v2) {
+        if(v2){
 
             p.append(
 
@@ -5985,20 +6219,18 @@ function adminRender() {
                     async () => {
 
                         let data = await q(
-
                             own.rpc('analytics_v2')
                         );
 
                         showModal('Private analytics')
-
                             .append(
 
                                 E(
-
                                     'pre',
-
                                     JSON.stringify(
-                                        data,null,2
+                                        data,
+                                        null,
+                                        2
                                     )
                                 )
                             );
@@ -6010,179 +6242,118 @@ function adminRender() {
         return;
     }
 
-    /* =====================================
-       CREATE NEW POST
-    ===================================== */
+    /* CREATE POST */
 
-    if(adminTab === 'Create') {
+    if(adminTab === 'Create'){
 
         let fields = [
 
             [
-
                 'kind',
-
                 'Post type',
-
                 'select',
-
                 'text',
-
                 ['text','photo','video','audio']
             ],
 
             [
-
                 'body',
-
                 'Caption',
-
                 'textarea',
-
                 ''
             ],
 
             [
-
                 'media',
-
                 'Upload media',
-
                 'file'
             ],
 
             [
-
                 'soundtrack',
-
                 'Optional soundtrack',
-
                 'file',
-
                 null,
-
                 'audio/*'
             ],
 
             [
-
                 'compress',
-
                 'Compress photos',
-
                 'checkbox',
-
                 true
             ],
 
             [
-
                 'watermark',
-
                 'Signature watermark',
-
                 'checkbox',
-
                 false
             ],
 
             [
-
                 'pinned',
-
                 'Pin post',
-
                 'checkbox',
-
                 false
             ],
 
             [
-
                 'state',
-
                 'Publishing',
-
                 'select',
-
                 'published',
-
                 ['published','draft']
             ],
 
             [
-
                 'date',
-
                 'Schedule',
-
                 'datetime-local'
             ]
         ];
 
-        if(v2) {
+        if(v2){
 
             fields.push(
 
                 [
-
                     'title',
-
                     'Music title',
-
                     'text'
                 ],
 
                 [
-
                     'artist',
-
                     'Artist',
-
                     'text'
                 ],
 
                 [
-
                     'category',
-
                     'Category / playlist',
-
                     'text'
                 ],
 
                 [
-
                     'hashtags',
-
                     'Hashtags separated by spaces',
-
                     'text'
                 ],
 
                 [
-
                     'album_cover',
-
                     'Album cover',
-
                     'file',
-
                     null,
-
                     'image/*'
                 ],
 
                 [
-
                     'thumbnail',
-
                     'Video thumbnail',
-
                     'file',
-
                     null,
-
                     'image/*'
                 ]
             );
@@ -6199,7 +6370,6 @@ function adminRender() {
                 let kind = d.get('kind');
 
                 let files = d.getAll('media')
-
                     .filter(f => f.size);
 
                 let expected = {
@@ -6213,50 +6383,40 @@ function adminRender() {
                 }[kind];
 
                 if(
-
                     expected &&
-
                     (
-
                         !files.length ||
-
                         files.some(
-
                             f => !f.type.startsWith(
-                                expected + '/'
+                                expected+'/'
                             )
                         )
                     )
-                ) {
+                ){
 
                     throw Error(
-
                         'Select matching files in Upload media'
                     );
                 }
 
-                if(!expected && files.length) {
+                if(!expected && files.length){
 
                     throw Error(
-
                         'Choose a media post type'
                     );
                 }
 
                 if(
-
                     !files.length &&
-
                     !d.get('body').trim()
-
-                ) {
+                ){
 
                     throw Error('Empty post');
                 }
 
                 let media = [];
 
-                for(let f of files) {
+                for(let f of files){
 
                     media.push(
 
@@ -6272,7 +6432,6 @@ function adminRender() {
                 }
 
                 let soundtrack = await upload(
-
                     d.get('soundtrack')
                 );
 
@@ -6285,7 +6444,6 @@ function adminRender() {
                     media,
 
                     soundtrack:
-
                         soundtrack?.path || null,
 
                     pinned:d.has('pinned'),
@@ -6293,19 +6451,16 @@ function adminRender() {
                     state:d.get('state'),
 
                     publish_at:
-
                         d.get('date')
 
                             ? new Date(
-
                                 d.get('date')
-
                               ).toISOString()
 
                             : new Date().toISOString()
                 };
 
-                if(v2) {
+                if(v2){
 
                     for(let k of [
 
@@ -6315,17 +6470,14 @@ function adminRender() {
 
                         'category'
 
-                    ]) {
+                    ]){
 
                         p[k] = d.get(k) || '';
                     }
 
                     p.hashtags =
-
                         d.get('hashtags')
-
                             .split(/\s+/)
-
                             .filter(Boolean);
 
                     for(let k of [
@@ -6334,14 +6486,12 @@ function adminRender() {
 
                         'thumbnail'
 
-                    ]) {
+                    ]){
 
                         p[k] = (
 
                             await upload(
-
                                 d.get(k),
-
                                 true
                             )
 
@@ -6350,7 +6500,6 @@ function adminRender() {
                 }
 
                 await mutate(
-
                     own.from('posts').insert(p)
                 );
             }
@@ -6359,15 +6508,13 @@ function adminRender() {
         return;
     }
 
-    /* =====================================
-       MANAGE EXISTING POSTS
-    ===================================== */
+    /* MANAGE POSTS */
 
-    if(adminTab === 'Posts') {
+    if(adminTab === 'Posts'){
 
         let p = panel('Manage posts / archive');
 
-        for(let post of allPosts) {
+        for(let post of allPosts){
 
             let n = E('div',null,'panel');
 
@@ -6378,17 +6525,11 @@ function adminRender() {
             n.append(
 
                 E(
-
                     'small',
-
                     post.kind +
-
                     ' · ' +
-
                     post.state +
-
                     ' · ' +
-
                     date(post.publish_at)
                 ),
 
@@ -6403,7 +6544,6 @@ function adminRender() {
                         own.from('posts')
 
                             .update({
-
                                 body:text.value
                             })
 
@@ -6424,9 +6564,7 @@ function adminRender() {
                                 state:'published',
 
                                 publish_at:
-
                                     new Date()
-
                                         .toISOString()
                             })
 
@@ -6443,7 +6581,6 @@ function adminRender() {
                         own.from('posts')
 
                             .update({
-
                                 state:'draft'
                             })
 
@@ -6460,7 +6597,6 @@ function adminRender() {
                         own.from('posts')
 
                             .update({
-
                                 state:'archived'
                             })
 
@@ -6470,14 +6606,15 @@ function adminRender() {
 
                 B(
 
-                    post.pinned ? 'Unpin' : 'Pin',
+                    post.pinned
+                        ? 'Unpin'
+                        : 'Pin',
 
                     () => mutate(
 
                         own.from('posts')
 
                             .update({
-
                                 pinned:!post.pinned
                             })
 
@@ -6488,10 +6625,8 @@ function adminRender() {
                 B('Delete',() => {
 
                     if(confirm(
-
                         'Delete post permanently?'
-
-                    )) {
+                    )){
 
                         return mutate(
 
@@ -6505,16 +6640,15 @@ function adminRender() {
                 })
             );
 
-            /* EDIT MUSIC INFORMATION */
+            /* EDIT MUSIC DETAILS */
 
-            if(v2 && post.kind === 'audio') {
+            if(v2 && post.kind === 'audio'){
 
                 n.append(
 
                     B('Edit music details',() => {
 
                         let box = showModal(
-
                             'Edit music details'
                         );
 
@@ -6525,48 +6659,31 @@ function adminRender() {
                             [
 
                                 [
-
                                     'title',
-
                                     'Song title',
-
                                     'text',
-
                                     post.title
                                 ],
 
                                 [
-
                                     'artist',
-
                                     'Artist',
-
                                     'text',
-
                                     post.artist
                                 ],
 
                                 [
-
                                     'category',
-
                                     'Playlist / category',
-
                                     'text',
-
                                     post.category
                                 ],
 
                                 [
-
                                     'album_cover',
-
                                     'Replace album cover',
-
                                     'file',
-
                                     null,
-
                                     'image/*'
                                 ]
                             ],
@@ -6576,15 +6693,12 @@ function adminRender() {
                                 let update = {
 
                                     title:
-
                                         d.get('title').trim(),
 
                                     artist:
-
                                         d.get('artist').trim(),
 
                                     category:
-
                                         d.get('category').trim()
                                 };
 
@@ -6595,10 +6709,9 @@ function adminRender() {
                                     true
                                 );
 
-                                if(cover) {
+                                if(cover){
 
                                     update.album_cover =
-
                                         cover.path;
                                 }
 
@@ -6618,9 +6731,9 @@ function adminRender() {
                 );
             }
 
-            /* PASSWORD PROTECTED POSTS */
+            /* PASSWORD PROTECTION */
 
-            if(v2) {
+            if(v2){
 
                 n.append(
 
@@ -6631,11 +6744,10 @@ function adminRender() {
                         async () => {
 
                             let password = prompt(
-
                                 'Password (empty removes protection)'
                             );
 
-                            if(password !== null) {
+                            if(password !== null){
 
                                 await mutate(
 
@@ -6663,11 +6775,9 @@ function adminRender() {
         return;
     }
 
-    /* =====================================
-       STORIES AND HIGHLIGHTS
-    ===================================== */
+    /* STORIES */
 
-    if(adminTab === 'Stories') {
+    if(adminTab === 'Stories'){
 
         adminForm(
 
@@ -6678,24 +6788,16 @@ function adminRender() {
                 ['title','Title','text'],
 
                 [
-
                     'file',
-
                     'Photo or video',
-
                     'file',
-
                     null,
-
                     'image/*,video/*'
                 ],
 
                 [
-
                     'highlight',
-
                     'Permanent highlight',
-
                     'checkbox'
                 ]
             ],
@@ -6703,17 +6805,13 @@ function adminRender() {
             async d => {
 
                 let m = await upload(
-
                     d.get('file')
                 );
 
                 if(
-
                     !m ||
-
                     !['image','video'].includes(m.type)
-
-                ) {
+                ){
 
                     throw Error('Select photo or video');
                 }
@@ -6734,7 +6832,7 @@ function adminRender() {
 
         let p = panel('Manage stories');
 
-        for(let s of allStories) {
+        for(let s of allStories){
 
             p.append(
 
@@ -6743,9 +6841,7 @@ function adminRender() {
                 B(
 
                     s.highlight
-
                         ? 'Remove highlight'
-
                         : 'Highlight',
 
                     () => mutate(
@@ -6753,7 +6849,6 @@ function adminRender() {
                         own.from('stories')
 
                             .update({
-
                                 highlight:!s.highlight
                             })
 
@@ -6763,7 +6858,7 @@ function adminRender() {
 
                 B('Delete',() => {
 
-                    if(confirm('Delete story?')) {
+                    if(confirm('Delete story?')){
 
                         return mutate(
 
@@ -6781,15 +6876,13 @@ function adminRender() {
         return;
     }
 
-    /* =====================================
-       COMMENT MODERATION
-    ===================================== */
+    /* COMMENTS */
 
-    if(adminTab === 'Comments') {
+    if(adminTab === 'Comments'){
 
         let p = panel('Moderation');
 
-        for(let c of comments) {
+        for(let c of comments){
 
             let n = E('div',null,'comment');
 
@@ -6814,7 +6907,7 @@ function adminRender() {
                 )
             );
 
-            if(v2) {
+            if(v2){
 
                 n.append(
 
@@ -6839,11 +6932,9 @@ function adminRender() {
         return;
     }
 
-    /* =====================================
-       PROFILE SETTINGS
-    ===================================== */
+    /* EDIT PROFILE */
 
-    if(adminTab === 'Profile') {
+    if(adminTab === 'Profile'){
 
         adminForm(
 
@@ -6852,107 +6943,68 @@ function adminRender() {
             [
 
                 [
-
                     'display_name',
-
                     'Display name',
-
                     'text',
-
                     profile.display_name
                 ],
 
                 [
-
                     'username',
-
                     'Username',
-
                     'text',
-
                     profile.username
                 ],
 
                 [
-
                     'bio',
-
                     'Biography',
-
                     'textarea',
-
                     profile.bio
                 ],
 
                 [
-
                     'status',
-
                     'Vieron Now',
-
                     'text',
-
                     profile.status
                 ],
 
                 [
-
                     'mood',
-
                     'Mood',
-
                     'text',
-
                     profile.mood
                 ],
 
                 [
-
                     'avatar',
-
                     'Profile picture',
-
                     'file',
-
                     null,
-
                     'image/*'
                 ],
 
                 [
-
                     'cover',
-
                     'Cover',
-
                     'file',
-
                     null,
-
                     'image/*'
                 ],
 
                 [
-
                     'logo',
-
                     'Logo',
-
                     'file',
-
                     null,
-
                     'image/*'
                 ],
 
                 [
-
                     'maintenance',
-
                     'Maintenance mode',
-
                     'checkbox',
-
                     profile.maintenance
                 ]
             ],
@@ -6960,7 +7012,6 @@ function adminRender() {
             async d => {
 
                 let p = {
-
                     maintenance:d.has('maintenance')
                 };
 
@@ -6976,7 +7027,7 @@ function adminRender() {
 
                     'mood'
 
-                ]) {
+                ]){
 
                     p[k] = d.get(k);
                 }
@@ -6989,16 +7040,14 @@ function adminRender() {
 
                     'logo'
 
-                ]) {
+                ]){
 
                     let m = await upload(
-
                         d.get(k),
-
                         true
                     );
 
-                    if(m) {
+                    if(m){
 
                         p[k] = m.path;
                     }
@@ -7018,15 +7067,13 @@ function adminRender() {
         return;
     }
 
-    /* =====================================
-       APPEARANCE AND CUSTOMIZATION
-    ===================================== */
+    /* APPEARANCE */
 
-    if(adminTab === 'Appearance') {
+    if(adminTab === 'Appearance'){
 
         let p = panel('Appearance and features');
 
-        if(!v2) {
+        if(!v2){
 
             p.append(
 
@@ -7044,79 +7091,50 @@ function adminRender() {
         let fields = [
 
             [
-
                 'font',
-
                 'Font',
-
                 'select',
-
                 settings.font || 'system-ui',
-
                 [
-
                     'system-ui',
-
                     'Arial',
-
                     'Georgia',
-
                     'monospace'
                 ]
             ],
 
             [
-
                 'radius',
-
                 'Corner radius',
-
                 'number',
-
                 settings.radius || 20
             ],
 
             [
-
                 'welcome',
-
                 'Welcome screen text',
-
                 'text',
-
                 settings.welcome || 'VIERON'
             ],
 
             [
-
                 'quote',
-
                 'Daily quote',
-
                 'textarea',
-
                 settings.quote
             ],
 
             [
-
                 'countdown',
-
                 'Countdown date',
-
                 'datetime-local',
-
                 settings.countdown?.slice(0,16)
             ],
 
             [
-
                 'countdownTitle',
-
                 'Countdown title',
-
                 'text',
-
                 settings.countdownTitle
             ]
         ];
@@ -7137,15 +7155,15 @@ function adminRender() {
 
             'Guestbook'
 
-        ]) {
+        ]){
 
             fields.push(
 
                 [
 
-                    'feature_' + t,
+                    'feature_'+t,
 
-                    'Enable ' + t,
+                    'Enable '+t,
 
                     'checkbox',
 
@@ -7154,9 +7172,9 @@ function adminRender() {
 
                 [
 
-                    'nav_' + t,
+                    'nav_'+t,
 
-                    'Navigation label: ' + t,
+                    'Navigation label: '+t,
 
                     'text',
 
@@ -7188,7 +7206,7 @@ function adminRender() {
 
                 'countdownTitle'
 
-            ]) {
+            ]){
 
                 s[k] = d.get(k);
             }
@@ -7196,9 +7214,7 @@ function adminRender() {
             s.countdown = d.get('countdown')
 
                 ? new Date(
-
                     d.get('countdown')
-
                   ).toISOString()
 
                 : null;
@@ -7219,15 +7235,13 @@ function adminRender() {
 
                 'Guestbook'
 
-            ]) {
+            ]){
 
                 s.features[t] =
-
-                    d.has('feature_' + t);
+                    d.has('feature_'+t);
 
                 s.nav[t] =
-
-                    d.get('nav_' + t);
+                    d.get('nav_'+t);
             }
 
             await mutate(
@@ -7243,11 +7257,9 @@ function adminRender() {
         return;
     }
 
-    /* =====================================
-       MEDIA LIBRARY
-    ===================================== */
+    /* MEDIA LIBRARY */
 
-    if(adminTab === 'Media') {
+    if(adminTab === 'Media'){
 
         let p = panel('Media library');
 
@@ -7274,14 +7286,11 @@ function adminRender() {
                         })
                 );
 
-                for(let f of list) {
+                for(let f of list){
 
                     let n = E(
-
                         'div',
-
                         null,
-
                         'comment'
                     );
 
@@ -7292,20 +7301,15 @@ function adminRender() {
                         B('Preview',async () => {
 
                             let u = await url(
-
                                 f.name,
-
                                 true
                             );
 
-                            if(u) {
+                            if(u){
 
                                 window.open(
-
                                     u,
-
                                     '_blank',
-
                                     'noopener'
                                 );
                             }
@@ -7320,11 +7324,9 @@ function adminRender() {
         return;
     }
 
-    /* =====================================
-       SECURITY
-    ===================================== */
+    /* SECURITY */
 
-    if(adminTab === 'Security') {
+    if(adminTab === 'Security'){
 
         let p = panel('Security');
 
@@ -7357,7 +7359,6 @@ function adminRender() {
                     );
 
                     let n = showModal(
-
                         'Scan with authenticator'
                     );
 
@@ -7366,51 +7367,29 @@ function adminRender() {
                     img.src = data.totp.qr_code;
 
                     n.append(
-
                         img,
-
                         E('p',data.totp.secret)
                     );
 
-                    let codeInput = E('input');
+                    let code = prompt(
+                        'Enter the 6-digit code after scanning the QR shown'
+                    );
 
-                    codeInput.placeholder =
+                    if(code){
 
-                        'Enter your 6-digit code';
+                        await q(
 
-                    codeInput.inputMode = 'numeric';
+                            own.auth.mfa.challengeAndVerify({
 
-                    codeInput.maxLength = 6;
+                                factorId:data.id,
 
-                    n.append(
+                                code
+                            })
+                        );
+                    }
 
-                        codeInput,
-
-                        B('Verify authenticator',async () => {
-
-                            let code = codeInput.value.trim();
-
-                            if(!/^\d{6}$/.test(code)) {
-
-                                throw Error(
-                                    'Enter a valid 6-digit code'
-                                );
-                            }
-
-                            await q(
-
-                                own.auth.mfa.challengeAndVerify({
-
-                                    factorId:data.id,
-
-                                    code
-                                })
-                            );
-
-                            $('modal').close();
-
-                            notice('Authenticator verified');
-                        })
+                    notice(
+                        'Authenticator enrollment submitted'
                     );
                 }
             )
@@ -7419,11 +7398,9 @@ function adminRender() {
         return;
     }
 
-    /* =====================================
-       BACKUP AND EXPORT
-    ===================================== */
+    /* BACKUP */
 
-    if(adminTab === 'Backup') {
+    if(adminTab === 'Backup'){
 
         let p = panel('Backup');
 
@@ -7449,7 +7426,6 @@ function adminRender() {
                     ],
 
                     {
-
                         type:'application/json'
                     }
                 );
@@ -7465,9 +7441,7 @@ function adminRender() {
                 a.click();
 
                 setTimeout(
-
                     () => URL.revokeObjectURL(u),
-
                     1000
                 );
             }),
@@ -7490,7 +7464,7 @@ setInterval(() => {
 
     let d = settings.countdown
 
-        ? new Date(settings.countdown) - Date.now()
+        ? new Date(settings.countdown)-Date.now()
 
         : 0;
 
@@ -7502,15 +7476,15 @@ setInterval(() => {
 
             'Countdown'
 
-          ) +
+        ) +
 
-          ' · ' +
+        ' · ' +
 
-          Math.floor(d/86400000) + 'd ' +
+        Math.floor(d/86400000)+'d ' +
 
-          Math.floor(d/3600000)%24 + 'h ' +
+        Math.floor(d/3600000)%24+'h ' +
 
-          Math.floor(d/60000)%60 + 'm'
+        Math.floor(d/60000)%60+'m'
 
         : '';
 
@@ -7528,7 +7502,7 @@ setInterval(() => {
 
         !$('modal').open
 
-    ) {
+    ){
 
         load();
     }
@@ -7536,49 +7510,76 @@ setInterval(() => {
 },60000);
 
 /* =========================================
-   INITIALIZE WEBSITE
+   INITIALIZE VIERON
 ========================================= */
 
 load().then(() => {
 
     let id = new URLSearchParams(
-
         location.search
-
     ).get('post');
 
-    if(id) {
+    if(id){
 
         let p = posts.find(
-
             p => p.id === id
         );
 
-        if(p) {
+        if(p){
 
             openPost(p).catch(err);
         }
     }
 });
 
-if(location.hash === '#admin') {
+if(location.hash === '#admin'){
 
     studio().catch(err);
 }
 
 /*
-    VIERON V2.1 — SOUND EDITION
+=============================================
 
-    Compatible with existing V2 database.
-    No additional SQL migration required.
+    VIERON V2.2
+    SOUND & LISTENERS EDITION
 
-    Custom expanded player and bottom player
-    use the same audio engine.
+    FEATURES:
+    - Premium expanded music player
+    - Sticky bottom music player
+    - Album covers
+    - Artists and playlists
+    - Music queue
+    - Shuffle and repeat
+    - Custom playback controls
+    - Per-track public listener totals
+    - Private actual listener statistics
+    - Owner-adjustable displayed counts
+    - Automatic qualified listener tracking
+    - Reset to actual listener count
+    - Public count refresh every 30 seconds
 
-    Playback bars are animated indicators,
-    not live frequency analysis.
+    REQUIRED SUPABASE V2.2 RPC FUNCTIONS:
+
+    music_listener_counts
+    record_music_listener
+    owner_music_listener_counts
+    set_music_listener_count
+
+    The separate SQL migration must be installed
+    before listener statistics become available.
+
+    Listener counts estimate unique browsers,
+    not verified individual people.
+
+    Owner-adjusted totals are labeled publicly.
+    Actual tracked counts remain private.
+
+    Existing posts, songs, comments, profile
+    and owner authentication are retained.
 
     Live deployment testing is still required.
+
+=============================================
 */
 
 </script>
